@@ -154,9 +154,9 @@ The following are the default ports for Blessed Image stacks (possibly subject t
 - Node: 8080
 - Python: 8000
 - Java SE / Tomcat: 80
-- Go (experimental): 8080
 - .NET: 8080
-- Ruby: 8080
+
+Go and Ruby are no longer supported as built-in stacks. Use a [custom Linux container](https://learn.microsoft.com/en-us/azure/app-service/quickstart-custom-container) and follow the port guidance above for your container mode.
 - PHP: 8080
 
 Given the above, let's take PHP as an example. 8000 is the default port in `docker run`, we'll see that if we add the following `PORT` App Setting with 9999, that this influences the command:

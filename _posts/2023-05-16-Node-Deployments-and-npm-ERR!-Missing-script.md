@@ -38,7 +38,7 @@ Consider reviewing the **run** logic that is defined for Node.js applications [h
 
 
 - _Run npm start if a start script is specified._
-- _Else, if a script is specified in package.json's main field, run that._
+- _Else, if a script is specified in `package.json`'s main field, run that._
 - _Run the first found of the following scripts in the root of the repo:_
     - _bin/www_
     - _server.js_

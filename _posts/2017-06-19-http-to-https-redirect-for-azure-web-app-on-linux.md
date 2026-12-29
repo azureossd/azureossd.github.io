@@ -19,9 +19,9 @@ author_name: Yi Wang
 
    This information may be verified from Apache server variables, but not showing from header in Fiddler.
 
-2. Implement rewrite rule in .htaccess to allow HTTP to HTTPS redirect:
+2. Implement rewrite rule in `.htaccess` to allow HTTP to HTTPS redirect:
 
-   Instead of using system variable "HTTPS", modify the RewriteCond to use "HTTP:X-ARR-SSL", sample code in .htaccess:
+   Instead of using system variable "HTTPS", modify the RewriteCond to use "HTTP:X-ARR-SSL", sample code in `.htaccess`:
 
 
         RewriteEngine On

@@ -264,7 +264,7 @@ If Oryx is not finding any condition met then it will not detect any platform or
 *  `ERROR: Command errored out with exit status 128`
 
 **Reason**
-* Git can't clone repository defined in requirements.txt for private packages. E.g. `<package-name> @ git+https://github.com/<username>/<repository>@releases/tag/<version>`
+* Git can't clone repository defined in `requirements.txt` for private packages. E.g. `<package-name> @ git+https://github.com/<username>/<repository>@releases/tag/<version>`
 
 **Actions**
 * Validate if package defined in `requirements.txt` is reacheable from Kudu. 

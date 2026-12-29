@@ -119,7 +119,7 @@ A few important points:
 ## Do not hardcode ports
 As example above, it's imperative that the `port` variable either is just set to `process.env.PORT` or `process.env.PORT || 3000` (or a port of your choosing for local development). This will cause the application to not return a HTTP response to warmup pings and ultimately fail to start.
 
-## Add a web.config
+## Add a `web.config`
 Since IIS (and iisnode) is used on App Service Windows with Node applications, we'll need to bring a `web.config`. Sometimes, in a application deployment to App Service Windows, a `web.config` will be auto generated. However, we need to ensure this targets our `server.js` entrypoint. To avoid the site failing immediately after deploying and having to change this file later to correct this, let's add one now.
 
 Add the following `web.config` to your project root:

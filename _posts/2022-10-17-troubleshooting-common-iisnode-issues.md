@@ -32,21 +32,21 @@ https://docs.microsoft.com/en-us/azure/app-service/troubleshoot-diagnostic-logs
 
 ## Configure application level logging
 
-You can use an **iisnode.yml** file to control several configuration options for iisnode. If not already created, the file can be placed under the **/home/site/wwwroot** directory.
+You can use an **`iisnode.yml`** file to control several configuration options for iisnode. If not already created, the file can be placed under the **/home/site/wwwroot** directory.
 
-We will use the iisnode.yml file for:
+We will use the `iisnode.yml` file for:
 
 - Allowing stdout and stderr streams from node processes to be captured and made available.  
 - Configure where the files with stdout and stderr captures will be stored.
 - Watch error info on the web page (not recommended for production apps).
 
-iisnode.yml:
+`iisnode.yml`:
 ```yaml
 loggingEnabled: true
 logDirectory: /home/logfiles/iisnode
 devErrorsEnabled: true
 ```
-The **iisnode.yml** file can be created or edited within the **Kudu Debug Console**. You can access this through Advanced tools in the portal or by editing this URL to include your app name. 
+The **`iisnode.yml`** file can be created or edited within the **Kudu Debug Console**. You can access this through Advanced tools in the portal or by editing this URL to include your app name.
 
 <i>web-app-name.scm.azurewebsites.net/DebugConsole</i>
 
@@ -63,7 +63,7 @@ You can also access the log files through the Kudu Debug Console.
 ## Viewing Uncaught Exceptions
 
 All uncaught exceptions are by default written to **logging-errors.txt** file under \home\LogFiles\Application directory.
-Note, If you have updated your **iisnode.yml** file to point to a custom log directory, then **logging-errors.txt** will be found there.
+Note, If you have updated your **`iisnode.yml`** file to point to a custom log directory, then **logging-errors.txt** will be found there.
 
 ## STDOUT and STDERR
 
@@ -125,7 +125,7 @@ app.listen(port, () => {
 
 ## You do not have permission to view this directory or page
 
-The below output typically indicates you are missing a **web.config** file. When using the App Service Build engine, one will be generated, but if using a service like GitHub Actions, you will need to configure your own **web.config**. For more information, see:
+The below output typically indicates you are missing a **`web.config`** file. When using the App Service Build engine, one will be generated, but if using a service like GitHub Actions, you will need to configure your own **`web.config`**. For more information, see:
 
 https://docs.microsoft.com/en-us/azure/app-service/configure-language-nodejs?pivots=platform-windows#you-do-not-have-permission-to-view-this-directory-or-page
 
@@ -135,7 +135,7 @@ https://docs.microsoft.com/en-us/azure/app-service/configure-language-nodejs?piv
 
 ![Application code displayed on browser window - iisnode](/media/2022/08/code-displayed-in-browser-iisnode.png)
 
-Validate which file is being displayed and check your **web.config**. In this scenario, the dynamic content rule was misconfigured in the **web.config** file, and after updating it to **/bin/www** the expected output was displayed.
+Validate which file is being displayed and check your **`web.config`**. In this scenario, the dynamic content rule was misconfigured in the **`web.config`** file, and after updating it to **/bin/www** the expected output was displayed.
 
 ![web.config re-write rule - iisnode](/media/2022/08/web-config-rewrite-iisnode.png)
 
@@ -151,7 +151,7 @@ The reccomended method is to set the version to the latest minor of the major ve
 
 **WEBSITE_NODE_DEFAULT_VERSION=~16**
 
-Be mindful of conflicts between versions set in the **iisnode.yml**, **web.config** and **WEBSITE_NODE_DEFAULT_VERSION** 
+Be mindful of conflicts between versions set in the **`iisnode.yml`**, **`web.config`** and **WEBSITE_NODE_DEFAULT_VERSION**
 
 More inforamtion on this can be found here:
 [Avoiding hardcoding Node versions on App Service Windows](https://azureossd.github.io/2022/06/24/Avoiding-hardcoding-Node-versions-on-App-Service-Windows/index.html#in-the-azure-portal)
@@ -189,7 +189,7 @@ https://docs.microsoft.com/en-us/azure/app-service/app-service-web-nodejs-best-p
 
 | HTTP Status | HTTP Substatus | Possible reason? |
 |-------------|----------------|------------------|
-| 500         | 1000           | 	There was some issue dispatching the request to IISNODE – Check if node.exe was started. Node.exe could have crashed when starting. Check your web.config configuration for errors. |
+| 500         | 1000           | 	There was some issue dispatching the request to IISNODE – Check if node.exe was started. Node.exe could have crashed when starting. Check your `web.config` configuration for errors. |
 | 500         | 1001           | - Win32Error 0x2 - App is not responding to the URL. Check the URL rewrite rules or check if your express app has the correct routes defined. - Win32Error 0x6d – named pipe is busy – Node.exe is not accepting requests because the pipe is busy. Check high cpu usage. - Other errors – check if node.exe crashed. |
 | 500          | 1002          | Node.exe crashed – check d:\home\LogFiles\logging-errors.txt for stack trace. |
 | 500          | 1003          | Pipe configuration Issue – The named pipe configuration is incorrect. |
@@ -209,20 +209,20 @@ If your application is returning a **HTTP 500 error**, the next place to look is
 
 ![HTTP Error 500.50 - URL Rewrite Module Error](/media/2022/08/500-50-url-rewrite-error-iisnode.png)
 
-500.50 can indicate a conflict with the **web.config**. Review your **web.config** and check:
+500.50 can indicate a conflict with the **`web.config`**. Review your **`web.config`** and check:
 
 1. There are no duplicate entries.
 2. You are pointing to the correct path for your Node start file.
 
 ## HTTP Error 500.1001 - Internal Server error
 
-As well as the detailed errors view, we will receive the below browser output if we have **dev errors enabled** within the **iisnode.yml** file.
+As well as the detailed errors view, we will receive the below browser output if we have **dev errors enabled** within the **`iisnode.yml`** file.
 
 ![HTTP Error 500.1001 - DevErrors enabled](/media/2022/08/dev-errors-enabled-iisnode.png)
 
 Searching for HResult code 0x2 returns - **Win32Error 0x2** - App is not responding to the URL. Check the URL rewrite rules and if your app has the correct routes defined.
 
-The above scenario was resolved after updating the misconfigured handlers within the **web.config**.
+The above scenario was resolved after updating the misconfigured handlers within the **`web.config`**.
 
 ![HTTP Error 500.1001 - misconfigured handlers in web.config](/media/2022/08/web-config-handlers-iisnode.png)
 
@@ -232,7 +232,7 @@ This condition often indicates that the connection between **node.exe** and **ii
 
 Reviewing your response code paths for unhandled exceptions and checking the application logs for further details will be an excellent next step.  
 
-All uncaught exceptions are by default written to **logging-errors.txt** and can be found under **\home\logfiles\application** or the directory specified in your **iisnode.yml**.
+All uncaught exceptions are by default written to **logging-errors.txt** and can be found under **\home\logfiles\application** or the directory specified in your **`iisnode.yml`**.
 
 Suppose the Nodejs process is crashing but not logging anything in the Application Logs. In that case, the application logging will need to be improved to capture the uncaught exceptions before the process crashes. 
 

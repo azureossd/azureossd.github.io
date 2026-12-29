@@ -123,7 +123,7 @@ receriver.html 
 
 ![](/media/2019/03/7455.Screen%20Shot%202015-11-30%20at%2010.36.23%20AM.png)
 
-8) Create a web.config file which would establish incoming url routes from IIS to index.html page. Below is a working sample 
+8) Create a `web.config` file which would establish incoming url routes from IIS to index.html page. Below is a working sample 
 
 ``` {.scroll}
 <?xml version="1.0" encoding="UTF-8"?>

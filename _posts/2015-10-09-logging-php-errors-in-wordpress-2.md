@@ -25,15 +25,15 @@ Logs can help identify slowness, HTTP 500 Fatal Errors,  **WordPress "white sc
 
  
 
-**.user.ini**
+**`.user.ini`**
 
-Within wwwroot directory, create a file named .user.ini Add the following setting within your file:
+Within wwwroot directory, create a file named `.user.ini` Add the following setting within your file:
 
 `log_errors=on`
 
-**wp-config.php**
+**`wp-config.php`**
 
-Within wwwroot directory, open wp-config.php Add the following settings BEFORE the line /* That's all, stop editing! ... . */ :
+Within wwwroot directory, open `wp-config.php` Add the following settings BEFORE the line /* That's all, stop editing! ... . */ :
 
 `//Enable WP_DEBUG mode define('WP_DEBUG', true);`
 
@@ -49,7 +49,7 @@ Within wwwroot directory, open wp-config.php Add the following settings BEFORE t
 
 ### **Step-by-Step instructions**
 
-The .user.ini and wp-config.php files can be updated using either Kudu console or FTP Client (such as FileZilla).
+The `.user.ini` and `wp-config.php` files can be updated using either Kudu console or FTP Client (such as FileZilla).
 
 Instructions for Kudu are below:
 
@@ -73,15 +73,15 @@ Once there, you will see the interface below:
 
 [![step4](/media/2015/10/step4.png)](/media/2015/10/step4.png)
 
-#### **Step 3. Create .user.ini file**
+#### **Step 3. Create `.user.ini` file**
 
-If .user.ini already exists, skip to step 4, otherwise create the .user.ini file
+If `.user.ini` already exists, skip to step 4, otherwise create the `.user.ini` file
 
 [![step4a](/media/2015/10/step4a.png)](/media/2015/10/step4a.png)
 
 `touch .user.ini`
 
-#### **Step 4. Update the .user.ini file**
+#### **Step 4. Update the `.user.ini` file**
 
 [![step5](/media/2015/10/step5.png)](/media/2015/10/step5.png)
 
@@ -89,7 +89,7 @@ If .user.ini already exists, skip to step 4, otherwise create the .user.ini file
 
 `log_errors=on`
 
-#### ** Step 5. For WordPress, update wp-config.php**
+#### ** Step 5. For WordPress, update `wp-config.php`**
 
 [![step7](/media/2015/10/step7.png)](/media/2015/10/step7.png)
 
@@ -107,7 +107,7 @@ Save the file:
 
 **1\. There are errors in my application, where do I find the error logs?**
 
-First, ensure that logging is enabled for PHP in .user.ini as mentioned above in (1). Second, if you are searching for WordPress logs, verify step (2) is complete.
+First, ensure that logging is enabled for PHP in `.user.ini` as mentioned above in (1). Second, if you are searching for WordPress logs, verify step (2) is complete.
 
 By default, PHP Errors are located at d:\\home\\LogFiles\\php_errors.log and WordPress Debug Log is located at d:\\home\\site\\wwwroot\\wp-content\\debug.log
 
@@ -147,7 +147,7 @@ Once the path has been located, remember to delete the myinfo.php file so others
 
 [Click here for a list of Time Zones.](http://php.net/manual/en/timezones.php "PHP Time Zones")
 
-Within .user.ini file, add the time zone relevant to your app:
+Within `.user.ini` file, add the time zone relevant to your app:
 
 date.timezone = "US/Central"
 

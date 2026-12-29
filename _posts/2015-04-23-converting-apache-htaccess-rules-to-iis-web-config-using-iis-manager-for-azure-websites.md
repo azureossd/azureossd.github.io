@@ -13,14 +13,14 @@ date: 2015-04-23 09:36:32
 author_name: Mangesh Sangapu
 ---
 
-**Web.config -** the settings and configuration file for a Windows IIS Web Application.
-**.htaccess -** the default filename of the directory-level configuration file for a Linux Apache Web Application.
+**`Web.config` -** the settings and configuration file for a Windows IIS Web Application.
+**`.htaccess` -** the default filename of the directory-level configuration file for a Linux Apache Web Application.
 
 
 
 ------------------------------------------------------------------------
 
-**Disclaimer: *The URL Rewrite tool by IIS Manager gives you suggested web.config rules. Since it is not a one-to-one conversion, the recommendation is to test these rules in a development environment.***
+**Disclaimer: *The URL Rewrite tool by IIS Manager gives you suggested `web.config` rules. Since it is not a one-to-one conversion, the recommendation is to test these rules in a development environment.***
 
 ------------------------------------------------------------------------
 
@@ -30,7 +30,7 @@ author_name: Mangesh Sangapu
 
 These screenshots were taken from [IIS Manager](http://www.iis.net/downloads/microsoft/iis-manager) 8.6.9600 and assume you have [URL Rewrite](http://www.iis.net/downloads/microsoft/url-rewrite) Installed.
 
-To convert .htaccess rules to web.config, launch IIS Manager.
+To convert `.htaccess` rules to `web.config`, launch IIS Manager.
 
  
 
@@ -62,7 +62,7 @@ To convert .htaccess rules to web.config, launch IIS Manager.
 
  
 
-**Step 4. Copy-paste your .htaccess file or select it under “Configuration file”**
+**Step 4. Copy-paste your `.htaccess` file or select it under “Configuration file”**
 
 > ![](/media/2019/03/1134.2015-04-23%2010_56_08-Internet%20Information%20Services%20(IIS)%20Manager.png)
 
@@ -72,10 +72,10 @@ To convert .htaccess rules to web.config, launch IIS Manager.
 
  
 
-**Step 5. Click the “Xml view” to view in the web.config format**
+**Step 5. Click the “Xml view” to view in the `web.config` format**
 
 > ![](/media/2019/03/1030.2015-04-23%2010_57_15-Internet%20Information%20Services%20(IIS)%20Manager.png)
 
  
 
-Now that you have the rules in web.config format, validate and verify the rules on a development server.
+Now that you have the rules in `web.config` format, validate and verify the rules on a development server.

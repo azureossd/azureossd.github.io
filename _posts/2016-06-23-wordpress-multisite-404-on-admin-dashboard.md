@@ -11,7 +11,7 @@ date: 2016-06-23 09:26:01
 author_name: Mangesh Sangapu
 ---
 
-If you are experiencing a **404** when switching to the dashboard of a given site, verify the web.config is accurate. We've found that _older_ versions of WordPress have incorrect rules within web.config. Try the following web.config:
+If you are experiencing a **404** when switching to the dashboard of a given site, verify the `web.config` is accurate. We've found that _older_ versions of WordPress have incorrect rules within `web.config`. Try the following `web.config`:
 
       <?xml version="1.0" encoding="UTF-8"?>
       <configuration>

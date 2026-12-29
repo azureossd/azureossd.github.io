@@ -24,7 +24,7 @@ Ex:
 **Using Visual Studio Publish option:**  
 1) Delete npm_modules folder in your web app folder.  
 2) Upgrade NPM in local environment using npm-windows-upgrade ([https://github.com/felixrieseberg/npm-windows-upgrade](https://github.com/felixrieseberg/npm-windows-upgrade)).  
-3) run npm install in your web app root folder where your package.json file exists. This would create npm_modules folder.  
+3) run npm install in your web app root folder where your `package.json` file exists. This would create npm_modules folder.<br>
 4) Publish your web app using Visual Studio.
 
 **Using Git Deployment :**  
@@ -47,7 +47,7 @@ Below steps would help you generate custom deployment script :
 \- Above command will generate the files required to deploy your site, mainly:
 
 ` .deployment - Contains the command to run for deploying your site.  
-deploy.cmd - Contains the deployment script.`
+`deploy.cmd` - Contains the deployment script.`
 
 [![](/media/2019/03/0804.custom_deployment.jpg)](/media/2019/03/0804.custom_deployment.jpg)
 

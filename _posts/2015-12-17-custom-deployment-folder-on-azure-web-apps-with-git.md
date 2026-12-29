@@ -29,7 +29,7 @@ Sometimes you don't want to deploy your application in the default webapps direc
 [config] command=deploy.cmd 
 ```
 
-### deploy.cmd
+### `deploy.cmd`
 
 ``` {.default .prettyprint .prettyprinted}
 @echo off 

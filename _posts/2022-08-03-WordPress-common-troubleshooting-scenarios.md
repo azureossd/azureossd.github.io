@@ -35,7 +35,7 @@ Most browsers follow the RFC for Mixed Content, you can find information relevan
 <a>https://www.w3.org/TR/mixed-content/</a> and <a>https://tools.ietf.org/html/rfc6797</a>.
 
 <b>How to resolve the mixed content error?<b>
-1. In the wp-config.php, please check if the below configurations like WP_HOME and WP_SITEURL settings are set properly as per your requirement. Please refer to the screenshot below for the recommended settings.
+1. In the `wp-config.php`, please check if the below configurations like WP_HOME and WP_SITEURL settings are set properly as per your requirement. Please refer to the screenshot below for the recommended settings.
 if (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] == 'https')
 <br/>$_SERVER['HTTPS'] = 'on';
 <br/>$http_protocol='http://';
@@ -60,7 +60,7 @@ if (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROT
 If your WordPress page is encountering application issues without any detailed errors, please use the below steps to debug further. 
   >![WordPress common troubleshooting scenarios](/media/2022/08/wp_critical_error.png)
 
-1.	Edit the wp-config.php file and look for the following line of code:
+1.	Edit the `wp-config.php` file and look for the following line of code:
 ```
 define('WP_DEBUG', false);
 ```
@@ -84,7 +84,7 @@ define('WP_DEBUG_DISPLAY', false);
 ```
 
 # How to resolve the 'Too Many Redirects' issue encountered on your WordPress site
-1.	 Assess if the SSL, home_url and site_url configurations are set properly in your wp-config.php. Please refer to the screenshot and code below for the recommended settings.
+1.	 Assess if the SSL, home_url and site_url configurations are set properly in your `wp-config.php`. Please refer to the screenshot and code below for the recommended settings.
 <br/>if (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] == 'https')
 <br/>$_SERVER['HTTPS'] = 'on';
 <br/>$http_protocol='http://';
@@ -95,4 +95,4 @@ define('WP_DEBUG_DISPLAY', false);
 <br/>define('WP_SITEURL', $http_protocol . $_SERVER['HTTP_HOST']);
  >![WordPress common troubleshooting scenarios](/media/2022/08/wp_home_site_url.png)
 2.	Disable all plugins by renaming the plugins folder to check if the redirection is being caused by any of the plugins. You can then re-enable them one by one to find the problematic plugin.
-3.	Please check if the WordPress admin URL https://<site home url>/wp-admin or any other URLs within the admin page are also facing the 'too many redirects' issue. If only a few URLs are redirecting, it could be an incorrect redirect rule configured in the Redirect Plugins. Also, review the server configuration files like Nginx config files, .htaccess (in case you are using an Apache Web Server)  or web. config (in case you are using the IIS Web Server) for any redirect rules that may have been configured and modify/update the configurations as needed. 
+3.	Please check if the WordPress admin URL https://<site home url>/wp-admin or any other URLs within the admin page are also facing the 'too many redirects' issue. If only a few URLs are redirecting, it could be an incorrect redirect rule configured in the Redirect Plugins. Also, review the server configuration files like Nginx config files, `.htaccess` (in case you are using an Apache Web Server)  or web. config (in case you are using the IIS Web Server) for any redirect rules that may have been configured and modify/update the configurations as needed.

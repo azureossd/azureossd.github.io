@@ -96,7 +96,7 @@ docker inspect paketobuildpacks/builder-jammy-base \
 
 Regardless, the Java buildpack includes a **Java Memory Calculator** that runs at startup, computes `-Xmx`, `-XX:MaxMetaspaceSize`, `-XX:ReservedCodeCacheSize`, `-Xss`, and `MaxDirectMemorySize` from the container memory, thread count, and loaded class count, and injects them **via `JAVA_TOOL_OPTIONS`**. This feature is called **automatic memory fitting** (see [Use memory efficiently for Java apps in Azure Container Apps](https://learn.microsoft.com/en-us/azure/container-apps/java-memory-fit)).
 
-Because the buildpack builds the image, it attempts to detect the JDK version (ex: pom.xml from source deployment or the manifest file in a jar) and it may alternatively default to a recent LTS. It's recommended that you explicitly pin the version with the build environment variable **`BP_JVM_VERSION`** as below:
+Because the buildpack builds the image, it attempts to detect the JDK version (ex: `pom.xml` from source deployment or the manifest file in a jar) and it may alternatively default to a recent LTS. It's recommended that you explicitly pin the version with the build environment variable **`BP_JVM_VERSION`** as below:
 
 ```bash
 az containerapp up -n myapp -g rg --environment myenv --artifact app.jar \

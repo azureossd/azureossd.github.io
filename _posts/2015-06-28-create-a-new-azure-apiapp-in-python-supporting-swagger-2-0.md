@@ -24,7 +24,7 @@ This Blog would provide steps to create a sample Azure API APP in Python using [
 
 1) Add a new virtual environment proxy file(`ptvs_virtualenv_proxy.py).sample file is available @ `<https://azure.microsoft.com/en-us/documentation/articles/web-sites-python-configure/#virtual-environment-proxy>
 
-2) Create a requirements.txt file with below content. Find more details about package management @ <https://azure.microsoft.com/en-us/documentation/articles/web-sites-python-configure/#package-management>
+2) Create a `requirements.txt` file with below content. Find more details about package management @ <https://azure.microsoft.com/en-us/documentation/articles/web-sites-python-configure/#package-management>
 
 ``` {.scroll}
 flask-restplus==0.7.2 
@@ -32,9 +32,9 @@ flask-restplus==0.7.2 
 
 3) Get a sample flask-restplus code available @ <http://flask-restplus.readthedocs.org/en/latest/example.html>. I have placed my code in [api.py]
 
-4) Create a new folder and add a web.config file in your local workspace. You can find a sample @ <https://azure.microsoft.com/en-us/documentation/articles/web-sites-python-configure/#webconfig>
+4) Create a new folder and add a `web.config` file in your local workspace. You can find a sample @ <https://azure.microsoft.com/en-us/documentation/articles/web-sites-python-configure/#webconfig>
 
-Change value of WSGI\_ALT\_VIRTUALENV\_HANDLER in web.config as required. I have mentioned it as api.app because my sample code was in api.py file with app as main method in it.
+Change value of WSGI\_ALT\_VIRTUALENV\_HANDLER in `web.config` as required. I have mentioned it as api.app because my sample code was in api.py file with app as main method in it.
 
 ![](/media/2019/03/2234.webconfig.JPG)
 

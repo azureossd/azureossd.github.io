@@ -10,7 +10,10 @@ date: 2015-03-23 15:31:00
 author_name: Prashanth Madi
 ---
 
-In this Blog we would try to create a php+nodejs application using iisnode
+> **Historical guidance:** PHP is no longer supported as a built-in runtime on App Service on Windows. Move PHP workloads to [App Service on Linux](https://learn.microsoft.com/en-us/azure/app-service/configure-language-php). The IIS and iisnode steps below are retained for existing deployments, not for new apps.
+{: .notice--warning}
+
+This post shows how PHP and Node.js were hosted together using iisnode.
 
 1\. Create a new azure website:
 
@@ -26,45 +29,50 @@ Above step would create a Git repository and you can access its url using Deploy
 
 [![](/media/2019/03/1374.git_url.PNG)](/media/2019/03/1374.git_url.PNG)
 
-3\. [](http://azure.microsoft.com/en-us/documentation/articles/web-sites-nodejs-chat-app-socketio/#download-the-chat-example)Download the chat example
-------------------------------------------------------------------------------------------------------------------------------------------------------
+## 3. Download the chat example
 
-For this project, we will use the chat example from the [Socket.IO GitHub repository](https://github.com/Automattic/socket.io). Perform the following steps to download the example and add it to the project you previously created.
+The original example used the Socket.IO 1.3.5 release. These instructions describe that historical release, not current Socket.IO.
 
-1.  Download a [ZIP or GZ archived release](https://github.com/Automattic/socket.io/releases) of the Socket.IO project (version 1.3.5 was used for this document)
+1.  Download the release archive and extract it.
     
 2.  Extract the archive and copy the **examples\\chat** directory to a new location. For example, **\\node\\chat**.
     
 
- 4\. Include socket.io as dependency in package.json file or replace it with below content
+**4. Add Socket.IO to `package.json`**
 
-      {
-      "name": "socket.io-chat",
-      "version": "0.0.0",
-      "description": "A simple chat client using socket.io",
-      "main": "index.js",
-      "author": "Grant Timmerman",
-      "private": true,
-      "license": "BSD",
-      "dependencies": {
-      "express": "3.4.8",
-      "socket.io": "^1.3.4"
-      }
-      }
+```json
+{
+  "name": "socket.io-chat",
+  "version": "0.0.0",
+  "description": "A simple chat client using socket.io",
+  "main": "index.js",
+  "author": "Grant Timmerman",
+  "private": true,
+  "license": "BSD",
+  "dependencies": {
+    "express": "3.4.8",
+    "socket.io": "^1.3.4"
+  }
+}
+```
 
- 5\. open index.js at root folder and change line containing  var io = require('../..')(server); to below
+**5. Update `index.js`**
 
-      var io =require('socket.io')(server);
+Replace `var io = require('../..')(server);` with:
 
-6\. insert below content in web.config file at root folder of project
+```javascript
+var io = require('socket.io')(server);
+```
 
-    <?xml version="1.0" encoding="utf-8"?>
+**6. Add `web.config` to the project root**
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
     <configuration>
     <system.webServer>
-    <!-- Visit http://blogs.msdn.com/b/windowsazure/archive/2013/11/14/introduction-to-websockets-on-windows-azure-web-sites.aspx for more information on WebSocket support -->
     <webSocket enabled="false" />
     <handlers>
-    <!-- Indicates that the server.js file is a node.js site to be handled by the iisnode module -->
+    <!-- Route index.js through iisnode. -->
     <add name="iisnode" path="index.js" verb="*" modules="iisnode"/>
     </handlers>
     <rewrite>
@@ -76,7 +84,7 @@ For this project, we will use the chat example from the [Socket.IO GitHub reposi
     </rule>
     <!-- Do not interfere with requests for node-inspector debugging -->
     <rule name="NodeInspector" patternSyntax="ECMAScript" stopProcessing="true">
-    <match url="^index.js/debug[/]?" />
+    <match url="^index\.js/debug[/]?" />
     </rule>
     <!-- consider whether the incoming URL matches a physical file in the /public folder -->
     <rule name="StaticContent">
@@ -91,7 +99,7 @@ For this project, we will use the chat example from the [Socket.IO GitHub reposi
     </rule>
     </rules>
     </rewrite>
-    
+
     <!-- 'bin' directory has no special meaning in node.js and apps can be placed in it -->
     <security>
     <requestFiltering>
@@ -104,30 +112,20 @@ For this project, we will use the chat example from the [Socket.IO GitHub reposi
     <!-- Make sure error responses are left untouched -->
     <httpErrors existingResponse="PassThrough" />
     </system.webServer>
-    </configuration>
+</configuration>
+```
 
-7\. Insert sample php file in public folder to test if it works
+**7. Add `index.php` to the `public` folder**
 
-      <html>
-      <body>
-      <?php
-      echo "Hello World form php";
-      ?>
-      <br><br>
-      Chat application using nodejs - <a href="http://blogs.msdn.com/index.html">link</a>
-      </body>
-      </html>
+```php
+<?php
+echo "Hello World from PHP";
+```
 
 8\. Commit your changes to Azure website using any git client using the git repository url  from deployment tab in Azure portal
 
-Above commit process would also download all the required modules listed in package.json file into node_modules folder.
-
-Php Application : [http://nodephpsample.azurewebsites.net](http://nodephpsample.azurewebsites.net)
-
-chat Application using nodejs : [http://nodephpsample.azurewebsites.net/index.html](http://nodephpsample.azurewebsites.net/index.html)
+The deployment installed the modules listed in `package.json` into `node_modules`.
 
  Troubleshooting :
 
-1\. Application crashed as /socket.io/socket.io.js is not found
-
-check if socket.io is installed and available in node_modules folder.
+If `/socket.io/socket.io.js` is not found, check whether Socket.IO is installed in `node_modules`.

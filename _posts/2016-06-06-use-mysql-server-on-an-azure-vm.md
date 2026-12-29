@@ -34,7 +34,7 @@ Here is an option that you can host MySQL server on an Azure VM, connect your PH
 
         Database=<database name>;Data Source=<IP of the VM hosting MySQL server>;User Id=<database user name>;Password=<database user password>
 
-4. Change database connection configuration in your web site to connect to the database hosted on the VM, for example, in WordPress change it in wp-config.php, for Joomla site, modify the database info in configuration.php, and so on.
+4. Change database connection configuration in your web site to connect to the database hosted on the VM, for example, in WordPress change it in `wp-config.php`, for Joomla site, modify the database info in configuration.php, and so on.
 
 5. If you have existing backup schedule using database on ClearDB , you will need to disable database backup, let the backup perform on web site only. You will need to create an entry for database backup in crontab (contab -e) on the VM that hosting MySQL server, for example, you want the database backup database "produtiondb" start at 11:30 PM daily
 

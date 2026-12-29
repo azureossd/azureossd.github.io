@@ -59,7 +59,7 @@ An important thing to note is the time/date of when the crons are scheduled to r
 
 **Disable All Crons**
 
-If you would like to disable all crons, you will need to add this line to your wp-config.php.
+If you would like to disable all crons, you will need to add this line to your `wp-config.php`.
 
 define(‘DISABLE\_WP\_CRON’, true);
 

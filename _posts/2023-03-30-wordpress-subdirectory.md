@@ -46,7 +46,7 @@ Here we will complete a few steps:
 
 1. Move content to new subdirectory
 2. Update index.php file
-3. Update wp-config.php file
+3. Update `wp-config.php` file
 
 #### Moving content to new subdirectory
 
@@ -79,7 +79,7 @@ require __DIR__ . '/wp-blog-header.php';
 require __DIR__ . '/blog/wp-blog-header.php';
 ```
 
-#### Update wp-config.php
+#### Update `wp-config.php`
 
 The last thing we need to modify is the wp-*config.php* file within the new subdirectory. Make the following changes to reflect your new subdirectory as well.
 

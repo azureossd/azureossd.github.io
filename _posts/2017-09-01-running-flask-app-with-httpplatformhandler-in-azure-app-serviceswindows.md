@@ -21,7 +21,7 @@ Below are list of steps we would follow
 *   Create Sample Project
 *   Create Azure WebApp and Use Site Extension to Upgrade Python
 *   Create and Change Deployment script
-*   Adding web.config (for production app with waitress)
+*   Adding `web.config` (for production app with waitress)
 *   Publish App
 
 You can find a Sample Python Flask project with above operations @ [GitHub Link](https://github.com/prashanthmadi/azure-flask-httpplatformhandler)
@@ -85,9 +85,9 @@ Use Below command to create deployment script.
 Above step would create below two files
 
 *   .deployment
-*   deploy.cmd
+*   `deploy.cmd`
 
-**Note: If you haven't used nodejs/npm earlier, Create above files manually and copy content for these files from [https://github.com/prashanthmadi/azure-flask-httpplatformhandler](https://github.com/prashanthmadi/azure-flask-httpplatformhandler)** Replace content of deploy.cmd file with content at [Link](https://github.com/prashanthmadi/azure-flask-httpplatformhandler/blob/master/deploy.cmd) We are changing default deployment script(removing virtual environment creation and others) and adding below content to install packages listed in requirements.txt
+**Note: If you haven't used nodejs/npm earlier, Create above files manually and copy content for these files from [https://github.com/prashanthmadi/azure-flask-httpplatformhandler](https://github.com/prashanthmadi/azure-flask-httpplatformhandler)** Replace content of `deploy.cmd` file with content at [Link](https://github.com/prashanthmadi/azure-flask-httpplatformhandler/blob/master/deploy.cmd) We are changing default deployment script(removing virtual environment creation and others) and adding below content to install packages listed in `requirements.txt`
 
     :: 2. Install packages
     echo Pip install requirements.  
@@ -100,7 +100,7 @@ If you are using Python35 site extension change path from `D:\home\Python27\pyth
     D:\home\Python35\python.exe -m pip install --upgrade -r requirements.txt  
     
 
-## Adding web.config(Production Mode - Using Waitress)
+## Adding `web.config`(Production Mode - Using Waitress)
 
 [Waitress](http://docs.pylonsproject.org/projects/waitress/en/latest/) is meant to be a production-quality pure-Python WSGI server with very acceptable performance Create `web.config` file with below content
 
@@ -128,7 +128,7 @@ If you observe carefully, we have
 *   httpplatform arguments section to run `run_waitress_server.py` file
 *   Added new evnironmentVariable `PORT` to pass the internal port number we use in waitress
 
-If you use Python35 site extension, change web.config content to use `D:\home\Python35\python.exe` for processPath
+If you use Python35 site extension, change `web.config` content to use `D:\home\Python35\python.exe` for processPath
 
      <httpPlatform processPath="D:\home\Python35\python.exe"
      arguments="run_waitress_server.py" requestTimeout="00:04:00" startupTimeLimit="120" startupRetryCount="3" stdoutLogEnabled="true">

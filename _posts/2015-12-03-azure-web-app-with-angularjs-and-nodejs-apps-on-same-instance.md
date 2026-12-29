@@ -42,7 +42,7 @@ In my previous [Blog](../2015/11/29/creating-an-angular-js-spa-single-page-appli
 
     npm start
 
-5) Move your code to azure web app after adding below web.config file at root folder
+5) Move your code to azure web app after adding below `web.config` file at root folder
 
         <?xml version="1.0" encoding="utf-8"?>
         <!--

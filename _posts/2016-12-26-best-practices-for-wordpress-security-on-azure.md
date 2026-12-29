@@ -20,22 +20,25 @@ author_name: Mangesh Sangapu
 toc: true
 toc_sticky: true
 header:
-    teaser: /assets/images/securitycenter.svg
+    teaser: /assets/images/SecurityCenter.svg
 ---
+
+> **Historical Windows guidance:** PHP is no longer supported as a built-in runtime on App Service on Windows. Move WordPress to [App Service on Linux](https://learn.microsoft.com/en-us/azure/app-service/quickstart-wordpress). The IIS-specific settings below do not apply to the Linux offering.
+{: .notice--warning}
 
 This article was put together by **Mangesh Sangapu** and **Yi Wang**. Shout-out to **Cory Fowler** and **Sunitha Muthukrishna** for additional tips.
 
-WordPress Security is often an overlooked feature. Customers are quick to configure their site, but often forget to fine tune the security aspect. Here we have compiled steps that will help make your WordPress site more robust on Azure. Rules compiled are specified for configuration on App Service Windows, but the concepts are still identical on Linux.
+These WordPress hardening practices include some historical IIS examples. Apply the IIS examples only when reviewing an existing Windows configuration.
 
 More information can also be found at the official WordPress.org site: <https://codex.wordpress.org/Hardening_WordPress>
 
-## 1) wp-config.php
+## 1) `wp-config.php`
 
-Customize and modify default settings in wp-config.php
+Customize and modify default settings in `wp-config.php`.
 
 -   By default, WordPress use table prefix "wp\_" to create database tables during installation, to secure the access to database tables,\
     recommend to use different table prefix from the default value.
--   As WordPress use bare cookies instead of PHP sessions to track login state, it is important to have authentication cookie for the website. While installing WordPress, you are asked to provide the values of keys & salts, however, you may choose to skip this step for faster installation. In this case, WordPress insert default value for keys & salts ('put your unique phrase here').After the WordPress site is installed, you can edit wp-config.php, using the secret-key service [link](https://api.wordpress.org/secret-key/1.1/salt/) to generate a set of keys & salts.
+-   As WordPress use bare cookies instead of PHP sessions to track login state, it is important to have authentication cookie for the website. While installing WordPress, you are asked to provide the values of keys & salts, however, you may choose to skip this step for faster installation. In this case, WordPress insert default value for keys & salts ('put your unique phrase here').After the WordPress site is installed, you can edit `wp-config.php`, using the secret-key service [link](https://api.wordpress.org/secret-key/1.1/salt/) to generate a set of keys & salts.
 
 ## 2) WordPress admin Username and Password
 
@@ -53,22 +56,22 @@ You should also keep all plugins and theme updated with most current version as 
 
 WordPress provide a built-in editor for editing files from your browser. This feature is enabled by default, allows administrator users to edit PHP files for plugins and theme from WordPress Dashboard. However, this is also give attackers a tool to execute code if they break login.
 
--   WordPress has a constant 'DISALLOW\_FILE\_EDIT', to disable editing from Dashboard. You can modify it in wp-config.php: define('DISALLOW\_FILE\_EDIT', true);
+-   WordPress has a constant 'DISALLOW\_FILE\_EDIT', to disable editing from Dashboard. You can modify it in `wp-config.php`: define('DISALLOW\_FILE\_EDIT', true);
 
 It removes the 'edit\_themes', 'edit\_plugins' and 'edit\_files' capabilities of all users. This will stop some attacks from inserting and executing malicious code.
 
 ## 5) Backup regularly
 
-Azure provides functionality to backup your web sites automatically. Read more about it [here](https://docs.microsoft.com/en-us/azure/app-service-web/web-sites-backup).
+See [Back up and restore your app in Azure App Service](https://learn.microsoft.com/en-us/azure/app-service/manage-backup) for current backup options.
 
-## 6) web.config
+## 6) `web.config`
 
-Use web.config to disable access to wp-config.php and limit access to wp-login.php
+In IIS, `web.config` can block requests for `wp-config.php` and limit access to `wp-login.php`.
 
--   Restrict web access to wp-config.php
+- Restrict web access to `wp-config.php`.
 
-
-<system.webserver>
+```xml
+<system.webServer>
    <security>
       <requestFiltering>
          <denyUrlSequences>
@@ -76,22 +79,19 @@ Use web.config to disable access to wp-config.php and limit access to wp-login.p
          </denyUrlSequences>
       </requestFiltering>
    </security>
-</system.webserver>
+</system.webServer>
 ```
 
- 
+- Restrict access to `wp-login.php` by IP address. Replace the documentation addresses with your allowed addresses.
 
--   Restrict access to wp-login.php by IP addresses
-```
-<!-- -->
-
+```xml
       <location path="wp-login.php">
         <system.webServer>
           <security>
         <!-- this line blocks all IP addresses, except those listed below -->
             <ipSecurity allowUnlisted="false">
-              <add ipAddress="xxx.xxx.xxx.xxx" allowed="true" />
-              <add ipAddress="xxx.xxx.xxx.xxx" allowed="true" />
+              <add ipAddress="192.0.2.10" allowed="true" />
+              <add ipAddress="198.51.100.10" allowed="true" />
             </ipSecurity>
           </security>
         </system.webServer>
@@ -100,37 +100,35 @@ Use web.config to disable access to wp-config.php and limit access to wp-login.p
 -   Consider renaming this file (ex: login.php or secure\_xyz\_login.php)
 -   In addition to the WordPress login/password, use [PHP HTTP Authentication](http://php.net/manual/en/features.http-auth.php)
 
-<!-- this line blocks all IP addresses, except those listed below -->
-```
-## 7) Xml-rpc.php
+## 7) `xmlrpc.php`
 
-This is WordPress API and if you don’t have any plugins requiring it, then you should disallow access by renaming it.
+If neither your plugins nor your integrations use the WordPress XML-RPC API, restrict access using your web server rather than renaming a WordPress core file.
 
 ## 8) Dynamic and Static IP Security
 
-If you find that unauthor_nameized IP addresses are requesting access to the site, consider implimenting [Static IP Restrictions](https://www.iis.net/configreference/system.webserver/security/ipsecurity). Alternatively, you can also restrict [Dynamic IP Addresses](https://www.iis.net/configreference/system.webserver/security/dynamicipsecurity).
+If unauthorized IP addresses are requesting access to the site, consider [static IP restrictions](https://learn.microsoft.com/en-us/iis/configuration/system.webserver/security/ipsecurity/) or [dynamic IP restrictions](https://learn.microsoft.com/en-us/iis/configuration/system.webserver/security/dynamicipsecurity/) in IIS.
 
 ## 9) Reduce XSS Attacks
 
-In .user.ini, use the following setting to reduce XSS attacks:
+For code that uses PHP sessions, set the `HttpOnly` flag on the session cookie in `.user.ini`. This prevents scripts from reading that cookie; it does not prevent XSS or configure WordPress's own login cookies.
 
-`session.cookie_httponly` = false
+```ini
+session.cookie_httponly = 1
+```
 
-More information [here](http://php.net/manual/en/session.configuration.php#ini.session.cookie-httponly).
+See [PHP session configuration](https://www.php.net/manual/en/session.configuration.php#ini.session.cookie-httponly).
 
 ## 10) Prevent clickjacking attacks
 
-To configure IIS to send the `X-Frame-Options` header, add this your site's `Web.config` file:
+To configure IIS to send the `X-Frame-Options` header, merge this fragment into your site's `web.config`:
 
-``` 
+```xml
 <system.webServer>
-  ...
   <httpProtocol>
     <customHeaders>
       <add name="X-Frame-Options" value="SAMEORIGIN" />
     </customHeaders>
   </httpProtocol>
-  ...
 </system.webServer>
 ```
 

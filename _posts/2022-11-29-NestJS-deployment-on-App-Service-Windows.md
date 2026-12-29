@@ -117,7 +117,7 @@ If we don't do this, we'll encounter either timeouts on startup since our applic
 
 Review this post for common iisnode-based issues - [Troubleshooting Common iisnode Issues](https://azureossd.github.io/2022/10/17/troubleshooting-common-iisnode-issues/index.html)
 
-## Add a web.config
+## Add a `web.config`
 Since IIS (and iisnode) is used on App Service Windows with Node applications, we'll need to bring a `web.config`. Sometimes, in a application deployment to App Service Windows, a `web.config` will be auto generated. However, we need to ensure this targets our `dist/main.js` entrypoint. To avoid the site failing immediately after deploying and having to change this file later to correct this, let's add one now.
 
 Add the following `web.config` to your project root:

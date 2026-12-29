@@ -129,7 +129,7 @@ When codeless application insights is enabled for Python, this will mount a volu
 
 When the virtual environment is activated, this will include these "default" packages, plus packages from the codeless agent found under `/agents/python/common`, plus all of the packages used apart of the `requirements.txt` of the application. These will all be included in the activated virtual environment and can be seen with `pip list`
 
-> **NOTE**: The below pip list includes dependencies from a FastAPI application (apart of the requirements.txt used during deployment), as well as all the package sources explained above
+> **NOTE**: The below pip list includes dependencies from a FastAPI application (apart of the `requirements.txt` used during deployment), as well as all the package sources explained above
 
 ![pip list of all packages in the virtual env](/media/2025/10/python-app-insights-4.png)
 

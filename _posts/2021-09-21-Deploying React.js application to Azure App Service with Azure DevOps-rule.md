@@ -40,7 +40,7 @@ The structure of your project should look something like this:
 
 ![project structure](/media/2021/09/react_devops_demo3.png)
 
-There is a starter script inside our package.json which will build and run our application. From the command line run the following command:
+There is a starter script inside our `package.json` which will build and run our application. From the command line run the following command:
 
 `npm start`
 

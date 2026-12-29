@@ -20,6 +20,6 @@ author_name: Prashanth Madi
 
 *   Create app.js file and enter below content: > touch app.js
 
-*   Create web.config file and enter below content: > touch web.config
+*   Create `web.config` file and enter below content: > touch `web.config`
 
 *   Navigate to http://\<sitename\>.azurewebsites.net and you should see a "hello world" message

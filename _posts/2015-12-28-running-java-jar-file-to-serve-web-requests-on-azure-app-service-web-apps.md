@@ -26,7 +26,7 @@ Now we will copy our jar file into the bin folder created above. You can drag dr
 
 ![clip_image003](/media/2015/12/clip_image0032.png "clip_image003")
 
-Now we need to setup web.config file to run this jar file. Create a web.config file in d:\\home\\site\\wwwroot folder and add these contents:
+Now we need to setup `web.config` file to run this jar file. Create a `web.config` file in d:\\home\\site\\wwwroot folder and add these contents:
 
      
     <?xml version="1.0" encoding="UTF-8"?>
@@ -131,4 +131,4 @@ Also here is the sample MANIFEST.MF file for my sample application:
     Main-Class: com.msft.demo.Demo
     
 
-You can also run without a manifest file, but you will need to include the jar in classpath and call out the exact class name with package path to be executed. Once you have configured your web.config and deployed your jar file, you can browse to your site and you should see this message: "Demoing Azure Web Apps Jar Execution" . You can also look into the httpplatform-stdout_*.log file and it should list the port that your Java process is listening on. If you do not want to run a jar file, there are numerous options available on Web Apps to run your java applications. For more information you can go through this article: [https://azure.microsoft.com/en-us/documentation/articles/web-sites-java-get-started/](https://azure.microsoft.com/en-us/documentation/articles/web-sites-java-get-started/)
+You can also run without a manifest file, but you will need to include the jar in classpath and call out the exact class name with package path to be executed. Once you have configured your `web.config` and deployed your jar file, you can browse to your site and you should see this message: "Demoing Azure Web Apps Jar Execution" . You can also look into the httpplatform-stdout_*.log file and it should list the port that your Java process is listening on. If you do not want to run a jar file, there are numerous options available on Web Apps to run your java applications. For more information you can go through this article: [https://azure.microsoft.com/en-us/documentation/articles/web-sites-java-get-started/](https://azure.microsoft.com/en-us/documentation/articles/web-sites-java-get-started/)

@@ -266,7 +266,7 @@ Follow the next steps to configure/capture/review a profiler trace:
 
 ### Local Debugging
 
-For local debugging, you need **local.settings.json** file with the following structure:
+For local debugging, you need **`local.settings.json`** file with the following structure:
 
 ```javascript
 {

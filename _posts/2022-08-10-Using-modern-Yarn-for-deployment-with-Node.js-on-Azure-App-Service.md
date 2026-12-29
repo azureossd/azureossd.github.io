@@ -365,7 +365,7 @@ If you are wanting [Oryx to run the application](https://github.com/microsoft/Or
 
 However, it may be advised to **keep the require() function with your code**, in case you want to avoid using a package manager for starting the application and use `node` (ex. `node server.js`) 
 
-We'll reuse the same project as created above initially. **web.config** can be deleted when deploying to Linux App Services since this is ignored as there is no IIS being used.
+We'll reuse the same project as created above initially. **`web.config`** can be deleted when deploying to Linux App Services since this is ignored as there is no IIS being used.
 
 ### Linux - Local Git
 **The source code for this can be found [here](https://github.com/azureossd/azure-node-yarn-berry-examples/tree/main/linux-localgit).**

@@ -94,11 +94,11 @@ create-nuxt-app v4.0.0
    ╰──────────────────────────────────────────╯
 
  ``` 
-## Modify the Package.json
+## Modify the `Package.json`
 
-We'll be installing all of the Node modules using Azure DevOps and zipping the contents and deploying using "ZipDeploy" directly to the App Service.  We'll need to modify the package.json to use the direct path of nuxt to start the app.
+We'll be installing all of the Node modules using Azure DevOps and zipping the contents and deploying using "ZipDeploy" directly to the App Service.  We'll need to modify the `package.json` to use the direct path of nuxt to start the app.
 
-### Original Package.json
+### Original `Package.json`
 
 ```bash
   "scripts": {
@@ -363,7 +363,7 @@ Check the application logs to see if there are any errors reported.  In the exam
  npm ERR! errno 1
  npm ERR! testapp@1.0.0 start: `nuxt start`
 ```
-To resolve this issue, ensure that the package.json contains the correct start command mentioned [After Changes](#after-changes).
+To resolve this issue, ensure that the `package.json` contains the correct start command mentioned [After Changes](#after-changes).
 
 #### Incorrect Host
 

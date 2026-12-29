@@ -21,7 +21,7 @@ App Service Windows includes multiple versions of Tomcat for your choosing & use
 
 The platform maintains all avaliable runtimes within the read-only system drive therefore, the Web App can't modify any installations in the `C:\Program Files\`.
 
-To work around this with Tomcat, we'll walk through modifying the IIS configuration with a web.config to either pass arguments to the current process path or update the path entirely.
+To work around this with Tomcat, we'll walk through modifying the IIS configuration with a `web.config` to either pass arguments to the current process path or update the path entirely.
 
 **See below to learn more about the App Service File System or the HttpPlatformHandler:**
 >
@@ -94,7 +94,7 @@ This method allows for complete control over the Tomcat installation.
 3. Using Kudu, create a tomcat directory `C:\home\site\tomcat` Drag & drop the tomcat.zip to upload & unzip. (C:\home\site\tomcat)
     >  ![Tomcat Copy](/media/2021/12/tomcatcopy.png )
 
-4. Add a web.config within the wwwroot to point to new tomcat location
+4. Add a `web.config` within the wwwroot to point to new tomcat location
     ```xml
     <?xml version="1.0" encoding="UTF-8"?>
      <configuration>

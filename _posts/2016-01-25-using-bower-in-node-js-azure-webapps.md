@@ -18,7 +18,7 @@ sample app on github @ [https://github.com/prashanthmadi/Azure-bower-sample](ht
 **Automate Bower install process :** Azure Source Control deployment process would involve below steps
 
 1.  Moves content to azure web app
-2.  Creates default deployment script, if there isn’t one(deploy.cmd, .deployment files) in web app root folder
+2.  Creates default deployment script, if there isn’t one(`deploy.cmd`, .deployment files) in web app root folder
 3.  Run’s deployment script where it install’s npm modules
 
 At Step 2, Instead of deployment process creating a default script. We can include custom deployment script and change it's content to install all the modules listed in bower.json file.  Below steps would help you generate custom deployment script :
@@ -57,7 +57,7 @@ At Step 2, Instead of deployment process creating a default script. We can inclu
         "private": true
         }
 
-*   In deploy.cmd file include below lines of code after installing npm packages (after line 110). Change bower install folder based on your requirement.
+*   In `deploy.cmd` file include below lines of code after installing npm packages (after line 110). Change bower install folder based on your requirement.
 
         IF EXIST "%DEPLOYMENT_TARGET%\public\bower.json" (
         

@@ -56,12 +56,12 @@ ModuleNotFoundError: No module named 'dotenv'
 ## Scenarios for this to occur
 Below are some examples of how this can happen.
 
-### Missing package in requirements.txt
+### Missing package in `requirements.txt`
 [Python on App Service Linux](https://learn.microsoft.com/en-us/azure/app-service/configure-language-python) uses [Oryx's build logic](https://github.com/microsoft/Oryx/blob/main/doc/runtimes/python.md) to look for a `requirements.txt` in the codebase being deployed. One of the more simple scenarios for this to happen is forgetting to include a package that's actually being referenced in code within the `requirements.txt` file.
 
-Take the below requirements.txt  and app.py for example, which is for a very basic Flask application - this is just using `dotenv` as an example, but this can happen with any package:
+Take the below `requirements.txt`  and app.py for example, which is for a very basic Flask application - this is just using `dotenv` as an example, but this can happen with any package:
 
-(requirements.txt)
+(`requirements.txt`)
 ```
 Flask
 ```
@@ -86,9 +86,9 @@ File "/tmp/8dac8b8e875e905/app.py", line 2, in <module>
 ModuleNotFoundError: No module named 'dotenv'
 ```
 
-Changing your requirements.txt to include the missing package reference and redeploying will be the solution to this problem:
+Changing your `requirements.txt` to include the missing package reference and redeploying will be the solution to this problem:
 
-(requirements.txt)
+(`requirements.txt`)
 ```
 Flask
 python-dotenv

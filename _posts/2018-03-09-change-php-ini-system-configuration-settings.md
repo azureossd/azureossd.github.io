@@ -11,7 +11,7 @@ header:
     teaser: /assets/images/phplogo.svg
 ---
 
-PHP\_INI\_SYSTEM level settings cannot be changed from .user.ini or ini\_set function. To make change for PHP\_INI\_SYSTEM settings on Azure web app, follow the steps,
+PHP\_INI\_SYSTEM level settings cannot be changed from `.user.ini` or ini\_set function. To make change for PHP\_INI\_SYSTEM settings on Azure web app, follow the steps,
 
 1. Add an App Setting to your Web App with the key PHP\_INI\_SCAN\_DIR and value d:\\home\\site\\ini
 

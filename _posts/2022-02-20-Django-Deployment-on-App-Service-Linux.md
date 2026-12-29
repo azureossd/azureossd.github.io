@@ -136,7 +136,7 @@ This section provides information for creating, configuring, and deploying a Dja
 7. To prep ourselves for deployment later, lets add the following content:
 
 
-In your `mysite` folder that **contains** manage.py, run the command `python manage.py startapp polls`. This will create a directory in your Django project named `polls`. 'polls' can be any arbitrary name. The command `startapp` creates another Django 'app' within your project. This will generate the following folder **alongside** your existing `mysite` folder:
+In your `mysite` folder that **contains** `manage.py`, run the command `python manage.py startapp polls`. This will create a directory in your Django project named `polls`. 'polls' can be any arbitrary name. The command `startapp` creates another Django 'app' within your project. This will generate the following folder **alongside** your existing `mysite` folder:
 
   ```
   mysite/
@@ -697,7 +697,7 @@ stages:
 
     - **Resolution**: Ensure the missing package in the `ModuleNotFound` error is actually added in your `requirements.txt` with its appropriate name.
         
-## Requirements.txt or .py files not found during deployment
+## `Requirements.txt` or .py files not found during deployment
 
   **Scenario**: When deploying from you may see a `Could not find setup.py or requirements.txt; Not running pip install`:
 

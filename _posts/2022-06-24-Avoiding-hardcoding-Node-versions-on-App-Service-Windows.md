@@ -32,11 +32,11 @@ Since this is set to ~16, this would target the latest minor available of Node v
 
 **This is the recommended method** and can help avoid the scenarios encountered as described earlier. This should be done regardless of the `web.config` and/or `iisnode.yml` configuration.
 
-> **NOTE**: This assumes you are not additionally hardcoding a version within web.config or iisnode.yml
+> **NOTE**: This assumes you are not additionally hardcoding a version within `web.config` or `iisnode.yml`
 
 You can read further about this [here.](https://docs.microsoft.com/en-us/azure/app-service/configure-language-nodejs?pivots=platform-windows#set-nodejs-version)
 
-## Web.Config
+## `Web.Config`
 
 > **NOTE**: Ensure that `WEBSITES_NODE_DEFAULT_VERSION` is set appropriately as mentioned [here](#in-the-azure-portal) if you will be attempting the below methods.
 
@@ -125,7 +125,7 @@ We can see that if we echo out `%ProgramFiles%\nodejs\%WEBSITE_NODE_DEFAULT_VERS
 ![Kudu Node Version](/media/2022/06/azure-ossd-node-versions-2.png)
 
 
-## iisnode.yml
+## `iisnode.yml`
 
 > **NOTE**: Ensure that `WEBSITES_NODE_DEFAULT_VERSION` is set appropriately as mentioned [here](#in-the-azure-portal) if you will be attempting the below methods.
 
@@ -135,7 +135,7 @@ You can change `iisnode` through [`iisnode.yml`](https://github.com/tjanczuk/iis
 
 `nodeProcessCommandLine: D:\Program Files (x86)\nodejs\16.13.0\node.exe`
 
-This is hardcoding to a specific path and can cause the same problems mentioned in the **Web.Config** section.
+This is hardcoding to a specific path and can cause the same problems mentioned in the **`Web.Config`** section.
 
 **Recommended**:
 
@@ -150,10 +150,10 @@ If absolutely needing to have a full path in `nodeProcessCommandLine`, you can s
 
 **Resolution**:
 
-Ensure that the targetted path for node with the web.config is pointing to a valid and existing path. Additionally ensure there is no syntax errors which may cause the path to be interpreted as invalid.
+Ensure that the targetted path for node with the `web.config` is pointing to a valid and existing path. Additionally ensure there is no syntax errors which may cause the path to be interpreted as invalid.
 
 
-### The iisnode module is unable to start the node.exe process. Make sure the node.exe executable is available at the location specified in the system.webServer/iisnode/@nodeProcessCommandLine element of web.config. By default node.exe is expected in one of the directories listed in the PATH environment variable.
+### The iisnode module is unable to start the node.exe process. Make sure the node.exe executable is available at the location specified in the system.webServer/iisnode/@nodeProcessCommandLine element of `web.config`. By default node.exe is expected in one of the directories listed in the PATH environment variable.
 
 <br>
 

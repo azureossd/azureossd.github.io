@@ -262,11 +262,11 @@ You can view the Maven task documentation for further configuration [here](https
 
 #### Troubleshooting
 
-##### Mismatch of web.config and jar file in /home/site/wwwroot in concurrent deployments. 
+##### Mismatch of `web.config` and jar file in /home/site/wwwroot in concurrent deployments.
 Eg: When you deploy the code from Azure DevOps and CLI / Eclipse simultaneously
 
 1. Add YOUR_JAR with value 'app' in the pipeline -> variables section.
-2. Add **&lt;finalName&gt;app&lt;/finalName&gt;** in the pom.xml -> build tag
+2. Add **&lt;finalName&gt;app&lt;/finalName&gt;** in the `pom.xml` -> build tag
 
 ```xml
 <build>
@@ -280,7 +280,7 @@ Eg: When you deploy the code from Azure DevOps and CLI / Eclipse simultaneously
 </build>
 ```
 
-**Note** If you don't follow this approach, the Azure DevOps considers a different jar file name (same as your local machine) and whereas the CLI commands creates the jar as app.jar, hence it will conflict with the web.config configuration, hence your app in Azure won't run as expected.
+**Note** If you don't follow this approach, the Azure DevOps considers a different jar file name (same as your local machine) and whereas the CLI commands creates the jar as app.jar, hence it will conflict with the `web.config` configuration, hence your app in Azure won't run as expected.
 
 ### Gradle
 
@@ -376,7 +376,7 @@ stages:
 
 #### Troubleshooting
 
-##### Mismatch of web.config and jar file in /home/site/wwwroot in concurrent deployments
+##### Mismatch of `web.config` and jar file in /home/site/wwwroot in concurrent deployments
 
 1. Add YOUR_JAR with value 'app' in the pipeline -> variables section.
 2. Add the following section in the build.gradle file in your project

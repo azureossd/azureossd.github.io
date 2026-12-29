@@ -95,7 +95,7 @@ The workaround for this would be to create an app service [startup script](https
 
    You can access your default docker log files by reviewing the following documentation: [Access Log Files](https://learn.microsoft.com/azure/app-service/troubleshoot-diagnostic-logs#access-log-files)
 
- - Create a file named startup.sh, with the following file structure. 
+ - Create a file named `startup.sh`, with the following file structure.
 
     `#!/bin/sh`
     

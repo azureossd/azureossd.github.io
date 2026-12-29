@@ -57,7 +57,7 @@ require stack:
 ```
 In this case, `express` is the missing module - but this could happen for any module installed via package manager.
 
-## Package is missing in package.json
+## Package is missing in `package.json`
 The more obvious reason for this to occur is the package is missing in your `package.json`.
 If you attempt to import a package that 1) doesn't exist in your `package.json` and 2) does not exist in `node_modules`, you'll receive this error. 
 

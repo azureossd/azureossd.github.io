@@ -143,7 +143,7 @@ At this point, you have all the data exported from on premise to the ClearDB dat
 
 [![clip_image028](/media/2019/03/2210.clip_image028_thumb_3D116249.jpg "clip_image028")](/media/2019/03/1205.clip_image028_5D98A1FB.jpg)
 
-Once you have copied all your code (wordpress code) from on premise to Azure, you can open the files using WebMatrix (on windows) or download the code to local machine using FTP and modify and upload the file back. In our Wordpress migration, we will need to modify one file which is under site/wwwroot. The file name is wp-config.php. You will need to modify all four of these values to match what we got in connection string.
+Once you have copied all your code (wordpress code) from on premise to Azure, you can open the files using WebMatrix (on windows) or download the code to local machine using FTP and modify and upload the file back. In our Wordpress migration, we will need to modify one file which is under site/wwwroot. The file name is `wp-config.php`. You will need to modify all four of these values to match what we got in connection string.
 
 [![clip_image029](/media/2019/03/6763.clip_image029_thumb_33B82DC6.png "clip_image029")](/media/2019/03/8562.clip_image029_3F4DEB05.png)
 

@@ -196,7 +196,7 @@ fi
 > **NOTE**: We're just copying directly over to sites-enabled since the 000-default.conf already exists there.
 
 5. Upload this startup script to the application using an FTP client. Place this under /home. This must be a Bash script (.sh file extension).
-6. Go to the App Service and then choose **Configuration** -> **General Settings** and in the **Startup command** field enter `/home/startup.sh` - Note, startup.sh is just an example name. Replace this with the Bash script name you uploaded.
+6. Go to the App Service and then choose **Configuration** -> **General Settings** and in the **Startup command** field enter `/home/startup.sh` - Note, `startup.sh` is just an example name. Replace this with the Bash script name you uploaded.
 
    ![PHP Apache startup script](/media/2022/06/azure-ossd-php-request-headers-1.png)
 
@@ -229,7 +229,7 @@ fi
 ```
 
 5. Upload this startup script to the application using an FTP client. Place this under /home. This must be a Bash script (.sh file extension).
-6. Go to the App Service and then choose **Configuration** -> **General Settings** and in the **Startup command** field enter `/home/startup.sh` - Note, startup.sh is just an example name. Replace this with the Bash script name you uploaded.
+6. Go to the App Service and then choose **Configuration** -> **General Settings** and in the **Startup command** field enter `/home/startup.sh` - Note, `startup.sh` is just an example name. Replace this with the Bash script name you uploaded.
 
    ![PHP NGINX startup script](/media/2022/06/azure-ossd-php-request-headers-2.png)
 

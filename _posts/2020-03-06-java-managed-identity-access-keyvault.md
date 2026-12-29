@@ -30,7 +30,7 @@ This document will provide steps and example to access keys and secrets in Azure
 ![Image description](/media/2020/03/mibelhe-access_policy.jpg)
 
 3. Clone this repo locally : https://github.com/milindvb/mbJavaSpringAzureManagedIdentity
-4. Edit pom.xml and change the following:
+4. Edit `pom.xml` and change the following:
 
        ```
        <!-- Web App information -->
@@ -55,7 +55,7 @@ In file /src/main/java/com/mibelhe/mbjavajib/PublishController.java
 In the above code, replace "mykey" with your vault name and "MY-TEST-SECRET" and "myappkey" with your secret and key names.     
 
 
-6. Save pom.xml and build using "mvn clean package"
+6. Save `pom.xml` and build using "mvn clean package"
 ```
 $ mvn clean package
 [INFO] Scanning for projects...

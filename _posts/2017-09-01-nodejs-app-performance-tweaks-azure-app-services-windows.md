@@ -43,7 +43,7 @@ First Scenario is very rare.
 
 By Default, every app instance would use only one node.exe process in Azure App Service. Let's say if you are on a medium/Large instance of app service plan(with >1 core processor) than you might not be fully utilizing machine. To increase number of node.exe's per instance,
 
-*   Create a iisnode.yml file in app root folder and add below line of code
+*   Create a `iisnode.yml` file in app root folder and add below line of code
 
     nodeProcessCountPerApplication:0  
     
@@ -64,7 +64,7 @@ Refer [Enable Browser Cache](https://prmadi.com/enable-browser-cache-in-azure-we
 
 ### Serve Static files at IIS level/ Use CDN
 
-Check if your web.config file has a Static Content rule and make sure to serve all static files at IIS level.
+Check if your `web.config` file has a Static Content rule and make sure to serve all static files at IIS level.
 
     <!-- First we consider whether the incoming URL matches a physical file in the /public folder -->  
      <rule name="StaticContent">

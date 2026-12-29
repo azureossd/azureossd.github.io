@@ -19,7 +19,7 @@ JpGraph is a graph creating library for PHP5 and PHP7.0. The library is complete
 
 2. After downloading the library, extract and FTP "src" folder to web app. In this demo, I put it at D:\\home\\site\\wwwroot\\jpgraph 
 
-3. Add the library to include_path in ".user.ini", e.g.
+3. Add the library to include_path in "`.user.ini`", e.g.
 
 >include_path='.;D:\\home\\site\\wwwroot\\jpgraph\\src'
 

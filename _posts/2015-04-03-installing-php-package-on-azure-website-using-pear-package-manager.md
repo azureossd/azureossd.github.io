@@ -53,7 +53,7 @@ All installed packages are located under "/wwwroot/pear", you can find them from
 
 5\. In the case you use default PHP runtime environment on Azure, you cannot modify php.ini to include pear path,
 
-you will need to do this in .user.ini, add following line in your .user.ini:
+you will need to do this in `.user.ini`, add following line in your `.user.ini`:
 
   include_path=".;D:\\home\\site\\wwwroot\\pear"
 

@@ -19,7 +19,7 @@ A large part of software development involves troubleshooting. Logging is one of
 **Enable logging on Windows**: Below are the two ways of achieving it
 
 1.  Using portal
-2.  Using iisnode.yml file
+2.  Using `iisnode.yml` file
 
 **Using Portal**
 
@@ -45,12 +45,12 @@ A large part of software development involves troubleshooting. Logging is one of
 
 *   The logging-errors.txt captures all the uncaught exceptions that occur at the run time of your application.
 
-**Using iisnode.yml**
+**Using `iisnode.yml`**
 
-*   This option requires you to create a new file called **iisnode.yml** (This specifies all the configuration at the iisnode level)
+*   This option requires you to create a new file called **`iisnode.yml`** (This specifies all the configuration at the iisnode level)
 *   Go to the kudu site of your webapp ([https://{webapp_name}.scm.azurewebsites.net](https://%7bwebapp_name%7d.scm.azurewebsites.net))
 *   Click on **Debug Console –>** **cmd –>** **site –> wwwroot**
-*   Create a file named iisnode.yml and place the content below
+*   Create a file named `iisnode.yml` and place the content below
 
         loggingEnabled: true
 

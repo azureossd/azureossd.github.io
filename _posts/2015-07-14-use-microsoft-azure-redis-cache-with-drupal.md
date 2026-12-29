@@ -29,7 +29,7 @@ author_name: Yi Wang
 
 [![](/media/2019/03/4572.download-composer.PNG)](/media/2019/03/4572.download-composer.PNG)
 
-\- Modify include\_path in .user.ini: add include\_path='.;D:\\home\\site\\wwwroot\\predis' )\
+\- Modify include\_path in `.user.ini`: add include\_path='.;D:\\home\\site\\wwwroot\\predis' )\
 - Require Predis package before use it: Add  require("predis/autoload.php"); in PHP code
 
 4\. Configure Redis in Drupal:\

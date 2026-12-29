@@ -11,10 +11,13 @@ categories:
 date: 2017-01-09 09:57:41
 author_name: Yi Wang
 header:
-    teaser: /assets/images/xdebug_logo.svg
+    teaser: /assets/images/Xdebug_Logo.svg
 ---
 
-By [Yi Wang](wangyi@microsoft.com) and [Mangesh Sangapu](mangapu@microsoft.com)
+> **Historical guidance:** PHP is no longer supported as a built-in runtime on App Service on Windows. Move PHP workloads to [App Service on Linux](https://learn.microsoft.com/en-us/azure/app-service/configure-language-php). The Xdebug 2 and Windows DLL settings below are not for current PHP deployments.
+{: .notice--warning}
+
+By Yi Wang and Mangesh Sangapu
 
 1.  Find the matching version of xdebug extension from "D:\\devtools\\xdebug\\2.4.0\\",for example, if you have PHP 5.6, use "D:\\devtools\\xdebug\\2.4.0\\php\_5.6\\php\_xdebug-2.4.0-5.6-vc11-nts.dll". To access D: drive, use Kudu &lt;your-website-name>.scm.azurewebsites.net, or "Advanced Tools" in Azure portal,
 
@@ -26,15 +29,19 @@ By [Yi Wang](wangyi@microsoft.com) and [Mangesh Sangapu](mangapu@microsoft.com)
 
 3.  Create Xdebug profile output directory "D:\\home\\site\\wwwroot\\bin\\xdebug_profiles"
 
-4.  Create "D:\\home\\site\\wwwroot\\.user.ini", add follow in settings in ".user.ini"
-    
-    xdebug.profiler\_enable=0 xdebug.profiler\_output\_dir="D:\\home\\site\\wwwroot\\bin\\xdebug\_profiles" xdebug.profiler\_enable\_trigger=1
+4.  Create `D:\home\site\wwwroot\.user.ini` and add these settings:
+
+    ```ini
+    xdebug.profiler_enable = 0
+    xdebug.profiler_output_dir = "D:\home\site\wwwroot\bin\xdebug_profiles"
+    xdebug.profiler_enable_trigger = 1
+    ```
     
     (Note: To enable Xdebug all the time, set "xdebug.profiler\_enable=1", and remove "xdebug.profiler\_enable_trigger" )
     
 5.  Trigger Xdebug profiling as "http://&lt;your-site>/&lt;page-name>.php?XDEBUG_PROFILE=1"
 
-  **Additional Settings** To append the filename to the xdebug output filename, use the following setting in .user.ini: xdebug.trace\_output\_name = cachegrind.out.%s
+  **Additional Settings** To append the filename to the xdebug output filename, use the following setting in `.user.ini`: xdebug.trace\_output\_name = cachegrind.out.%s
 
 |**Specifier**|**Meaning**|**Example Format**|**Example Filename**|
 |----|----|----|----|
@@ -48,4 +55,6 @@ By [Yi Wang](wangyi@microsoft.com) and [Mangesh Sangapu](mangapu@microsoft.com)
 
 [Wincache Grind](http://ceefour.github.io/wincachegrind/)
 
-[QCacheGrind](https://sourceforge.net/projects/qcachegrindwin/)   **Xdebug Reference Documentation** [https://xdebug.org/docs/](https://xdebug.org/docs/)   **More reference** [Troubleshooting PHP Performance in Microsoft Azure Web Sites with Xdebug](https://blogs.msdn.microsoft.com/waws/2014/04/04/troubleshooting-php-performance-in-microsoft-azure-web-sites-with-xdebug/)
+[QCacheGrind](https://sourceforge.net/projects/qcachegrindwin/)
+
+[Xdebug profiling reference](https://xdebug.org/docs/profiler)

@@ -81,7 +81,7 @@ app.listen(port, () => {
 
 **NOTE**: The example above is **not** intended to show how to proxy requests from the Front End to the Backend in terms of API calls, like using the `proxy` property in `package.json` or the `isomorphic-fetch` package. This is outside the scope of this post.
 
-## Update package.json (Express.js)
+## Update `package.json` (Express.js)
 To avoid the need for a custom deployment script, we can edit our `package.json` to take advance of [Oryx's build and run logic](https://github.com/microsoft/Oryx/blob/main/doc/runtimes/nodejs.md#build). The same change outlined here can also be used for GitHub Actions and Azure DevOps Pipelines, to make installing and building packages and SPA content more simple.
 
 In your `package.json` at the **root** of your repository, **relative** to `server.js`, change your `scripts` property to the following:

@@ -50,7 +50,7 @@ When using PHPMyAdmin via SiteExtension or with MySQL in-app on Azure Web Apps, 
         post_max_size=30M
 
 
-8. Go to the wwwroot directory and create a ".user.ini" file.
+8. Go to the wwwroot directory and create a "`.user.ini`" file.
 
 9. Edit the file and add the same values as mentioned in step 7 above. This will modify the Local values.
 
