@@ -46,8 +46,8 @@ Below steps would help you generate custom deployment script :
 
 \- Above command will generate the files required to deploy your site, mainly:
 
-` .deployment - Contains the command to run for deploying your site.  
-`deploy.cmd` - Contains the deployment script.`
+- `.deployment` contains the command used to deploy your site.
+- `deploy.cmd` contains the deployment script.
 
 [![](/media/2019/03/0804.custom_deployment.jpg)](/media/2019/03/0804.custom_deployment.jpg)
 

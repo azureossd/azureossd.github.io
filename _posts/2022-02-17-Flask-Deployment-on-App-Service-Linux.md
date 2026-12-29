@@ -503,7 +503,7 @@ stages:
 
     - **Resolution**: Ensure the missing package in the `ModuleNotFound` error is actually added in your `requirements.txt` with its appropriate name.
         
-## `Requirements.txt` or .py files not found during deployment
+## `requirements.txt` or .py files not found during deployment
 
   **Scenario**: When deploying from you may see a `Could not find setup.py or requirements.txt; Not running pip install`:
 

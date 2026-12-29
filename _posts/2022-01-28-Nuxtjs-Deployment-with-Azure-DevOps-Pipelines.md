@@ -94,11 +94,11 @@ create-nuxt-app v4.0.0
    ╰──────────────────────────────────────────╯
 
  ``` 
-## Modify the `Package.json`
+## Modify the `package.json`
 
 We'll be installing all of the Node modules using Azure DevOps and zipping the contents and deploying using "ZipDeploy" directly to the App Service.  We'll need to modify the `package.json` to use the direct path of nuxt to start the app.
 
-### Original `Package.json`
+### Original `package.json`
 
 ```bash
   "scripts": {
