@@ -22,7 +22,7 @@ If you are receiving a 500 error on your node.js webapp, Here are few things whi
 
 1) Watch error info on web page (not recommended for production app)
 
-  Include below line of code in iisnode.yml file at webapp root folder(D:\\home\\site\\wwwroot).
+  Include below line of code in `iisnode.yml` file at webapp root folder(D:\\home\\site\\wwwroot).
 
     devErrorsEnabled: true
 
@@ -60,7 +60,7 @@ stderror: console.error("error content") - error content would be visible in XXX
 
 You can turn-on these stdout and stderr using below two ways
 
-1) Using iisnode.yml file : Include below line of code in iisnode.yml file at webapp root folder(D:\\home\\site\\wwwroot).
+1) Using `iisnode.yml` file : Include below line of code in `iisnode.yml` file at webapp root folder(D:\\home\\site\\wwwroot).
 
     loggingEnabled: true
 
@@ -75,11 +75,11 @@ You can turn-on these stdout and stderr using below two ways
 
 **Below content explains how to remotely debug your Node.js application deployed on Azure Web Apps using the node-inspector debugger.**
 
-**1) Enter below line of code in iisnode.yml file at webapp root folder(D:\\home\\site\\wwwroot).**
+**1) Enter below line of code in `iisnode.yml` file at webapp root folder(D:\\home\\site\\wwwroot).**
 
     debuggingEnabled: true
 
-**2) Check if your web.config file has below rule, else Include it.**
+**2) Check if your `web.config` file has below rule, else Include it.**
 
     <rule name="NodeInspector" patternSyntax="ECMAScript" stopProcessing="true">  <match url="^server.js\/debug[\/]?" /> </rule>
 
@@ -91,7 +91,7 @@ You can turn-on these stdout and stderr using below two ways
 
 **More Debug Info:**
 
-**1) Enter below line of code in iisnode.yml file at webapp root folder(D:\\home\\site\\wwwroot)**.
+**1) Enter below line of code in `iisnode.yml` file at webapp root folder(D:\\home\\site\\wwwroot)**.
 
     debugHeaderEnabled: true
 

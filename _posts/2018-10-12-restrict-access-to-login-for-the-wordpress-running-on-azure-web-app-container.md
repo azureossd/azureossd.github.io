@@ -14,13 +14,13 @@ header:
     teaser: /assets/images/WordPress.png
 ---
 
-For WordPress sites that running on Apache server in Azure web app for containers, here is sample code to restrict access to login pages, such as wp-login.php or wp-admin 
+For WordPress sites that running on Apache server in Azure web app for containers, here is sample code to restrict access to login pages, such as `wp-login.php` or wp-admin
 
-1. FTP to files in /home/site/wwwroot, find the file ".htaccess" (create one if it does not exist) 
+1. FTP to files in /home/site/wwwroot, find the file "`.htaccess`" (create one if it does not exist)
 
 ![](/media/2018/10/ftp21-500x306.png)
 
-2. Add the code below to ".htaccess", replace the IP "xx.xx.xx.xx" by that you allow to access wp-login.php
+2. Add the code below to "`.htaccess`", replace the IP "xx.xx.xx.xx" by that you allow to access `wp-login.php`
 
         <Files wp-login.php>
         Order Deny,Allow
@@ -29,4 +29,4 @@ For WordPress sites that running on Apache server in Azure web app for container
         Allow from env=AllowAccess
         </Files>
 
-**Note:** Since /wp-admin will direct to wp-login.php, no need to define the rule for wp-admin
+**Note:** Since /wp-admin will direct to `wp-login.php`, no need to define the rule for wp-admin

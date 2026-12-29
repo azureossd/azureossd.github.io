@@ -47,15 +47,9 @@ When deploying your application to Blessed Images - it should be known that thes
 - **Tomcat**:
     - Port is 80 the default exposed port for the Tomcat Blessed Image. A WAR or JSP pages can be deployed here - which is what Tomcat will run.
 
-- **Go**:
-    - Port is 8080 the default exposed port for the Go Blessed Image (experimental). A Go HTTP Web Server is expected to be brought in the code being deployed. This can be listened on by the application in a ways uch as - `err := http.ListenAndServe(":8080", nil)`
-
-- **Ruby**:
-    - Port is 8080 the default exposed port for the Ruby Blessed Image. 
+Go and Ruby are no longer supported as built-in stacks on App Service on Linux. Use [Web App for Containers with your own Linux container image](https://learn.microsoft.com/en-us/azure/app-service/quickstart-custom-container) for those workloads and configure the port that your application listens on.
 
 ## How to change the exposed port
-Adding the App Setting `PORT` to your new value will change the listening port. This will change the port exposed for the container in the `docker run` command.
+Keep the built-in stack's default unless you need to change it. For built-in stacks that use the `PORT` app setting, configure the application or startup command to listen on the same port. Setting an environment variable does not change a listener that hardcodes a different port.
 
-Assuming the application is listening for the `PORT` environment variable (if applicable), this should be generally fine. If you're hardcoding the value and make this change, your container will likely time out on startup due to the port value mismatch.
-
-See this post - [Whats the difference between PORT and WEBSITES_PORT](https://azureossd.github.io/2023/02/15/Whats-the-difference-between-PORT-and-WEBSITES_PORT/index.html) - for more.
+For custom images, follow the [port guidance for classic and sidecar-enabled containers](/2023/02/15/Whats-the-difference-between-PORT-and-WEBSITES_PORT/).

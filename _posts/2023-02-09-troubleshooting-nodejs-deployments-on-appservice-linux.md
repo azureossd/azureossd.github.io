@@ -67,8 +67,8 @@ But you can let App Service Build provider builds the assets for you adding thes
 The Node.js toolset is run when the following conditions are met:
 
 One of these files is found in the root of the repo:
-- package.json
-- package-lock.json
+- `package.json`
+- `package-lock.json`
 - yarn.lock
 
 One of these files is found in the root of the repo:
@@ -88,7 +88,7 @@ If Oryx is not finding any condition met then it will not detect any platform or
 - `Platform 'nodejs' version 'xx' is unsupported.`
 
 **Actions**
-- Using a particular node.js framework defined in package.json? If yes, try the default node.js version assigned by the runtime and redeploy.
+- Using a particular node.js framework defined in `package.json`? If yes, try the default node.js version assigned by the runtime and redeploy.
 - Validate if the Node.js framework is a supported stack runtime from [Support Timeline](https://github.com/Azure/app-service-linux-docs/blob/master/Runtime_Support/node_support.md). If this is valid then create a support case to report the issue.
 
 ## Kudu Parent process crashed
@@ -172,7 +172,7 @@ If Oryx is not finding any condition met then it will not detect any platform or
 - Command Permissions are missing or trying to install libraries at Kudu container level
 
 **Actions**
-- Validate your package.json and modify script location to `./node_modules/<library>/bin/<npm_executable>`, check this [reference](https://azureossd.github.io/2022/10/24/NPM-Executables-not-being-found-at-startup-on-App-Service-Linux/index.html) for more information.
+- Validate your `package.json` and modify script location to `./node_modules/<library>/bin/<npm_executable>`, check this [reference](https://azureossd.github.io/2022/10/24/NPM-Executables-not-being-found-at-startup-on-App-Service-Linux/index.html) for more information.
 - If you are using pre-post scripts from `package.json` or using `Oryx (PRE_BUILD_) and/or (POST_BUILD_) commands` or `Custom Command (CUSTOM_BUILD_COMMAND)` and installing libraries that requires `sudo permission` or elevated permissions at Kudu container level. It tends to fail since Kudu has limited permissions and not be able to install sudo or any library at the container level.
 - Validate which command is failing and if this is called from `package.json`, review if this npm executable is generated in bin folder
 - Is this running locally? Validate with your dev local environment
@@ -188,7 +188,7 @@ If Oryx is not finding any condition met then it will not detect any platform or
 -  Review how the library is imported, review for models or classes that are properly exported for other file. 
 - It can be related to Common js interop with ES modules. 
 - Review for tsconfig.json types.
-- Review package.json to include typescript
+- Review `package.json` to include typescript
 
 ##  Error installing dependencies that requires C/C++ compilation 
 
@@ -255,7 +255,7 @@ If Oryx is not finding any condition met then it will not detect any platform or
 **Actions**
 - Identify which dependency needs upgrade to current nodejs version
 - Downgrade nodejs version if possible
-- Remove package.json, pull new modules and test
+- Remove `package.json`, pull new modules and test
 
 ## Oryx build was aborted after 60 seconds
 

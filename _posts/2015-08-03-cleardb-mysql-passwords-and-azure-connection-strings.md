@@ -100,6 +100,6 @@ Now that the ClearDB password is updated, we will update your “Connection Stri
 
 > In this example, we’ll look at WordPress Database Configuration.
 
-> In the file, wp-config.php, update ‘DB\_PASSWORD’ to the newly generated password:
+> In the file, `wp-config.php`, update ‘DB\_PASSWORD’ to the newly generated password:
 
 > ![](/media/2019/03/3288.06_wordpress_password.png)

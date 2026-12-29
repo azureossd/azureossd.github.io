@@ -6,7 +6,7 @@ tags:
     - Compression
     - Configuration
     - Deployment
-=categories:
+categories:
     - Deployment    
     - How-To
     - Configuration
@@ -46,7 +46,10 @@ This applies to both Blessed Images and Web Apps for Containers.
 - For Blessed Images, the Docker container used for the application stack you're deploying to has a certain default exposed port. This can be viewed [here - Default exposed ports of Azure App Service Linux Blessed Images](https://azureossd.github.io/2023/03/24/Default-exposed-ports-of-Azure-App-Service-Linux-Blessed-Images/index.html). If you're listening on a different port on your application server versus what's actually exposed when the container is ran, then the container will time out, as the request is not being forwarded to the application port as it's not properly listening on the exposed port. You can change this with the `PORT` App Setting, which is discussed in the linked post.
 
 **Web Apps for Containers**:
-- The port exposed by the Docker container when using WaFC is generally up to the user. This is either through the `WEBSITES_PORT` App Setting and/or the `EXPOSE` instruction in the Dockerfile. In most cases, the application _should_ be listening on the same port that's exposed by the container. If there is a mismatch here, the container will time out on startup.
+- **Classic custom container:** Set [`WEBSITES_PORT`](https://learn.microsoft.com/en-us/azure/app-service/configure-custom-container#configure-port-number) when the application listens on a port other than the platform default. This setting tells App Service where to send requests; it does not change the port your code listens on.
+- **Sidecar-enabled custom container:** In **Deployment Center > Containers**, set the **Port** for the [main container](https://learn.microsoft.com/en-us/azure/app-service/configure-sidecar) to the application's listening port. This is the main container's `targetPort` in its configuration. `WEBSITES_PORT` does not control routing in this mode. Only the main container receives external traffic.
+
+In either mode, bind the application to `0.0.0.0` and make sure its listener matches the configured port. A Dockerfile `EXPOSE` instruction alone does not start a listener.
 
 For Blessed Images, you may also need to update the application code to listen on the `PORT` environment variable for easier usage in addition to the above.
 

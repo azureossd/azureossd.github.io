@@ -105,7 +105,7 @@ listen = 9000
 user = root
 group = root
 ```
-(startup.sh)
+(`startup.sh`)
 
 ```bash
 #!/bin/bash

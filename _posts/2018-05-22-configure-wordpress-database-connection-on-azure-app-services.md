@@ -15,9 +15,9 @@ header:
 
 Configure WordPress Database Connection on Azure App Services
 
-For WordPress sites hosted on Azure App Services, there are two ways to configure database connection in wp-config.php. When you modify database connection for WordPress, verify the connection from wp-config.php.
+For WordPress sites hosted on Azure App Services, there are two ways to configure database connection in `wp-config.php`. When you modify database connection for WordPress, verify the connection from `wp-config.php`.
 
-1. Current WordPress installed on Azure App Services pull database connection information from hosting environment- code in wp-config.php reads data from environment variable.
+1. Current WordPress installed on Azure App Services pull database connection information from hosting environment- code in `wp-config.php` reads data from environment variable.
 
 If using MySQL in-app, connection info is in "D:\\home\\data\\mysql\\MYSQLCONNSTR\_localdb.txt" , no connection string needed in Application Settings.
 
@@ -27,7 +27,7 @@ If using Azure database for MySQL or other database services, define connection 
 
 [![](/media/2018/05/connstring.png)](/media/2018/05/connstring.png)   
 
-**Code in wp-config.php :**
+**Code in `wp-config.php` :**
 
     $connectstr_dbhost = '';
     $connectstr_dbname = '';
@@ -60,9 +60,9 @@ If using Azure database for MySQL or other database services, define connection 
 
  
 
-2\. Some WordPress prefer to store the hard coded database information in wp-config.php - in this case, the connection is not impacted by connection string in Application Settings.
+2\. Some WordPress prefer to store the hard coded database information in `wp-config.php` - in this case, the connection is not impacted by connection string in Application Settings.
 
-**Code in wp-config.php:**
+**Code in `wp-config.php`:**
 
     /** MySQL database name */
     define('DB_NAME', 'database-name');

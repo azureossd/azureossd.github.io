@@ -21,13 +21,13 @@ Do you need to edit the memory\_limit and post\_max_size PHP settingson your Lin
 
 **Step 1: Login to the portal and go to the "Advanced Tools" section and go to the SSH option.** 
 
-**Step 2: Copy these entries and place them in the .htaccess file located at /home/site/wwwroot/ using your preferred method. I prefer to use vi.** 
+**Step 2: Copy these entries and place them in the `.htaccess` file located at /home/site/wwwroot/ using your preferred method. I prefer to use vi.**
 
 php\_value memory\_limit 256M 
 php\_value post\_max\_size 256M 
 php\_value upload\_max\_filesize 128M 
 
-**Step 3: Save the file using vi to add these entries into the .htaccess file. It should look something like this once you are done:** 
+**Step 3: Save the file using vi to add these entries into the `.htaccess` file. It should look something like this once you are done:**
 
 [![](/media/2018/09/SSH-Htaccess-Entry-500x238.png)](/media/2018/09/SSH-Htaccess-Entry.png) 
 
@@ -35,4 +35,4 @@ php\_value upload\_max\_filesize 128M
 
 [![](/media/2018/09/Wordpress-Upload-Dialog-500x105.png)](/media/2018/09/Wordpress-Upload-Dialog.png) 
 
-You can see that these settings have now been updated and no need to make a custom Docker image just to edit a few PHP variables.   Let me know what other interesting settings work in our .htaccess files in the comments below!
+You can see that these settings have now been updated and no need to make a custom Docker image just to edit a few PHP variables.   Let me know what other interesting settings work in our `.htaccess` files in the comments below!

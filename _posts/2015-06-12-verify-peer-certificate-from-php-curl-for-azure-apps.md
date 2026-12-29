@@ -19,7 +19,7 @@ curl\_setopt($ch, CURLOPT\_CAINFO, getcwd() . "\\cert\\ca-bundle.crt"); Note: ge
 
 #### 2\. Set curl.cainfo path in php.ini
 
-Since curl.cainfo is PHP\_INI\_SYSTEM directive, the value cannot be set in ".user.ini". You can change the setting with PHP\_INI\_SCAN_DIR, follow the steps:
+Since curl.cainfo is PHP\_INI\_SYSTEM directive, the value cannot be set in "`.user.ini`". You can change the setting with PHP\_INI\_SCAN_DIR, follow the steps:
 
 *   In the Azure Portal, select your web app and go to “Application Settings”.
 *   Go to the App Settings section and add the following key and value and press save.

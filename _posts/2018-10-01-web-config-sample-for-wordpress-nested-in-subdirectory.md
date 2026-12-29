@@ -18,11 +18,11 @@ In the case you installed another instance of WordPress in a subdirectory of mai
 
 ![](/media/2018/10/wordpress2-1.png)  
 
-if use "Post name" Permalink setting, with default web.config, articles in subdirectory might give 404 (not found), for example, 
+if use "Post name" Permalink setting, with default `web.config`, articles in subdirectory might give 404 (not found), for example,
 
 ![](/media/2018/10/notfound-1.png) 
 
-For this problem, you can modify web.config to exclude subdirectory "blogs" from main site rewrite rules, here is sample web.config,
+For this problem, you can modify `web.config` to exclude subdirectory "blogs" from main site rewrite rules, here is sample `web.config`,
 
     <?xml version="1.0" encoding="UTF-8"?>
     <configuration>

@@ -46,7 +46,7 @@ ls -la
 
 For Linux Apps, we need to utilize a startup command.  The Oracle instant client has a dependency, libaio1, which will need to be installed on startup.
 
-- Add file, startup.sh, to the root of your application (/home/site/wwwroot in most cases) with the following contents.
+- Add file, `startup.sh`, to the root of your application (/home/site/wwwroot in most cases) with the following contents.
 
 ```bash
 #!/bin/bash
@@ -57,7 +57,7 @@ apt install libaio1
 npm start
 ```
 
-- Then, set startup.sh as the startup script in the Startup Command box in Configuration > General Settings > Startup Command.
+- Then, set `startup.sh` as the startup script in the Startup Command box in Configuration > General Settings > Startup Command.
 
 ![startup command settings](/media/2024/01/oracle-client-startup-command-example.png)
 

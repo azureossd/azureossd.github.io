@@ -33,7 +33,7 @@ If you see the infamous "**Error establishing a database connection**", enable W
 
 \[25-Jul-2016 15:45:38 UTC\] PHP Warning: mysql\_connect(): php\_network_getaddresses: getaddrinfo failed: No such host is known. in D:\\home\\site\\wwwroot\\wp-includes\\wp-db.php on line 1520
 
-  After enabling the logs, if you see the messages above, verify the **database credentials** within wp-config.php, highlighted below:     ![2016-07-25 10_24_28-Start](/media/2015/10/2016-07-25-10_24_28-Start.png)
+  After enabling the logs, if you see the messages above, verify the **database credentials** within `wp-config.php`, highlighted below:     ![2016-07-25 10_24_28-Start](/media/2015/10/2016-07-25-10_24_28-Start.png)
 
 * * *
 

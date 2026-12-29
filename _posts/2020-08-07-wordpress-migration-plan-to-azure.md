@@ -18,15 +18,18 @@ date: 2020-08-07 12:00:00
 
 Looking to move your WordPress site to Azure App Services? Follow these steps to get started with your migration.
 
+> **Use App Service on Linux.** PHP is no longer supported as a built-in runtime on App Service on Windows. The current [WordPress Marketplace offering](https://learn.microsoft.com/en-us/azure/app-service/quickstart-wordpress) uses App Service on Linux and Azure Database for MySQL Flexible Server.
+{: .notice--warning}
+
 ## Before we begin
 
 You will need the following for this migration plan:
 
 1. Azure Subscription
-2. FTP Client
+2. An SFTP or FTPS client if your source host requires file transfer
 3. MySQL Client
 4. Info from old hosting provider/cloud solution:
-    - FTP credentials
+    - Secure file-transfer credentials
     - MySQL DB credentials
 
 ## Backup Steps
@@ -35,15 +38,11 @@ You will need the following for this migration plan:
 
 If you occasionally take backups of your site, you could use your latest backup for the migration. However, if you haven't taken a backup recently or you don't take regular backups, take a look at the following steps to gather a backup of your WordPress content.
 
-You will need to know your FTP credentials and an FTP client in order to complete these steps.
-
-Using your FTP client, connect to your site with your FTP credentials. You may need to navigate around to locate your WordPress content if you have multiple sites that use the same FTP credentials.
+Connect to the source site using SFTP or FTPS, as supported by your source host. If you have multiple sites, locate the correct WordPress installation before taking a backup.
 
 ![WordPress Source FTP Content](/media/2020/08/wordpress-source-ftp.png)
 
-The example above is connected via FTP into the folder /httpdocs where the WordPress content is located.
-
-Download all the WordPress content to your local machine for uploading later to your Azure App Service.
+The source host in this example stores the installation in `/httpdocs`. Back up `wp-content`, including plugins, themes, and uploads. Keep custom settings separately for reference, but do not copy the source site's `wp-config.php` over the destination configuration.
 
 ### Backup Your WordPress Database
 
@@ -103,34 +102,14 @@ If you have the MySQL command line installed, you could use this option as it wi
 Run the following command to gather a dump of your MySQL content:
 
 ```bash
-mysqldump --user=DBUSER --password=DBPASS --host=DBHOST --port=3306 DBNAME > backupdb.sql
+mysqldump --user=DBUSER --password --host=DBHOST --port=3306 DBNAME > backupdb.sql
 ```
 
 ## Creating your Azure App Service
 
-Log into your Azure Portal [https://portal.azure.com/](https://portal.azure.com/).
+Create the destination using the [WordPress on App Service quickstart](https://learn.microsoft.com/en-us/azure/app-service/quickstart-wordpress). Follow the [WordPress migration guide](https://learn.microsoft.com/en-us/azure/app-service/migrate-wordpress) to choose between plugin-based and manual migration.
 
-Once you have logged in, click **Create a resource** and search for **WordPress**. You can choose **WordPress** or **WordPress on Linux**.
-
-Click **Create** to start creating the new WordPress resource.
-
-Populate the required fields for your application that will fit your needs. For Windows (WordPress), ensure you are selecting **Azure Database for MySQL** for your **Database Provider**.
-
-![Azure Portal WordPress](/media/2020/08/portal-wp-windows.png)
-![Azure Portal WordPress on Linux](/media/2020/08/portal-wp-linux.png)
-
-Once your resources have successfully deployed, navigate to your Azure DB for MySQL resource. If you are unable to locate the resource, use the search bar at the top to search by name or resource type (Azure Database for MySQL Servers).
-
-Navigate to the **Connection security** blade, ensure that the following settings are set accordingly:
-
-- Allow access to Azure services: **Yes**
-- Firewall rules. Add the following:
-    - **AllowAll - 0.0.0.0 - 255.255.255.255**
-- Enforce SSL connection: **false**
-
-![Azure Portal MySQL Server](/media/2020/08/portal-mysql-security.png)
-
-These settings will ensure you are able to connect to the MySQL server from your client with no issue. You can always come back and modify these settings to be production ready.
+The Marketplace database is created behind a private virtual network. Use a client with access to that network or the phpMyAdmin option from the migration guide. Keep TLS enabled and do not open the database to all IP addresses for the import.
 
 ## Restore Steps
 
@@ -184,40 +163,15 @@ Click **Start Import** to start the import process.
 Run the following command to import your MySQL dump into your MySQL database:
 
 ```bash
-mysql --user=DBUSER --password=DBPASS --host=DBHOST --port=3306 DBNAME < backupdb.sql
+mysql --user=DBUSER --password --host=DBHOST --port=3306 --ssl-mode=REQUIRED DBNAME < backupdb.sql
 ```
 
 ### Restore Your WordPress Content
 
-Gather your FTP information for your App Service by going to the **Properties** blade for your App Service in the Azure Portal. Here you will be able to gather your **FTP host name** and **FTP/deployment user**. If you do not have a deployment user or know what the password is for the user, go back to the Overview Blade and select **Get publish profile**. This will download a XML file with your apps credentials. Locate a **publishMethod** with the value of **FTP**. Use the **userName** and **userPWD** fields for your FTP credentials.
-
-Using your FTP client, enter your **FTP host name**, **FTP username**, and **FTP user password**. This example is using FileZilla.
-
-![Filezilla Client](/media/2020/08/filezilla.png)
-
-Once you have connected to your App Service via FTP, navigate to **site/wwwroot**.
-
-Copy over all your content from your backup gathered earlier, except for the **wp-config.php** file. If you have specific **define()** inside your **wp-config.php**, modify and add them to the already existing **wp-config.php** file.
-
-In our **wp-config.php** file that gets deployed in Azure, the MySQL database info is stored in the Azure Portal. This will help keep your site secured as no hardcoded database information is stored on the site content.
+For a manual migration, upload the backed-up `wp-content` to the destination as described in the [migration guide](https://learn.microsoft.com/en-us/azure/app-service/migrate-wordpress). Keep the destination `wp-config.php`, which reads the database settings from App Service. Review any custom settings before carrying them over.
 
 ## Final Steps
 
-Once all our content and database information has been restored on Azure App Services, we now need to tie it all together.
+If you restored into a different database, update `DATABASE_NAME` in **Settings > Environment variables**. For a different MySQL server, follow the [database connection steps in the migration guide](https://learn.microsoft.com/en-us/azure/app-service/migrate-wordpress) instead of copying source credentials into the site's files.
 
-Navigate to your App Service on the Azure Portal. Open the **Configuration** blade.
-
-If you selected **WordPress on Linux**, you will need to add the following application settings:
-
-- ***NAME - VALUE***
-- DATABASE_HOST - *DBHOST*
-- DATABASE_NAME - *DBNAME*
-- DATABASE_USERNAME - *DBUSER*
-- DATABASE_PASSWORD - *DBPASS*
-
-If you selected **WordPress**, you will need to add the following connection string:
-
-- ***NAME - VALUE - TYPE***
-- MySQLServer - *MYCONNECTIONSTRING* - MySQL
-
-All the *italicized* values will need to updated with your MySQL Server info. You can find the connection string for MySQL by going to the Azure DB for MySQL resource in the Azure Portal. It will be in the **Connection strings** blade for **Web App**.
+Before moving traffic, verify that the destination serves pages and media, that permalinks work, and that you can sign in to the WordPress administration page.

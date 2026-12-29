@@ -15,7 +15,7 @@ date: 2015-09-28 15:58:00
 author_name: Mangesh Sangapu
 ---
 
-A web.config file is the settings and configuration for applications on IIS Server (ex: Azure Paas Websites ). But what if you’re coming from a Linux host – what then?
+A `web.config` file is the settings and configuration for applications on IIS Server (ex: Azure Paas Websites ). But what if you’re coming from a Linux host – what then?
 
 Well, there are few options:
 
@@ -23,11 +23,11 @@ Well, there are few options:
 
 > <http://www.htaccesstowebconfig.com/>
 >
-> As always, please verify the converted web.config rules on a development site before introducing them directly into production.
+> As always, please verify the converted `web.config` rules on a development site before introducing them directly into production.
 
 2\) IIS Manager
 
-> More on IIS Manager .htaccess conversions [here](../2015/04/23/converting-apache-htaccess-rules-to-web-config-using-iis-manager-for-azure-and-iis-websites)
+> More on IIS Manager `.htaccess` conversions [here](../2015/04/23/converting-apache-htaccess-rules-to-web-config-using-iis-manager-for-azure-and-iis-websites)
 
 3\) Manual Conversion
 
@@ -37,7 +37,7 @@ There is a good article on the equivalent components. It can be found here: <ht
 
 
 
-|Htaccess Component|	web.config equivalent|
+|Htaccess Component|	`web.config` equivalent|
 |----|---|
 |FilesMatch<br>Example:<br><FilesMatch "\\.(gif'&#124;'jpg&#124;^png)$"><br>Order allow, deny<br><\/FilesMatch> | requestFiltering<br>Example:<br>&lt;security><br>&lt;requestFiltering><br>&lt;fileExtensions><br>&lt;add fileExtension=”.gif” allowed=”true” /><br>&lt;add fileExtension=”.jpg” allowed=”true” /><br>&lt;add fileExtension=”.png” allowed=”false” /><br>&lt;/requestFiltering><br>&lt;/security>
 |Default Document<br># Set the default handler<br>DirectoryIndex index.php | &lt;defaultDocument><br>&lt;files><br>&lt;remove value=”index.php” /><br>&lt;add value=”index.php” /> <br>&lt;/files><br>&lt;/defaultDocument>

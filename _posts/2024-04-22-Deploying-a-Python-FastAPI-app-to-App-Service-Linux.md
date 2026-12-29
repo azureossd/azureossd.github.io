@@ -460,7 +460,7 @@ stages:
 ![Flask App](/media/2022/02/flask-deployment-linux-06.png)
 
 # Troubleshooting
-## Requirements.txt or .py files not found during deployment
+## `requirements.txt` or .py files not found during deployment
 
   **Scenario**: When deploying from you may see a `Could not find setup.py or requirements.txt; Not running pip install`:
 

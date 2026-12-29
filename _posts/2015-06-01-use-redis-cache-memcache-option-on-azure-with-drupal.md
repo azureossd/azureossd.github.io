@@ -9,11 +9,10 @@ date: 2015-06-01 13:58:00
 author_name: Yi Wang
 ---
 
-Memcache is commonly used with Drupal sites to improve performance. If you find memcache client not supporting "Memcached Cloud" or Memcachier on Azure, here is a workaround
+> **Historical guidance:** [Drupal 7 has reached end of life](https://www.drupal.org/association/blog/faqs-about-drupal-7s-end-of-life), and PHP is no longer supported as a built-in runtime on App Service on Windows. Move to a supported Drupal release on [App Service on Linux](https://learn.microsoft.com/en-us/azure/app-service/configure-language-php). For new Redis deployments, see [Azure Managed Redis](https://learn.microsoft.com/en-us/azure/redis/overview).
+{: .notice--warning}
 
-(refer to <https://azure.microsoft.com/en-us/documentation/articles/web-sites-connect-to-redis-using-memcache-protocol/> ).
-
- 
+This post records a legacy workaround that used a Memcache shim with Azure Cache for Redis. Do not use it as a new deployment guide.
 
 1\. Setup Redis Cache Service on Azure:
 
@@ -31,7 +30,7 @@ Copy REDIS\_HOST, REDIS\_KEY values from your Redis Cache subscription
 
 Set MEMCACHESHIM\_REDIS\_ENABLE to true
 
-Note: Enable NON-SSL port 6379 from Redis Cache if SSL port 6380 is not supported by client library.
+If the legacy client does not support TLS, replace or upgrade it instead of enabling a non-TLS port.
 
  
 
@@ -39,26 +38,14 @@ Note: Enable NON-SSL port 6379 from Redis Cache if SSL port 6380 is not supporte
 
 To add the PHP extension, copy the downloaded php\_memcache.dll to wwwroot/bin/ folder, add PHP EXTENSIONS to "app settings" in Azure management portal.
 
-For more detail, refer to <https://azure.microsoft.com/en-us/documentation/articles/web-sites-php-configure/>
+4\. The Drupal 7 [Memcache module](https://www.drupal.org/project/memcache) used these settings in `settings.php`:
 
- 
-
-4\. Download and install memcache module on your Drupal site ( <https://www.drupal.org/project/memcache> ), and add configuration in Settings.php:
-
- 
-
-\$conf\['memcache\_servers'\] = array('localhost:'.getenv("MEMCACHESHIM\_PORT") =\> 'default');
-
-\$conf\['cache\_backends'\]\[\] = 'sites/all/modules/memcache/memcache.inc';
-
-\$conf\['cache\_default\_class'\] = 'MemCacheDrupal';
-
-\$conf\['cache\_class\_cache\_form'\] = 'DrupalDatabaseCache';
-
-\$conf\['memcache\_key\_prefix'\] = 'something\_unique';
-
- 
-
-5\. To view cache hits, enable memcache from Drupal admin, and configure memcache statistic to show at bottom of pages, check the hit/miss ratio. View cache usage from Reids Cache account on Azure portal.
+```php
+$conf['memcache_servers'] = array('localhost:' . getenv('MEMCACHESHIM_PORT') => 'default');
+$conf['cache_backends'][] = 'sites/all/modules/memcache/memcache.inc';
+$conf['cache_default_class'] = 'MemCacheDrupal';
+$conf['cache_class_cache_form'] = 'DrupalDatabaseCache';
+$conf['memcache_key_prefix'] = 'something_unique';
+```
 
  

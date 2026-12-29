@@ -107,7 +107,7 @@ NVM - [https://github.com/creationix/nvm](https://github.com/creationix/nvm "ht
 
 [![7](/media/2016/01/77-300x178.png)](/media/2016/01/77.png)
 
-*   Create a web.config file @ .demeteorized/bundle/  folder and insert below link content
+*   Create a `web.config` file @ .demeteorized/bundle/  folder and insert below link content
 
 [https://raw.githubusercontent.com/christopheranderson/azure-demeteorizer/master/resources/web.config](https://raw.githubusercontent.com/christopheranderson/azure-demeteorizer/master/resources/web.config "https://raw.githubusercontent.com/christopheranderson/azure-demeteorizer/master/resources/web.config") 
 

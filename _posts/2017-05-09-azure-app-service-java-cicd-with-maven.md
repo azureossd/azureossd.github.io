@@ -12,7 +12,7 @@ tags:
   - Java
   - Maven
 header:
-    teaser: /assets/images/maven_logo.svg
+    teaser: /assets/images/Maven_logo.svg
 ---
 
   
@@ -23,7 +23,7 @@ Azure App Service provides integration with Github, Bitbucket, etc however, for 
 
 1. Copy the required Apache Maven directory in your repo.
 
-2. Create 2 files – .deployment and deploy.cmd
+2. Create 2 files – .deployment and `deploy.cmd`
 
 .deployment contents:
 
@@ -33,7 +33,7 @@ Azure App Service provides integration with Github, Bitbucket, etc however, for 
 
 
 
-deploy.cmd contents:
+`deploy.cmd` contents:
 
       set MAVEN_OPTS=-Djava.net.preferIPv4Stack=true -Djava.net.preferIPv6Addresses=false
 

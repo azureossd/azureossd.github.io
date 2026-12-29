@@ -44,7 +44,7 @@ I'm using `Python 3.5.2 x64` for this blog. So i will create wheel files for Pyt
 *Note : You don't have to create wheels for all the Python modules. Do this only for modules which have trouble installing in Azure App Services*
 
 -   I have `python35 x64` installed in my local environment @ C:\\Python35 folder
--   Create a **requirements.txt** file and add above modules inside it.
+-   Create a **`requirements.txt`** file and add above modules inside it.
 -   Install **wheel** module using below command (we would use this module to create wheels later)
 
 <!-- -->
@@ -57,7 +57,7 @@ I'm using `Python 3.5.2 x64` for this blog. So i will create wheel files for Pyt
 
     > C:\Python35\python.exe -m pip wheel -r requirements.txt -w wheelhouse
 
-Above step would have created a **wheelhouse** folder with wheel files for modules listed in requirements.txt file (In my cases it created wheel files for Python35 arch as you can see in file names)\
+Above step would have created a **wheelhouse** folder with wheel files for modules listed in `requirements.txt` file (In my cases it created wheel files for Python35 arch as you can see in file names)\
 \
 ![Creating Wheel Files](/media/2016/12/webjob4.PNG)
 
@@ -78,7 +78,7 @@ For this blog I'm choosing `Python 3.5.2 x64`, It would install new version of p
 
 #### Install requirements on Azure App Services 
 
--   While moving your code to Azure App services make sure to include below line of code as first line in requirements.txt file
+-   While moving your code to Azure App services make sure to include below line of code as first line in `requirements.txt` file
 
 <!-- -->
 
@@ -89,19 +89,19 @@ For this blog I'm choosing `Python 3.5.2 x64`, It would install new version of p
 ##### Install Manually using Kudu 
 
 -   Navigate to kudu console of your app ([https://`Your_app_name`.scm.azurewebsites.net/DebugConsole](https://%3Ccode%3EYour_app_name%3C/code%3E.scm.azurewebsites.net/DebugConsole))
--   Navigate to the folder where you have **requirements.txt** file and run bellow command
+-   Navigate to the folder where you have **`requirements.txt`** file and run bellow command
 
 <!-- -->
 
     > D:\home\Python35\python.exe -m pip install --upgrade -r requirements.txt
 
--   After running above command, all the Python modules listed in **requirements.txt** file would be installed @ `D:\home\Python35\Lib\` folder
+-   After running above command, all the Python modules listed in **`requirements.txt`** file would be installed @ `D:\home\Python35\Lib\` folder
 
 You might have different path for python.exe depending on python version you are using.
 
 ##### Install using Deployment Script 
 
-If you are using Deployment script, Include below line of code in deploy.cmd
+If you are using Deployment script, Include below line of code in `deploy.cmd`
 
     :: 2. Install packages
     echo Pip install requirements.  

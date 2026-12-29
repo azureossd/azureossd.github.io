@@ -35,7 +35,7 @@ To disable a PHP extension, such as wincache.dll, you will need to modify php.in
 
 4.  Edit your local “d:\home\site\php.ini”, search for wincache and comment/remove all wincache  related  directives.
 
-5. Cleanup .user.ini, remove the directives that disable wincache cache options if there is any.
+5. Cleanup `.user.ini`, remove the directives that disable wincache cache options if there is any.
 
 6. Restart the site, check from phpinfo, validate custom PHP runtime
 

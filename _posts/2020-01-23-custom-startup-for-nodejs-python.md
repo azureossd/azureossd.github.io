@@ -23,7 +23,7 @@ Both the Nodejs and Python images create startup scripts based on default settin
 ```bash
 cp /opt/startup/startup.sh /home
 ```
-3. Using your favorite editor, 	edit the startup.sh under /home/startup.sh and add your changes to the top of the file after **"#!/bin/sh"**.  In the sample below, I'll be installing cron to run a cronjob.
+3. Using your favorite editor, 	edit the `startup.sh` under /home/startup.sh and add your changes to the top of the file after **"#!/bin/sh"**.  In the sample below, I'll be installing cron to run a cronjob.
 
 ```bash
 # Installing cron

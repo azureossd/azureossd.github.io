@@ -39,6 +39,6 @@ If the DB is visible externally, you can use tools such as [WP Buddy+](../2016/1
 
 ## Step 3. Configure WordPress
 
-Now that the contents and database have been migrated. The next step is to configure WordPress to talk to the new database. This is done in wp-config.php. Open this file and ensure the appropriate credentials are being used to communicate with the MySQL Database. Once the DB is working, use tools such as WordPress Buddy+ to update the HOME and SITE_URL. More on this [here](../2016/12/21/wordpress-tools-and-mysql-migration-with-wordpress-buddy/) (see WordPress Tools).
+Now that the contents and database have been migrated. The next step is to configure WordPress to talk to the new database. This is done in `wp-config.php`. Open this file and ensure the appropriate credentials are being used to communicate with the MySQL Database. Once the DB is working, use tools such as WordPress Buddy+ to update the HOME and SITE_URL. More on this [here](../2016/12/21/wordpress-tools-and-mysql-migration-with-wordpress-buddy/) (see WordPress Tools).
 
 [MySQL In-App Sample](../2016/12/09/mysql-in-app-configuration-for-php-content-management-systems/)

@@ -35,7 +35,7 @@ There are a couple situations where one may face the WordPress Redirection issue
 This redirection can occur for two reasons:
 
 1.  URL settings on the database. There are two fields named SITEURL and HOME within the wp_options table that control the URL redirects.
-2.  Defined constants in wp-config.php
+2.  Defined constants in `wp-config.php`
 
 [![2016-07-12 16_47_49-Start](/media/2016/07/2016-07-12-16_47_49-Start.png)](/media/2016/07/2016-07-12-16_47_49-Start.png)
 
@@ -43,7 +43,7 @@ _MySQL Workbench showing URL settings from wp_options table_
 
 [![2017-02-13-08_45_52-diagnostic-console](/media/2016/07/2017-02-13-08_45_52-Diagnostic-Console.png)](/media/2016/07/2017-02-13-08_45_52-Diagnostic-Console.png)
 
-Wp-config.php showing defined constants affecting URL Redirection. To update these URLs, follow (C).
+`Wp-config.php` showing defined constants affecting URL Redirection. To update these URLs, follow (C).
 
 * * *
 
@@ -73,17 +73,17 @@ Not everyone is comfortable with making updates on a database so there are _**se
 
 * * *
 
-#### B) If you no longer have access to WordPress admin, set the site in "Relocate" mode within wp-config.php
+#### B) If you no longer have access to WordPress admin, set the site in "Relocate" mode within `wp-config.php`
 
-1. Edit wp-config.php
+1. Edit `wp-config.php`
 
 2. Before the comment line "That's all, stop editing!", insert a new line: define('RELOCATE', true);
 
   [![2016-07-13 11_20_57-Diagnostic Console - Internet Explorer](/media/2016/07/2016-07-13-11_20_57-Diagnostic-Console-Internet-Explorer.png)](/media/2016/07/2016-07-13-11_20_57-Diagnostic-Console-Internet-Explorer.png)
 
-3. Save wp-config.php file
+3. Save `wp-config.php` file
 
-4. In your browser, open wp-login.php on  your new site. Example: For the domain, http://www.mysite.com, the URL would be: http://www.mysite.com/wp-login.php
+4. In your browser, open `wp-login.php` on  your new site. Example: For the domain, http://www.mysite.com, the URL would be: http://www.mysite.com/wp-login.php
 
 5. Login
 
@@ -99,13 +99,13 @@ Not everyone is comfortable with making updates on a database so there are _**se
 
 9. Save changes
 
-10. Go back to wp-config.php
+10. Go back to `wp-config.php`
 
 11. Remove the define from step #2.
 
 * * *
 
-#### C) If you are unable to log into WordPress Admin, define new settings within wp-config.php
+#### C) If you are unable to log into WordPress Admin, define new settings within `wp-config.php`
 
 Note: This will hardcode the URLs and they will be disabled through the WordPress Admin -> Settings -> General Area. Because of this reason, it is not recommended.
 

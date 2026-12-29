@@ -15,7 +15,7 @@ toc_sticky: true
 date: 2025-02-28 12:00:00
 ---
 
-This post covers information on why to avoid hardcoding Java or Tomcat versions in web.config's with Java on Windows App Service.
+This post covers information on why to avoid hardcoding Java or Tomcat versions in `web.config`'s with Java on Windows App Service.
 
 # Overview
 This post is specifically about using `web.config` and pointing to a hardcoded location for Java or Tomcat through `processPath` (eg. `C:\Program Files\Java\microsoft-jdk-17.0.13.11\bin\java.exe`). The theme that may happen is that after a platform upgrade, an application may see an error stating `The specified CGI application encountered an error and the server terminated the process`, and the application is failing to start. More commonly, this is due to the specific version being targetted has been updated, and the previous installation no longer exists.
@@ -82,7 +82,7 @@ We can obviously see some problems here:
 - If the specific `patch.*` version changes (removed), this will cause the issue described here
 - If the a user mistypes or has invalid syntax for any of this file path, it will cause the issue described here
 
-As mentioned above, and called out in [Deploy and configure Tomcat, JBoss, or Java SE apps - Azure App Service](https://learn.microsoft.com/en-us/azure/app-service/configure-language-java-deploy-run?pivots=java-tomcat&tabs=windows#set-java-runtime-options) (which is both applicable for Java SE and Tomcat) - **avoid using web.config**. The platform handles much of what `web.config` tries to accomplish. Most of the time, an application is using this for rewrite rules or other custom logic that can be offloaded to components like App Gateway for [Rewrite HTTP headers and URL with Azure Application Gateway](https://learn.microsoft.com/en-us/azure/application-gateway/rewrite-http-headers-url#request-and-response-headers) or other concepts.
+As mentioned above, and called out in [Deploy and configure Tomcat, JBoss, or Java SE apps - Azure App Service](https://learn.microsoft.com/en-us/azure/app-service/configure-language-java-deploy-run?pivots=java-tomcat&tabs=windows#set-java-runtime-options) (which is both applicable for Java SE and Tomcat) - **avoid using `web.config`**. The platform handles much of what `web.config` tries to accomplish. Most of the time, an application is using this for rewrite rules or other custom logic that can be offloaded to components like App Gateway for [Rewrite HTTP headers and URL with Azure Application Gateway](https://learn.microsoft.com/en-us/azure/application-gateway/rewrite-http-headers-url#request-and-response-headers) or other concepts.
 
 # Best practices
 When applications are hardcoding values, _any time_ there is a platform upgrade - they are at risk of encountering this issue. If there is absolutely no way to remove the reliance of `web.config`, then follow the below practice of using `%JAVA_HOME%` and `%AZURE_TOMCAT[majorversion]_HOME%` environment variables, since this will always expand to the current version selected in the portal. Given that is the case, be cognizant about pinning to a specific minor and patch version in the **Configuration** blade and **not** using auto-update. This is called out in [Choosing a Java runtime version](https://learn.microsoft.com/en-us/azure/app-service/configure-language-java-deploy-run?pivots=java-tomcat&tabs=windows#set-java-runtime-options)

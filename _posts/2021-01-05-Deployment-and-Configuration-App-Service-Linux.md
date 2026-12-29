@@ -43,7 +43,7 @@ In this article we will discuss on how to configure and deploy application on Ap
 
    Azure App Service Linux uses <b>Oryx</b> to perform the build. Please find detailed process for each application stack [here](https://github.com/microsoft/Oryx/tree/master/doc/runtimes).
 
-   In short, Oryx automatically detects the stack of the application and runs necessary commands as needed. For ex: If the root of the application has <b>package.json</b> file, Oryx determines stack to be Nodejs and runs <b>npm install</b>.
+   In short, Oryx automatically detects the stack of the application and runs necessary commands as needed. For ex: If the root of the application has <b>`package.json`</b> file, Oryx determines stack to be Nodejs and runs <b>npm install</b>.
 
 ## Deployment Categories
 

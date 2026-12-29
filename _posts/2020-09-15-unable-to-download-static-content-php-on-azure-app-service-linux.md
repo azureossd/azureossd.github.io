@@ -37,7 +37,7 @@ We are currently investigating why this is happening. But you can fix this with 
 
 2. Steps to update apache configuration using startup script:
 
-   1. Create a startup.sh in your local machine with below content. **Make sure you have Linux-style (LF) line endings in startup.sh file.**
+   1. Create a `startup.sh` in your local machine with below content. **Make sure you have Linux-style (LF) line endings in `startup.sh` file.**
 
        **startup.sh contents:**
        ```bash    
@@ -75,7 +75,7 @@ We are currently investigating why this is happening. But you can fix this with 
        Sample apache2.conf file is [here](https://appsvcphp.blob.core.windows.net/public/apache2.conf).
 
     
-    3. Upload startup.sh and apache2.conf. You can use your publishing credentials and curl to acheive this. 
+    3. Upload `startup.sh` and apache2.conf. You can use your publishing credentials and curl to acheive this.
 
        **Sample below for a site mysamplesite**
 

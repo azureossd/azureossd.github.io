@@ -24,13 +24,13 @@ author_name: Yi Wang
 
 3\. Turn on error log, so that you can watch for errors in php_errors.log during migration:
 
-    If log_errors is default to "Off", create a .user.ini file in wwwroot, add this line in .user.ini:
+    If log_errors is default to "Off", create a `.user.ini` file in wwwroot, add this line in `.user.ini`:
 
     log_errors=On
 
 4\. Modify database connection criteria from main.php (in this demo, it is protected/config/main.php), link to right database.
 
-5\. If you have hiding index.php implemented, configure it in web.config (create web.config file under wwwroot if it is not there), add rewriting rules. Here is sample web.config:
+5\. If you have hiding index.php implemented, configure it in `web.config` (create `web.config` file under wwwroot if it is not there), add rewriting rules. Here is sample `web.config`:
 
     <?xml version="1.0" encoding="UTF-8"?>
 

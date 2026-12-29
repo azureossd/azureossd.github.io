@@ -14,7 +14,7 @@ categories:
 date: 2015-05-01 09:12:00
 ---
 
-After installing Magento on Azure, here is the web.config file that should be within the wwwroot folder.
+After installing Magento on Azure, here is the `web.config` file that should be within the wwwroot folder.
 
 * * *
 
@@ -57,7 +57,7 @@ After installing Magento on Azure, here is the web.config file that should be wi
 
 * * *
 
-There are multiple ways to upload the web.config file to the wwwroot folder.
+There are multiple ways to upload the `web.config` file to the wwwroot folder.
 
 Here is an example using Microsoft WebMatrix:
 
@@ -69,15 +69,15 @@ Here is an example using Microsoft WebMatrix:
 
 > ![](/media/2019/03/3513.2015-05-01%2010_52_11-[REMOTE]%20mangesh-magento%20-%20Microsoft%20WebMatrix.png)
 > 
-> If web.config already exists, you may not need to complete these steps. If you are certain that you want to overwrite this file. As a general rule of thumb, make a backup of existing web.config file.
+> If `web.config` already exists, you may not need to complete these steps. If you are certain that you want to overwrite this file. As a general rule of thumb, make a backup of existing `web.config` file.
 
-**3) Add a new file and name it web.config**
+**3) Add a new file and name it `web.config`**
 
 > ![](/media/2019/03/6332.2015-05-01%2010_54_29-Greenshot.png)
 
 > ![](/media/2019/03/8321.2015-05-01%2010_54_59-[REMOTE]%20mangesh-magento%20-%20Microsoft%20WebMatrix.png)
 
-**4) Copy-paste the web.config text from above**
+**4) Copy-paste the `web.config` text from above**
 
 > ![](/media/2019/03/3301.2015-05-01%2010_55_59-[REMOTE]%20mangesh-magento%20-%20Microsoft%20WebMatrix.png)
 
@@ -85,6 +85,6 @@ Here is an example using Microsoft WebMatrix:
 
 > ![](/media/2019/03/7411.2015-05-01%2010_56_22-[REMOTE]%20mangesh-magento%20-%20Microsoft%20WebMatrix.png%20)
 
-If your page loads, then we know that our web.config has been installed without errors.
+If your page loads, then we know that our `web.config` has been installed without errors.
 
 ![](/media/2019/03/2860.2015-05-01%2011_10_19-Home%20page%20-%20Internet%20Explorer.png)

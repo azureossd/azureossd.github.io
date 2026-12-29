@@ -93,7 +93,7 @@ If you choose Bitnami WordPress VM from Azure Market, you need to take the follo
 
     ![](/media/2017/05/Bitnami12.jpg)
 
-   You can find user/password for database in wp-config.php file.
+   You can find user/password for database in `wp-config.php` file.
 
 ## 7. How to connect by sftp to Bitnami
 

@@ -17,19 +17,19 @@ toc_sticky: true
 date: 2024-10-14 12:00:00
 ---
 
-Losing your package.json can be a real hassle, especially in larger projects. It’s crucial for managing dependencies and scripts, and without it, you’re stuck trying to put everything back together. Luckily, there are a few quick steps to rebuild it and get your project running again. 
+Losing your `package.json` can be a real hassle, especially in larger projects. It’s crucial for managing dependencies and scripts, and without it, you’re stuck trying to put everything back together. Luckily, there are a few quick steps to rebuild it and get your project running again.
 
-## Rebuilding Your package.json
+## Rebuilding Your `package.json`
 
-### Reinitialize the package.json
+### Reinitialize the `package.json`
 
-Before using any tools to detect missing dependencies, you’ll need to generate a new package.json file. This can be done with the following command:
+Before using any tools to detect missing dependencies, you’ll need to generate a new `package.json` file. This can be done with the following command:
 
 ```bash
 npm init -y
 ```
 
-This creates a default package.json with basic fields like project name, version, and more. It will also give you a foundation to install your dependencies into.
+This creates a default `package.json` with basic fields like project name, version, and more. It will also give you a foundation to install your dependencies into.
 
 ### Automatically Detect Missing Dependencies
 
@@ -63,7 +63,7 @@ Once you've identified missing dependencies using tools like npm-check or depche
 - Vue: ```npm install vue```
 - Express: ```npm install express```
 
-This will add them back to your newly generated package.json.
+This will add them back to your newly generated `package.json`.
 
 ### Manually Inspect the Codebase for Additional Dependencies
 
@@ -81,11 +81,11 @@ Many JavaScript projects rely on dev dependencies for tools like linters, testin
 npm install --save-dev eslint webpack jest
 ```
 
-This will ensure that these packages are included in the devDependencies section of your package.json, but not installed in production builds.
+This will ensure that these packages are included in the devDependencies section of your `package.json`, but not installed in production builds.
 
 ### Restore Project Scripts
 
-The package.json also contains useful scripts for running and building your project. If you recall the commands you were using, you can manually add them back into the scripts section. For example:
+The `package.json` also contains useful scripts for running and building your project. If you recall the commands you were using, you can manually add them back into the scripts section. For example:
 
 ```json
 
@@ -99,6 +99,6 @@ The package.json also contains useful scripts for running and building your proj
 If you’re unsure what scripts were used, you can check documentation or README files for clues.
 
 ### Conclusion
-Restoring a missing package.json is easy with tools like npm-check or depcheck, which help identify missing dependencies. After reinitializing package.json, reinstall core frameworks and review additional needed packages. 
+Restoring a missing `package.json` is easy with tools like npm-check or depcheck, which help identify missing dependencies. After reinitializing `package.json`, reinstall core frameworks and review additional needed packages.
 
 This approach saves time and keeps your project running smoothly. Regular updates prevent future issues.

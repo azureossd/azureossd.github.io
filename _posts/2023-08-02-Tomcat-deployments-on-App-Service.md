@@ -319,7 +319,7 @@ root@f2154e97e63d:/# ls /usr/local/tomcat/webapps/
 ROOT  ROOT.war
 ```
 
-Alternatively, if renaming the war to `app.war` is not an option - and - if wanting this to live under a root context, see below with [Deployments to webapps/wwwroot](#deployments-to-webapps/wwwroot) and create a folder structure of `/home/site/wwwroot/webapps/ROOT` and deploy the war to the folder named `ROOT` with the name of `ROOT.war`.
+Alternatively, to deploy under the root context without renaming the WAR to `app.war`, see [Deployments to webapps/wwwroot](#deployments-to-webappswwwroot). Create `/home/site/wwwroot/webapps/ROOT` and deploy the file there as `ROOT.war`.
 
 ## Deployments to webapps/wwwroot
 Deploying multiple wars to multiple contexts can be done by manually creating a folder named `webapps` under `/home/site/wwwroot`.
@@ -417,7 +417,7 @@ Your war will only be accessible under the "root" path (/) if it is named `ROOT`
 
 **Kudu API**:
 - Documentation - [Deploying to apps other than ROOT](https://github.com/projectkudu/kudu/wiki/Deploying-WAR-files-using-wardeploy#deploying-to-apps-other-than-root)
-- Following the example above in the [quickstart section](#bash/nix-terminals), change the War Deploy API URL to use `https://$sitename.scm.azurewebsites.net/api/wardeployname=myapp`
+- To adapt the Bash example in the [War Deploy section](#war-deploy), use the `name` query parameter: `https://$sitename.scm.azurewebsites.net/api/wardeploy?name=myapp`.
 - This will deploy the war to an expanded location under `/home/site/wwwroot/webapps/myapp` 
 - This would now be accessible over `https://sitename.azurewebsites.net/myapp`
 

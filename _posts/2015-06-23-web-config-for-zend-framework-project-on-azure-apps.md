@@ -12,9 +12,9 @@ date: 2015-06-23 07:48:00
 author_name: Yi Wang
 ---
 
-When you deploy Zend Framework project to Azure Apps, the web.config provided by Zend ([http://framework.zend.com/manual/1.12/en/project-structure.rewrite.html](http://framework.zend.com/manual/1.12/en/project-structure.rewrite.html)) maybe not fit. Here is how to modify web.config and configure new application root:
+When you deploy Zend Framework project to Azure Apps, the `web.config` provided by Zend ([http://framework.zend.com/manual/1.12/en/project-structure.rewrite.html](http://framework.zend.com/manual/1.12/en/project-structure.rewrite.html)) maybe not fit. Here is how to modify `web.config` and configure new application root:
 
-1\. Modify web.config:
+1\. Modify `web.config`:
 
       <?xml version="1.0" encoding="UTF-8"?>  
       <configuration>  
@@ -48,4 +48,4 @@ When you deploy Zend Framework project to Azure Apps, the web.config provided b
 
     [![](/media/2019/03/0020.zendroot.PNG)](/media/2019/03/0020.zendroot.PNG)
 
-3\. Copy web.config to site\\wwwroot\\public, the same location with index.php and old .htaccess .
+3\. Copy `web.config` to site\\wwwroot\\public, the same location with index.php and old `.htaccess` .

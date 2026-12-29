@@ -26,7 +26,7 @@ Azure Source Control deployment process would involve below steps
 
 At Step 2, Instead of deployment process creating a default script. We can include custom deployment script and change it’s content to
 
-1.  Install modules listed in package.json file.
+1.  Install modules listed in `package.json` file.
 2.  Install modules listed in bower.json file
 3.  Install modules listed in composer.json file
 4.  Run Gulp Tasks
@@ -57,7 +57,7 @@ Modify your deploy.cmd/deploy.sh file based on your requirement with below conte
 
 [Link for Sample deploy.sh file at Github with below modifications](https://github.com/prashanthmadi/azure-customdeployment/blob/master/deploy.sh)
 
-#### 1\. Install modules listed in package.json file.
+#### 1\. Install modules listed in `package.json` file.
 
     # 3. Install NPM packages
     if [ -e "$DEPLOYMENT_TARGET/package.json" ]; then
@@ -70,7 +70,7 @@ Modify your deploy.cmd/deploy.sh file based on your requirement with below conte
 
 #### 2\. Install modules listed in bower.json file.
 
-*   Make sure you have bower listed in package.json file
+*   Make sure you have bower listed in `package.json` file
 
    Here's the code:
 
@@ -100,7 +100,7 @@ Modify your deploy.cmd/deploy.sh file based on your requirement with below conte
 
 #### 4\. Run Gulp
 
-*   Make sure you have gulp listed in package.json file
+*   Make sure you have gulp listed in `package.json` file
 
    Here's the code:
 
@@ -115,7 +115,7 @@ Modify your deploy.cmd/deploy.sh file based on your requirement with below conte
 
 #### 5\. Run Grunt
 
-*   Make sure you have grunt listed in package.json file
+*   Make sure you have grunt listed in `package.json` file
 
    Here's the code:
 

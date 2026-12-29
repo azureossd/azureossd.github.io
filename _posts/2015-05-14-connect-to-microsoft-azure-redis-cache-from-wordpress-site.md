@@ -22,7 +22,7 @@ Microsoft Azure Redis Cache is based on the popular open source Redis Cache. It 
 
 2\. Install WordPress "Redis Object Cache" plugin, <https://wordpress.org/plugins/redis-cache/>
 
-3\. Add following information in wp-config.php
+3\. Add following information in `wp-config.php`
 
 ``` {style="background: white;color: black;font-family: Consolas;font-size: 10pt"}
 define('WP_REDIS_SCHEME', 'tcp');
@@ -68,7 +68,7 @@ extension=d:\\home\\site\\ext\\php\_redis.dll
 
 6)       Install WP Redis plugin from pantheon from WP dashboard.
 
-7)       Add these line above db information (above define('DB\_NAME', 'abcdefg')) in wp-config.php:
+7)       Add these line above db information (above define('DB\_NAME', 'abcdefg')) in `wp-config.php`:
 
       \$redis\_server = array(
 

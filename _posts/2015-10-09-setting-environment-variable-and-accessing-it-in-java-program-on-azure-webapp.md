@@ -18,9 +18,9 @@ author_name: Prasad K.
 
 Sometimes, you want to set new environment variable and want to access it in your Java Program. 
 
-You can do this by setting up the value in JAVA\_OPTS either in web.config or in webapps App Setting. 
+You can do this by setting up the value in JAVA\_OPTS either in `web.config` or in webapps App Setting.
 
-1. In web.config - 
+1. In `web.config` -
 
         <httpPlatform processPath=”%AZURE_TOMCAT7_HOME%binstartup.bat” arguments=””>
         <environmentVariables>
@@ -46,11 +46,11 @@ To list multiple variables use can delimit it by a space ” “. For eg.  -DmyN
 
 If you want to list all the available environment variable you can use the getProperties() method call.
 
-**Note**: The web.config setting will override the app_setting way.
+**Note**: The `web.config` setting will override the app_setting way.
 
  
 
-Also, if you want to access the existing environment variable, you can use the "-D" way to set the value in the web.config.
+Also, if you want to access the existing environment variable, you can use the "-D" way to set the value in the `web.config`.
 
 For eg, you want to use the %HTTP_PLATFORM_PORT% value, you can set
 

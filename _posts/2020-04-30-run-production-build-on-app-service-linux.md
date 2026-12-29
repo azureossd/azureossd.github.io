@@ -38,18 +38,22 @@ When you create production build for your React, Angular, other Node framework t
 
 ## Process File
 
-1. Create a process.json or process.yml and place it in `/home/site/wwwroot`.  
-1. In this example, I'm using a process.json file and my files are under the `build` directory.  Make sure to change this to `dist` if your framework is outputing to the `dist` directory.
+1. Create `process.json` in `/home/site/wwwroot`.
+1. This example serves files in `build`. Change the path to `/home/site/wwwroot/dist` if your framework outputs to `dist`.
 	
-    ```bash	
+    ```json
+    {
+      "apps": [
         {
-        "script": "serve",
-        "env": {
-            "PM2_SERVE_PATH": './build'
+          "name": "static-site",
+          "script": "serve",
+          "env": {
+            "PM2_SERVE_PATH": "/home/site/wwwroot/build"
+          }
         }
-        "args": '--no-daemon'
-        }
+      ]
+    }
     ```
 1. In the Azure Portal, go to *Configuration*.
-1. Select *General* and locate the *Startup Command* box and enter `process.json`.
+1. Select *General* and enter `pm2 start /home/site/wwwroot/process.json --no-daemon` in the *Startup Command* box. Keep PM2 in the foreground so the container stays running.
 1. Press Save.

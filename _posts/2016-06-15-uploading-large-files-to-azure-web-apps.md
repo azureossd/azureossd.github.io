@@ -13,7 +13,7 @@ tags:
 author_name: Toan Nguyen
 ---
 
-Attempting to upload a file larger than 28.6MB to Azure Web Apps can result in a HTTP 404.13 for WordPress developers or a HTTP 502 for Tomcat Manager. This can be due to the default Request Limits value for the maxAllowedContentLength on IIS which is 30000000 (roughly 28.6MB). To modify this value, add the following to your web.config file.  
+Attempting to upload a file larger than 28.6MB to Azure Web Apps can result in a HTTP 404.13 for WordPress developers or a HTTP 502 for Tomcat Manager. This can be due to the default Request Limits value for the maxAllowedContentLength on IIS which is 30000000 (roughly 28.6MB). To modify this value, add the following to your `web.config` file.  
 
     <configuration>
        <system.webServer>
@@ -30,13 +30,13 @@ Attempting to upload a file larger than 28.6MB to Azure Web Apps can result in a
 ## PHP Content Management Systems (WordPress, Joomla!, etc.)
 
 ### App Service Windows
-  WordPress and other CMS site have its own maximum file upload size which are based on the default PHP values. These can be modified by creating a “.user.ini” file. Azure Web Apps developers can create/modify this file by performing the following. 
+  WordPress and other CMS site have its own maximum file upload size which are based on the default PHP values. These can be modified by creating a “`.user.ini`” file. Azure Web Apps developers can create/modify this file by performing the following.
 
 1. Go to your KUDU console ([https://\<sitename>.scm.azurewebsites.net/debugconsole](https://%3csitename%3e.scm.azurewebsites.net/debugconsole)) 
 
 2. Go to the “site” directory then the “wwwroot” directory. 
 
-3. To create a “.user.ini” file, go to the console window below and type “touch .user.ini”. 
+3. To create a “`.user.ini`” file, go to the console window below and type “touch `.user.ini`”.
 
    [![console](/media/2016/06/console-300x182.png)](/media/2016/06/console.png) 
 

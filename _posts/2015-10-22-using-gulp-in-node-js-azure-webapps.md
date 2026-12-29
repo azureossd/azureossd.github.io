@@ -26,7 +26,7 @@ you can automate pre-processing steps like above using gulp.
 
 **Using custom version of gulp** 
 
-\- Make sure you have gulp listed in package.json file (dependencies). Sample file below(_devDependencies won’t get installed as its production deployment / you may have to use customer deployment script with production flag for npm install_) 
+\- Make sure you have gulp listed in `package.json` file (dependencies). Sample file below(_devDependencies won’t get installed as its production deployment / you may have to use customer deployment script with production flag for npm install_)
 
 [![](/media/2019/03/1055.gulp1.jpg)](/media/2019/03/1055.gulp1.jpg) 
 
@@ -40,7 +40,7 @@ you can automate pre-processing steps like above using gulp.
  
  1) Moves content to azure web app 
  
- 2) Creates default deployment script, if there isn’t one(deploy.cmd, .deployment files) in web app root folder 
+ 2) Creates default deployment script, if there isn’t one(`deploy.cmd`, .deployment files) in web app root folder
  
  3) Run’s deployment script where it install’s npm modules At Step 2, Instead of deployment process creating a default script. We can include custom deployment script and change it's content to use gulp build.  Below steps would help you generate custom deployment script : 
  
@@ -61,7 +61,7 @@ you can automate pre-processing steps like above using gulp.
 
 [![](/media/2019/03/8838.custom_deployment.jpg)](/media/2019/03/8838.custom_deployment.jpg) -   
 
-In deploy.cmd file include below lines of code after installing npm packages (after line 107)
+In `deploy.cmd` file include below lines of code after installing npm packages (after line 107)
 
         IF EXIST "Gulpfile.js" (
         pushd "%DEPLOYMENT_TARGET%"

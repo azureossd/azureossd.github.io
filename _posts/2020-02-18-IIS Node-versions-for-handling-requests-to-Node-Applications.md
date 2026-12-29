@@ -28,7 +28,7 @@ This article will discuss on how to use a specific version of IISNode for Node A
     We can also see the path for this specific module and by default it is “D:\Program Files(x86)\iisnode”. Also we can see that the default version for IISNode as of today is 0.2.27.
 
 -	Where is this iisnode module used for Node specific requests?
-    For Node Applications running on Windows, we have a web.config in which under the “handlers” section we specify the module to intercept our Node application specific requests and process them.
+    For Node Applications running on Windows, we have a `web.config` in which under the “handlers” section we specify the module to intercept our Node application specific requests and process them.
     <handlers>
     <!-- Indicates that the server.js file is a node.js site to be handled by the iisnode module -->
     <add name="iisnode" path="index.js" verb="*" modules="iisnode"/>
@@ -62,7 +62,7 @@ Now, in order to use a different version of IIS Node, the following steps can be
 </configuration>
 ```
 
-3.	Now, we have registered another module – “iisnode2” which is pointing to the specific “iisnode.dll” which we want to use for serving the requests of our Node Application. Though, we also need to tell the Application to use this module which we would do by modifying the “handlers” section in the web.config.
+3.	Now, we have registered another module – “iisnode2” which is pointing to the specific “iisnode.dll” which we want to use for serving the requests of our Node Application. Though, we also need to tell the Application to use this module which we would do by modifying the “handlers” section in the `web.config`.
 ```cli
 <handlers>
 <!-- Indicates that the server.js file is a node.js site to be handled by the iisnode module -->

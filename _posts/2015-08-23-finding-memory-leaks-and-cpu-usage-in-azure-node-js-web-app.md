@@ -65,7 +65,7 @@ If you analyze below sample code, I have included memory leak highlighted in Red
 
 I would show you how to use v8-profiler on above sample code to find memory leaks and CPU Usage. More info on v8-profiler can be found @ https://github.com/node-inspector/v8-profiler
 
-- Install v8-profiler module using below command in kudu console at webapp root(D:\home\site\wwwroot) or enter it in package.json file before deploying to azure web apps.
+- Install v8-profiler module using below command in kudu console at webapp root(D:\home\site\wwwroot) or enter it in `package.json` file before deploying to azure web apps.
 
 ``` {.scroll}
 npm install v8-profiler

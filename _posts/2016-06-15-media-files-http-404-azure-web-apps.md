@@ -12,7 +12,7 @@ header:
     teaser: /assets/images/MS-IIS.png
 ---
 
-You've uploaded a media file to your /media site and attempt to access the files URL but receive a HTTP 404 error.  You check to make sure that the file is in the correct directly but the error continues to be displayed.  This can occur if the type of file you are attempting to access is not part of the default list of MIME types on IIS.  You can modify the web.config file in your wwwroot directory to add the file extension and type of application associated with the file. 
+You've uploaded a media file to your /media site and attempt to access the files URL but receive a HTTP 404 error.  You check to make sure that the file is in the correct directly but the error continues to be displayed.  This can occur if the type of file you are attempting to access is not part of the default list of MIME types on IIS.  You can modify the `web.config` file in your wwwroot directory to add the file extension and type of application associated with the file.
 
 **Sample Configuration**
 

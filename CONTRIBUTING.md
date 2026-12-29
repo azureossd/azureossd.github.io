@@ -70,6 +70,7 @@ The tags section is optional.
 4. Now you can author your markdown-formatted post. When you save the file, the local server will update the file in the browser (~30 second lag time).
 	- For Markdown syntax, please see the [Markdown cheat-sheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet).
 	- For Jekyll-related formatting, please see these [Jekyll Docs](https://jekyllrb.com/docs/posts/).
+	- Put filenames in inline code (for example, `web.config`) and label fenced code blocks with their language, such as `xml`, `json`, or `bash`. Use `text` for output that readers should not run.
 	- Our blog uses the popular [Minimal Mistakes](https://github.com/mmistakes) theme. If you would like to do advanced markup for your post, please see the theme [configuration guide](https://mmistakes.github.io/minimal-mistakes/docs/posts/).
 
 ## Digital Content

@@ -18,7 +18,7 @@ If you are getting **internal server errors (HTTP error 500)** trying to reque
 
 You can do the following:
 
-1. Create **.user.ini** file and set **log\_errors = on** to check if there a php error related, following this reference from step 1 to 4: [Login PHP errors](/2015/10/09/logging-php-errors-in-wordpress-2/)
+1. Create **`.user.ini`** file and set **log\_errors = on** to check if there a php error related, following this reference from step 1 to 4: [Login PHP errors](/2015/10/09/logging-php-errors-in-wordpress-2/)
 
 2. But sometimes there are not php errors related, could be related to configuration, auth permissions, cache, file issues, etc. In this situation you can use **Log stream** feature inside your web app.  To use this feature you need to activate Diagnostics Logs on azure portal for your web app. You can follow this reference for more information: [Enable Diagnostics Logs in Azure Web Apps](https://azure.microsoft.com/en-us/documentation/articles/web-sites-enable-diagnostic-log)
 
@@ -32,9 +32,9 @@ Try to request again the web app that is throwing the HTTP 500 error and you wil
 
 ![Get error in Log Stream](/media/2016/09/422.png)
 
-In this example. My web app is having some access issues with web.config, probably the web app doesn't have any web.config or the correct permissions to access this file.
+In this example. My web app is having some access issues with `web.config`, probably the web app doesn't have any `web.config` or the correct permissions to access this file.
 
-You can clear the log stream service and check the error. In this case my web app didn't have any correct configuration in web.config file.
+You can clear the log stream service and check the error. In this case my web app didn't have any correct configuration in `web.config` file.
 ![Clear Log stream](/media/2016/09/517.png)
  
 
@@ -69,7 +69,7 @@ You can activate the error filter in CLI using this command:
 
     azure site log tail {yourwebapp} --filter Error
 
-In this case my web.config was not well-formed XML and I was able to detect and fix the issue.
+In this case my `web.config` was not well-formed XML and I was able to detect and fix the issue.
 ![CLI Filter error](/media/2016/09/97.png)
 
 Usually PHP fatal errors could map to internal server error,s but not all HTTP 500 error map to PHP error, take a look on php error log for more details on this.

@@ -72,11 +72,11 @@ Use Below command to create deployment script.
 Above step would create below two files
 
 -   .deployment
--   deploy.cmd
+-   `deploy.cmd`
 
 ### Change Deployment script Content 
 
-Replace content of deploy.cmd file with content at [Link](https://github.com/prashanthmadi/azure-django-customdeployment/blob/master/deploy.cmd)
+Replace content of `deploy.cmd` file with content at [Link](https://github.com/prashanthmadi/azure-django-customdeployment/blob/master/deploy.cmd)
 
 I have changed the code to utilize new python executable available @ D:\\home\\Python27
 
@@ -87,7 +87,7 @@ Create below two new files at root folder and copy content from [link](https://g
 -   `web.config` - used to configure IIS
 -   `ptvs_virtualenv_proxy.py` - Helper python file to activate virtual environment
 
-Create requirements.txt file and add app required modules in it. you can find a sample @ [link](https://github.com/prashanthmadi/azure-django-customdeployment)
+Create `requirements.txt` file and add app required modules in it. you can find a sample @ [link](https://github.com/prashanthmadi/azure-django-customdeployment)
 
 ### Publish App 
 Navigate to your root folder and commit your changes to `WEB_APP_GIT_URL`

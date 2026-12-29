@@ -100,8 +100,8 @@ Ensure that the required values have been updated in the YAML file:
 
 - Setup the AZURE_CREDENTIALS secrets in your GitHub Repository
 - Replace PLEASE_REPLACE_THIS_WITH_YOUR_FUNCTION_APP_NAME with your Azure function app name
-- Replace POM_ARTIFACT_ID with the value in project <artifactId> in pom.xml
-- Replace POM_FUNCTION_APP_NAME with the value in properties <functionAppName> in pom.xml
+- Replace POM_ARTIFACT_ID with the value in project <artifactId> in `pom.xml`
+- Replace POM_FUNCTION_APP_NAME with the value in properties <functionAppName> in `pom.xml`
 
 Commit the changes and it should trigger the build and deploy automatically. That's it!
 
