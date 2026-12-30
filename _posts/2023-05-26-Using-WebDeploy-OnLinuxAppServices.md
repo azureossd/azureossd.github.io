@@ -32,6 +32,9 @@ For this tutorial we are using a .Net Core 6 application, deploying from Visual 
 
 ## How To
 
+> **Authentication:** This specific Web Deploy walkthrough uses a publish profile and requires SCM basic authentication. If basic authentication is disabled, use [ZIP deployment with Microsoft Entra ID](https://learn.microsoft.com/en-us/azure/app-service/deploy-zip?tabs=cli) rather than enabling it just to follow these steps. Treat a downloaded profile as a secret; do not commit it or share its contents.
+{: .notice--important}
+
 1. Add the following [App setting](https://learn.microsoft.com/en-us/azure/app-service/configure-common?tabs=portal) using the Azure Portal or Azure CLI and save your changes.
 
    ```

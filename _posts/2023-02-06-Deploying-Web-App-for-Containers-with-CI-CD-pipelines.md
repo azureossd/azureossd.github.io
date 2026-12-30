@@ -216,6 +216,9 @@ stages:
     These settings are used from the **App Service** side to be able to pull the image from Azure Container Registry.
 
 ## GitHub Actions
+
+> **For new workflows**, prefer [OpenID Connect for deploying to App Service](https://learn.microsoft.com/en-us/azure/app-service/deploy-github-actions?tabs=openid). The publish-profile example below requires SCM basic authentication. App Service deployment authentication is separate from the workflow's registry push credentials and from the web app's registry pull identity. For Azure Container Registry, see [managed identity for image pulls](https://learn.microsoft.com/en-us/azure/app-service/configure-custom-container#use-managed-identity-to-pull-an-image-from-azure-container-registry).
+{: .notice--important}
 > We'll use be using the project and `Dockerfile` from [this repository](https://github.com/azureossd/wafc-cicd-pipelines-examples). You can use your own project as well.
 
 GitHub Actions with Web App for Containers can be easily set up through the Azure Portal. Follow these steps to configure the workflow. This will cover using Username and Password based authentication for logging into the container registry, as well as Service Principal based.

@@ -160,9 +160,9 @@ This will show in the deployment task on the pipeline side with something like t
 ```
 
 This is typically going to be related to the following:
-- Using a publish profile and the username and/or password is incorrect
-- Using an identity, service principal, or service connection (created through ADO) and it does not have proper permissions for deployment. When testing this, ensuring Contributor is set is a good bet.
-- Not correctly authenticating with the deployment method used in the pipeline. Since a user can use various methods (eg. IaC, CLI, builtin tasks, etc.) - Consult the deployment methods documentation as needed on how to properly authenticate depending on which deployment method you're using
+- For a publish-profile deployment, check that the profile belongs to the target app or slot and that SCM basic authentication is enabled there. If basic authentication is disabled by policy or design, use a compatible deployment method rather than enabling it to clear the error.
+- For an Azure Resource Manager service connection, check that the pipeline is authorized to use it, that it authenticates to the intended tenant and subscription, and that its identity has the permissions required by the deployment task at the narrowest appropriate scope. Prefer [workload identity federation](https://learn.microsoft.com/en-us/azure/devops/pipelines/release/configure-workload-identity).
+- Check the [supported authentication methods for your App Service deployment path](https://learn.microsoft.com/en-us/azure/app-service/deploy-authentication-types). Service connection authentication and the credentials a task uses to reach the deployment endpoint are separate checks.
 
 
 ## HTTP 409 (Conflict)

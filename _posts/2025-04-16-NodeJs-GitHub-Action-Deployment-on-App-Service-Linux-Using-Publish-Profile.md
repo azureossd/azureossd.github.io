@@ -19,145 +19,155 @@ date: 2025-04-16 12:00:00
 
 # Overview
 
-This section provides information for creating, configuring, and deploying an NodeJs app on App Service Linux using GitHub action.
+This walkthrough shows how to deploy a Node.js app to App Service on Linux from GitHub Actions using a publish profile.
 
-# Prerequisites:
- 
-•	An Azure account with an active subscription.
+> **For new workflows**, use [OpenID Connect (OIDC)](#deploy-with-openid-connect-recommended-for-new-workflows). A publish profile requires SCM basic authentication. If it is disabled or your organization does not allow it, use OIDC instead of enabling it just to follow this walkthrough.
+{: .notice--info}
 
-•	A GitHub account.
+# Prerequisites
 
-# Steps1:
- 
-Create a sample NodeJs web app(Linux with version 18 or above) in azure portal.
- 
-As we will be deploying using the publish profile, please download the publish profile by clicking on "**Download publish profile**" as shown below:
- 
- ![](/media/2025/04/img1.png)
+- An App Service on Linux app with a supported Node.js runtime. This example uses Node.js 24; use the same supported major version in the build and on the app. See [Configure a Node.js app for Azure App Service](https://learn.microsoft.com/en-us/azure/app-service/configure-language-nodejs).
+- A Node.js repository with `package.json`, a committed `package-lock.json`, and a `start` script. For a basic web app, listen on the port supplied by App Service through `process.env.PORT`.
+- Permission to configure GitHub Actions and create repository secrets. Both examples use a GitHub deployment environment named `Production`.
 
-When you click on download publish profile, you may receive an alert stating that **Basic authentication** is disabled. 
- 
- ![](/media/2025/04/img2.png)
- 
-To resolve this, you need to enable basic authentication by going to the **Settings**>>**Configuration**>>**General settings** blade and following the steps provided:
- 
- ![](/media/2025/04/img3.png)
- 
-Click now on "**Download publish profile**" option to download the publish profile.
- 
- ![](/media/2025/04/img4.png)
+# Download the publish profile
+{: #steps1}
 
-The downloaded "**githubActionpublish.PublishSettings**" file contains all the publish profile details like profileName, publishUrl,username, userPWD and publishMethod.
- 
-# Step-2:
- 
-Create or fork a sample Node.js hello world repository in your GitHub using the link below
+In the Azure portal, open your App Service app and select **Download publish profile**. If deploying to a slot, download the profile for that slot. The publish-profile method requires **SCM Basic Auth Publishing Credentials** to be enabled on the target. This is separate from FTP basic authentication.
 
-https://github.com/kpsahooMS/sampleNodeJs
- 
-Now add the same publish profile content to your GitHub repository. Go to **Settings** > **Security** > **Secrets and variables** > **Actions** > New repository secret.
- 
-Create a new repository secret named **AZURE_WEBAPP_PUBLISH_PROFILE** and add all publish profile data to it.
- 
- ![](/media/2025/04/img5.png)
- 
-# Step-3:
- 
-Please create a workflow file  A YAML (**.yml**) file in the **/.github/workflows/** path in your GitHub repository that includes all the steps such as environment setup, build, and deployment as outlined below:
- 
- ![](/media/2025/04/img6.png)
- 
- 
-# Use the following sample WorkFlow.yml file for the setup.
- 
-WorkFlow.yml :
-------------------------------------------------------------------------------------------------------
-# File: .github/workflows/workflow.yml
-name: JavaScript CI
- 
-on: [push]
- 
+![Download the publish profile in the Azure portal](/media/2025/04/img1.png)
+
+Treat the downloaded `.PublishSettings` file as a password. Do not commit it or share its contents.
+
+# Store the publish profile in GitHub
+{: #step-2}
+
+Use your Node.js repository or fork the [sample Node.js app](https://github.com/kpsahooMS/sampleNodeJs). The sample does not include a `package-lock.json`. If your repository doesn't have one, run `npm install --package-lock-only` from the repository root using the same Node.js major version as the workflow. Commit and push `package-lock.json` to the branch that will run the workflow. Both npm caching and `npm ci` use this file.
+
+In the repository settings, open **Secrets and variables > Actions**. Create a repository secret named `AZURE_WEBAPP_PUBLISH_PROFILE` and paste the entire publish-profile XML as its value.
+
+![Add the publish profile as a GitHub Actions secret](/media/2025/04/img5.png)
+
+# Add the publish-profile workflow
+{: #step-3}
+
+<span id="use-the-following-sample-workflowyml-file-for-the-setup"></span>
+<span id="workflowyml-"></span>
+<span id="file-githubworkflowsworkflowyml"></span>
+
+Save this example as `.github/workflows/workflow.yml`. Replace `your-app-name` and adjust the package contents for your project. This example builds and packages at the repository root. Do not include local secrets or other files that should not be deployed.
+
+The deploy action targets the production slot by default. To target another App Service slot, add `slot-name: your-slot-name` under `with:` in the `azure/webapps-deploy@v3` step in **either** example. For the publish-profile method, use that slot's profile. The GitHub environment named `Production` does not select an App Service slot.
+
+{% raw %}
+```yaml
+name: Deploy Node.js to App Service
+
+on:
+  workflow_dispatch:
+
 env:
-  AZURE_WEBAPP_NAME: 'githubActionpublish'   # set this to your application's name
-  
-  AZURE_WEBAPP_PACKAGE_PATH: 'my-app-path'      # set this to the path to your web app project, defaults to the repository root
-  
-  NODE_VERSION: '18.x'                # set this to the node version to use
- 
+  AZURE_WEBAPP_NAME: your-app-name
+  NODE_VERSION: '24.x'
+
 jobs:
   build:
     runs-on: ubuntu-latest
     permissions:
-      contents: read #This is required for actions/checkout
- 
+      contents: read
     steps:
       - uses: actions/checkout@v4
- 
-      - name: Set up Node.js version
-        uses: actions/setup-node@v3
         with:
-          node-version: '20.x'
- 
-      - name: npm install, build, and test
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - name: Install, build, and test
         run: |
-          npm install
+          npm ci
           npm run build --if-present
-          npm run test --if-present
- 
-      - name: Zip artifact for deployment
-        run: zip release.zip ./* -r
- 
-      - name: Upload artifact for deployment job
-        uses: actions/upload-artifact@v4
+          npm test --if-present
+          npm prune --omit=dev
+      - name: Package the app
+        run: zip -qr "$RUNNER_TEMP/release.zip" . -x '.git/*' '.github/*' '.env*' '*/.env*' '.npmrc' '*/.npmrc'
+      - uses: actions/upload-artifact@v4
         with:
           name: node-app
-          path: release.zip          
-    
-    deploy:
-        runs-on: ubuntu-latest
-        needs: build
-        environment:
-        name: 'Production'
+          path: ${{ runner.temp }}/release.zip
+          if-no-files-found: error
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: Production
       url: ${{ steps.deploy-to-webapp.outputs.webapp-url }}
-    
-    permissions:
-      id-token: write #This is required for requesting the JWT
-      contents: read #This is required for actions/checkout
- 
+    permissions: {}
     steps:
-      - name: Download artifact from build job
-        uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v4
         with:
           name: node-app
- 
-      - name: Unzip artifact for deployment
-        run: unzip release.zip
-      
-      - name: deploy to Azure
+      - name: Deploy to App Service
+        id: deploy-to-webapp
         uses: azure/webapps-deploy@v3
         with:
-            app-name: ${{ env.AZURE_WEBAPP_NAME }}
-            publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
-            package: '.'
-    
---------------------------------------------------------------------------------------------------------------------------------
- 
-# Step-4
- 
-Now, run the workflow.yml file, and the following will be the successful logs:
- 
- ![](/media/2025/04/img7.png)
- 
- ![](/media/2025/04/img8.png)
- 
- ![](/media/2025/04/img9.png)
+          app-name: ${{ env.AZURE_WEBAPP_NAME }}
+          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+          package: release.zip
+```
+{% endraw %}
 
-# Step-5:
- 
-Now try accessing the application in the Azure portal as it has been successfully deployed to the web app:
- 
- ![](/media/2025/04/img10.png)
- 
- 
- 
+# Run the workflow
+{: #step-4}
 
+From the repository's **Actions** tab, run **Deploy Node.js to App Service** on an allowed branch. If the publish-profile deployment is rejected, confirm the secret contains the complete profile for the target app or slot and check its SCM basic authentication setting.
+
+# Verify the deployment
+{: #step-5}
+
+Open the app URL from the deployment job and verify that the expected version responds. If deployment succeeded but the app doesn't start, review [App Service diagnostic logs](https://learn.microsoft.com/en-us/azure/app-service/troubleshoot-diagnostic-logs) and verify the configured Node.js stack and startup command.
+
+# Deploy with OpenID Connect (recommended for new workflows)
+{: #deploy-with-openid-connect-recommended-for-new-workflows}
+
+With OIDC, GitHub exchanges a short-lived token for access to Azure. The workflow needs neither a publish profile nor a client secret, and SCM basic authentication can stay disabled.
+
+1. Follow the [App Service GitHub Actions guide](https://learn.microsoft.com/en-us/azure/app-service/deploy-github-actions?tabs=openid) to configure a federated credential on a user-assigned managed identity or Microsoft Entra application. Scope **Website Contributor** to the target web app. For a deployment slot, follow the role and slot guidance in that guide.
+2. Configure the federated credential for the `Production` GitHub environment. The subject for this workflow is `repo:OWNER/REPO:environment:Production`. Substitute the exact repository and environment names.
+3. In GitHub, create the `Production` environment if it doesn't exist. Add `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, and `AZURE_SUBSCRIPTION_ID` as environment secrets. Restrict deployments to the intended branches and configure approvals where appropriate.
+
+Keep the `build` job from the workflow above. **Replace** its `deploy` job with this one; do not add a second job targeting the same app.
+
+{% raw %}
+```yaml
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: Production
+      url: ${{ steps.deploy-to-webapp.outputs.webapp-url }}
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: node-app
+      - name: Sign in to Azure with OIDC
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: Deploy to App Service
+        id: deploy-to-webapp
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ env.AZURE_WEBAPP_NAME }}
+          package: release.zip
+```
+{% endraw %}
+
+If Azure sign-in fails, check the environment name, the federated credential subject, and the three identity values. If sign-in succeeds but deployment is denied, check the deployment identity's role and scope.
+
+After the OIDC deployment succeeds, remove the old publish-profile secret if no other workflow uses it. Before disabling SCM basic authentication on an existing app, check [which other deployment methods depend on it](https://learn.microsoft.com/en-us/azure/app-service/configure-basic-auth-disable#deploy-without-basic-authentication).
