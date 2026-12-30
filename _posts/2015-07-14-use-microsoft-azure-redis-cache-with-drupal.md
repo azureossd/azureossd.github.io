@@ -12,11 +12,14 @@ date: 2015-07-14 12:58:00
 author_name: Yi Wang
 ---
 
+> **Historical Drupal 7 guidance:** [Drupal 7 has reached end of life](https://www.drupal.org/association/blog/faqs-about-drupal-7s-end-of-life). Follow [Drupal's migration guidance](https://www.drupal.org/docs/upgrading-drupal/upgrading-from-drupal-6-or-drupal-7/preparation) and use a supported Drupal release on [App Service on Linux](https://learn.microsoft.com/en-us/azure/app-service/configure-language-php). For a new cache, see [Azure Managed Redis](https://learn.microsoft.com/en-us/azure/redis/overview); for an existing Azure Cache for Redis instance, check the [retirement timeline for your tier](https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/retirement-faq).
+{: .notice--warning}
+
+The original Windows example used the Drupal Redis module and Predis to configure Drupal 7. The old file paths and cache setup below are historical.
+
 1\. Install Drupal Redis Module: <https://www.drupal.org/project/redis>
 
-2\. Subscribe Microsoft Azure Redis Cache: <http://azure.microsoft.com/en-us/services/cache/>
-
-3\. Install Predis package:\
+2\. Install Predis package:\
 - Download: <https://github.com/nrk/predis/>\
 - Install: Unzip predis-1.0.zip (downloaded from above link), create a folder "predis" at wwwroot, copy contents in "predis-1.0" to "wwwroot/predis"\
 - Run "php composer.phar install" (in the same directory with composer.json)
@@ -32,33 +35,12 @@ author_name: Yi Wang
 \- Modify include\_path in `.user.ini`: add include\_path='.;D:\\home\\site\\wwwroot\\predis' )\
 - Require Predis package before use it: Add  require("predis/autoload.php"); in PHP code
 
-4\. Configure Redis in Drupal:\
-In .settings.php, add following code to configure redis cache (sample code):
+3\. The Drupal 7 example set the cache backend in `settings.php`. On a supported release, follow the Redis module instructions for that release. Use the host and port for your cache tier with a TLS-capable client; do not enable a plaintext port to work around client compatibility.
 
-require("predis/autoload.php");
-
-\$conf\['redis\_client\_interface'\] = 'Predis';\
-\$conf\['redis\_client\_host'\] = '\<redisCacheName.redis.cache.windows.net\>';\
-\$conf\['redis\_client\_port'\] = 6379;\
-\$conf\['redis\_client\_password'\] = '\<Primary Access Key\>';\
-\$conf\['lock\_inc'\] = 'sites/all/modules/contrib/redis/redis.lock.inc';\
-\$conf\['cache\_backends'\]\[\] = 'sites/all/modules/contrib/redis/redis.autoload.inc';\
-\$conf\['cache\_default\_class'\] = 'Redis\_Cache';
-
-Note: If SSL port 6380 does not work, turn on NON-SSL PORT 6379 (change the value of "Allow access only via SSL" to "No")
-
-[![](/media/2019/03/3286.redis-ssl.PNG)](/media/2019/03/3286.redis-ssl.PNG)
-
- 
-
-5\. Test:
+4\. Test:
 
 \- If the configuration works and connect to Azure Redis Cache, you should see the hostname and port populated in Drupal.
 
 \- Turn on Diagnostic in your Microsoft Azure Redis Cache, check the data from Monitoring tool, example data:
 
 [![](/media/2019/03/2068.redis-monitor.PNG)](/media/2019/03/2068.redis-monitor.PNG)
-
- 
-
-6\. Reference: <https://redislabs.com/drupal-redis>
