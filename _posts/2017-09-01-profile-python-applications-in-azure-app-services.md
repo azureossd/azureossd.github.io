@@ -16,6 +16,9 @@ header:
     teaser: /assets/images/pythonlogo.png
 ---
 
+> **Historical Windows guidance:** Python is no longer supported as a built-in runtime on App Service on Windows. The IIS setup below is historical. Move to [App Service on Linux](https://learn.microsoft.com/en-us/azure/app-service/configure-language-python); for current profiling guidance, see [Python profilers on App Service Linux](/2025/01/30/2025-Python-using-profilers-for-applications-with-high-CPU-on-App-Service-Linux/).
+{: .notice--warning}
+
 Slow application performance issues tend to be challenging to troubleshoot regardless of the platform in which your application is running. This is due in great part to the sometimes random nature of these issues. These types of issues also often do not result in a specific error being logged.
 
 If you think your Python application is running slow and takes more than few seconds to receive response. Below info may help you analyze where it's taking longer time and also checks for memory leaks If you are running Python App on Azure App Services(Windows). I would recommend to use HttpPlatform Handler instead of fastcgi. Follow my blogs below for details

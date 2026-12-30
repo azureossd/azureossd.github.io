@@ -17,6 +17,9 @@ header:
     teaser: /assets/images/django-logo.png
 ---
 
+> **Historical Windows guidance:** Python is no longer supported as a built-in runtime on App Service on Windows. The Windows Python site-extension deployment below is historical. For a supported Django deployment, [deploy the app to App Service on Linux](https://learn.microsoft.com/en-us/azure/app-service/quickstart-python).
+{: .notice--warning}
+
 **Django** is a high-level Python Web framework that encourages rapid development and clean, pragmatic design. Built by experienced developers, it takes care of much of the hassle of Web development, so you can focus on writing your app without needing to reinvent the wheel. It’s free and open source.
 
 Below are list of steps which we would follow in this blog to create and deploy Django app to Azure App Services

@@ -17,6 +17,9 @@ date: 2015-08-04 10:16:00
 author_name: Prashanth Madi
 ---
 
+> **Historical Windows guidance:** Python is no longer supported as a built-in runtime on App Service on Windows. The IIS `web.config` and Windows log paths below are historical. Move to [App Service on Linux](https://learn.microsoft.com/en-us/azure/app-service/configure-language-python) and use the Linux logging and startup guidance.
+{: .notice--warning}
+
 After creating a Azure Web/API app using Django Framework in Python, you may end-up getting Application errors at some point of your Application Development Process. [[This Blog describes how to enable Application logs for a Azure Web/API APP which uses Django Framework. 
 
  

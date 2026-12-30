@@ -15,6 +15,9 @@ toc_sticky: true
 date: 2022-05-18 12:00:00
 ---
 
+> **Historical Windows guidance:** PHP is no longer supported as a built-in runtime on App Service on Windows. The procedure below describes an older IIS setup that bundled PHP with the application; it is not a supported built-in stack or a Windows custom-container guide. For a supported PHP stack, move to [App Service on Linux](https://learn.microsoft.com/en-us/azure/app-service/configure-language-php).
+{: .notice--warning}
+
 This post provides information on how to setup a custom php runtime for Azure App Service Windows.
 
 # Configuration

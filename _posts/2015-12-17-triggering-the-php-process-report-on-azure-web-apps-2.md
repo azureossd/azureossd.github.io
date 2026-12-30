@@ -17,6 +17,9 @@ toc: true
 toc_sticky: true
 ---
 
+> **Historical Windows guidance:** PHP is no longer supported as a built-in runtime on App Service on Windows. The Windows PHP Process Report steps below are historical. Move to [App Service on Linux](https://learn.microsoft.com/en-us/azure/app-service/configure-language-php); for Linux diagnostics, see [PHP profilers and debuggers on App Service Linux](/2023/07/06/PHP-performance-Profilers-and-debuggers-for-PHP-applications-on-App-Service-Linux/).
+{: .notice--warning}
+
 The PHP Process Report can be a vital tool in troubleshooting slowness or errors with your PHP Web Application. This article covers how to trigger the report based on a rule.
 
 **Reference**

@@ -12,6 +12,9 @@ date: 2015-06-23 07:48:00
 author_name: Yi Wang
 ---
 
+> **Historical Windows guidance:** PHP is no longer supported as a built-in runtime on App Service on Windows. The IIS rewrite rules below are historical. For a new deployment, move to [App Service on Linux](https://learn.microsoft.com/en-us/azure/app-service/configure-language-php) and configure rewrites for its web server.
+{: .notice--warning}
+
 When you deploy Zend Framework project to Azure Apps, the `web.config` provided by Zend ([http://framework.zend.com/manual/1.12/en/project-structure.rewrite.html](http://framework.zend.com/manual/1.12/en/project-structure.rewrite.html)) maybe not fit. Here is how to modify `web.config` and configure new application root:
 
 1\. Modify `web.config`:

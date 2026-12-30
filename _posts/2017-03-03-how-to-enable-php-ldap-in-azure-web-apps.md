@@ -11,6 +11,9 @@ date: 2017-03-03 12:01:45
 author_name: Edison
 ---
 
+> **Historical Windows guidance:** PHP is no longer supported as a built-in runtime on App Service on Windows. The Windows LDAP DLL steps below are historical. Move to [App Service on Linux](https://learn.microsoft.com/en-us/azure/app-service/configure-language-php) and use Linux-specific extension guidance.
+{: .notice--warning}
+
 **PHP LDAP extension** is not enabled by default in Azure Web App, you need the following steps:
 
 [How to enable extensions in the default PHP runtime](https://docs.microsoft.com/en-us/azure/app-service-web/web-sites-php-configure#how-to-enable-extensions-in-the-default-php-runtime)

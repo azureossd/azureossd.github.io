@@ -15,6 +15,9 @@ date: 2015-06-29 21:44:00
 author_name: Prashanth Madi
 ---
 
+> **Historical Windows guidance:** Python is no longer supported as a built-in runtime on App Service on Windows. The Windows site extension and wheel steps below are historical. Move to [App Service on Linux](https://learn.microsoft.com/en-us/azure/app-service/configure-language-python) and use a supported Python version and dependencies built for Linux.
+{: .notice--warning}
+
 Installing Python packages in Azure App Services is little tricky using pip. In this blog, I would provide best practice to do that.
 
 Pip Install on Azure App Services might fail because

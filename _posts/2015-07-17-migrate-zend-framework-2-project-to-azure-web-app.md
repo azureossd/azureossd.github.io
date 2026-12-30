@@ -10,6 +10,9 @@ date: 2015-07-17 12:45:00
 author_name: Yi Wang
 ---
 
+> **Historical Windows guidance:** PHP is no longer supported as a built-in runtime on App Service on Windows. The PHP 5 and IIS instructions below are historical. Move to [App Service on Linux](https://learn.microsoft.com/en-us/azure/app-service/configure-language-php) and confirm framework compatibility with a supported PHP release.
+{: .notice--warning}
+
 1\. Create an empty web app on Azure
 
    [![](/media/2019/03/4278.zend-01.PNG)](/media/2019/03/4278.zend-01.PNG)

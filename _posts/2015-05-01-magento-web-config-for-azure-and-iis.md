@@ -14,6 +14,9 @@ categories:
 date: 2015-05-01 09:12:00
 ---
 
+> **Historical Windows guidance:** PHP is no longer supported as a built-in runtime on App Service on Windows. The IIS `web.config` rules below are historical and do not apply on Linux. Move PHP workloads to [App Service on Linux](https://learn.microsoft.com/en-us/azure/app-service/configure-language-php).
+{: .notice--warning}
+
 After installing Magento on Azure, here is the `web.config` file that should be within the wwwroot folder.
 
 * * *

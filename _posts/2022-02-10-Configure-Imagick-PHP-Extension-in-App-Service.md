@@ -17,6 +17,9 @@ toc_sticky: true
 date: 2022-02-10 12:00:00
 ---
 
+> **Historical Windows guidance:** PHP is no longer supported as a built-in runtime on App Service on Windows. The Windows section is historical. For a deployment on App Service on Linux, start with the [Linux section below](#app-service-linux) and the [App Service PHP configuration guide](https://learn.microsoft.com/en-us/azure/app-service/configure-language-php).
+{: .notice--warning}
+
 This blog explains how to configure Imagick PHP Extension in App Service and most common troubleshooting scenarios.
 
 

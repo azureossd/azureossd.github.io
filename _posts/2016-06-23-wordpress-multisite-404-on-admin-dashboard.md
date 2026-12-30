@@ -11,6 +11,9 @@ date: 2016-06-23 09:26:01
 author_name: Mangesh Sangapu
 ---
 
+> **Historical Windows guidance:** PHP is no longer supported as a built-in runtime on App Service on Windows. The IIS `web.config` rules below are historical. To move an existing WordPress site to App Service on Linux, see [the WordPress on Linux migration guide](https://learn.microsoft.com/en-us/azure/app-service/migrate-wordpress).
+{: .notice--warning}
+
 If you are experiencing a **404** when switching to the dashboard of a given site, verify the `web.config` is accurate. We've found that _older_ versions of WordPress have incorrect rules within `web.config`. Try the following `web.config`:
 
       <?xml version="1.0" encoding="UTF-8"?>
