@@ -17,11 +17,11 @@ toc_sticky: true
 date: 2020-08-07 16:00:00
 ---
 
-WordPress Performance Best Practices on Azure App Services (Windows/Linux)
+WordPress performance best practices on Azure App Service
 
 ## WordPress on App Service
 
-It is recommended to utilize the Azure App Service WordPress offering within the Azure Marketplace. More information on how to create this resource can be found here:
+For a new deployment, use the WordPress offering on App Service on Linux with Azure Database for MySQL Flexible Server. The old Windows Marketplace offering is not the deployment path described in the current quickstart:
 
 [Quickstart: Create a WordPress site - Azure App Service](https://learn.microsoft.com/en-us/azure/app-service/quickstart-wordpress)
 
@@ -217,7 +217,7 @@ Browse to your site after clearing your WordPress cache to view the changes.
 
 Redis Cache allows for additional caching for your WordPress site. While most caching options help after the PHP has compiled the static page, Redis cache helps by caching database calls to help reduce the load against your MySQL database. This allows for faster DB querying of WordPress and thus a faster PHP compile for a static page to be served.
 
-If you used the WordPress or WordPress on Linux marketplace items on the Azure Portal, then you should have the needed plugin installed. If not, we are using the following: **Redis Object Cache**
+Check whether your WordPress image already includes object caching before installing a plugin. If you need to configure a Redis-backed object cache, see [Connect WordPress to a Redis cache](/2015/05/14/connect-to-microsoft-azure-redis-cache-from-wordpress-site/) for current service, TLS, and authentication considerations.
 
 - Login to your WordPress Admin Dashboard
 - Go to: **Plugins > Add New**
@@ -226,29 +226,7 @@ If you used the WordPress or WordPress on Linux marketplace items on the Azure P
 
 ![Redis Object Cache](/media/2020/08/redis-object-cache.png)
 
-Once installed and activated, you will need to navigate to **Settings > Redis** to update settings.
-
-By default, Redis Object Cache will connect to **127.0.0.1:6379** for Redis. We will need to modify the ***`wp-config.php`*** file to connect to Azure Cache for Redis.
-
-If you do not have an Azure Cache for Redis, follow these steps to set one up: [https://docs.microsoft.com/en-us/azure/azure-cache-for-redis/quickstart-create-redis](https://docs.microsoft.com/en-us/azure/azure-cache-for-redis/quickstart-create-redis).
-
-Via SSH or FTP, open your `wp-config.php` and add the following defines:
-
-```php
-define('WP_REDIS_HOST', getenv('REDIS_HOST'));
-define('WP_REDIS_PASSWORD', getenv('REDIS_PASSWORD'));
-```
-
-Once these defines are added into your `wp-config.php` file, let's navigate to the App Service in the Azure Portal. We will be setting App Settings for your values:
-
-| **NAME** | **VALUE** |
-| --- | --- |
-| REDIS_HOST | yourRedisEndpoint.redis.cache.windows.net |
-| REDIS_PASSWORD | yourAccessKey |
-
-Using App Settings will better secure your Redis information as it will not be hardcoded inside your `wp-config.php` file.
-
-Once we have the defines in `wp-config.php` and the App Settings, navigate to **Settings > Redis**. Then click on **Enable Object Cache**. You should get something like the following:
+Once the plugin is installed and configured for your cache, navigate to **Settings > Redis** and verify that the object cache is connected:
 
 ![Redis Object Cache Connection](/media/2020/08/redis-object-cache-connection.png)
 

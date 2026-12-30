@@ -12,6 +12,9 @@ date: 2015-06-18 15:25:00
 author_name: Srikanth S.
 ---
 
+> **Historical destination:** [ClearDB was removed from the Azure Marketplace](https://azure.microsoft.com/en-gb/updates?id=cleardb-removal-from-the-azure-marketplace). For a new managed MySQL deployment, use [Azure Database for MySQL Flexible Server](https://learn.microsoft.com/en-us/azure/mysql/flexible-server/overview) and follow its [dump and restore migration guide](https://learn.microsoft.com/en-us/azure/mysql/flexible-server/concepts-migrate-dump-restore). Check source and target version compatibility and test the restore before switching your application.
+{: .notice--warning}
+
 **Note: Please keep multiple copies of your database when migrating data, so you can fallback if any issues occur.**
 
 This blog is to help customers migrate their data from On-Premise MySQL database to ClearDB.

@@ -13,65 +13,16 @@ header:
     teaser: /assets/images/WebAppWordPress.svg
 ---
 
-Configure WordPress Database Connection on Azure App Services
+For [WordPress installed through the App Service Marketplace offering](https://learn.microsoft.com/en-us/azure/app-service/quickstart-wordpress), use the App Service application settings that the provided `wp-config.php` already reads. The current offering runs on Linux and provisions Azure Database for MySQL Flexible Server.
 
-For WordPress sites hosted on Azure App Services, there are two ways to configure database connection in `wp-config.php`. When you modify database connection for WordPress, verify the connection from `wp-config.php`.
+## WordPress from the Azure Marketplace
 
-1. Current WordPress installed on Azure App Services pull database connection information from hosting environment- code in `wp-config.php` reads data from environment variable.
+1. In the destination App Service, go to **Settings > Environment variables > App settings**.
+2. If you restored into a different database on the same server, update `DATABASE_NAME` and leave `DATABASE_HOST`, `DATABASE_USERNAME`, and `DATABASE_PASSWORD` unchanged. For a different MySQL server, follow the [database connection instructions in the WordPress migration guide](https://learn.microsoft.com/en-us/azure/app-service/migrate-wordpress) and update the settings that differ.
+3. Before moving traffic, verify both the site and the WordPress dashboard. If the connection fails, verify that the app can reach the database over the configured network and that the server, database, and account settings match the destination. Keep TLS enabled; see [TLS connections to Azure Database for MySQL](https://learn.microsoft.com/en-us/azure/mysql/security/security-tls-how-to-connect).
 
-If using MySQL in-app, connection info is in "D:\\home\\data\\mysql\\MYSQLCONNSTR\_localdb.txt" , no connection string needed in Application Settings.
+## Custom WordPress installations
 
-If using Azure database for MySQL or other database services, define connection string in Application Settings, e.g.
+For a custom installation, check how its `wp-config.php` reads `DB_NAME`, `DB_USER`, `DB_PASSWORD`, and `DB_HOST`. Setting the Marketplace variables does not change a custom configuration unless it reads them. Use application settings or [Key Vault references](https://learn.microsoft.com/en-us/azure/app-service/app-service-key-vault-references) for secrets rather than storing credentials in source control.
 
-    Database=database-name;Data Source=database-host;User Id=database-username;Password=database-password
-
-[![](/media/2018/05/connstring.png)](/media/2018/05/connstring.png)   
-
-**Code in `wp-config.php` :**
-
-    $connectstr_dbhost = '';
-    $connectstr_dbname = '';
-    $connectstr_dbusername = '';
-    $connectstr_dbpassword = '';
-
-    foreach ($_SERVER as $key => $value) {
-     if (strpos($key, "MYSQLCONNSTR_localdb") !== 0) {
-     continue;
-     }
-     
-     $connectstr_dbhost = preg_replace("/^.*Data Source=(.+?);.*$/", "\\1", $value);
-     $connectstr_dbname = preg_replace("/^.*Database=(.+?);.*$/", "\\1", $value);
-     $connectstr_dbusername = preg_replace("/^.*User Id=(.+?);.*$/", "\\1", $value);
-     $connectstr_dbpassword = preg_replace("/^.*Password=(.+?)$/", "\\1", $value);
-    }
-
-    // ** MySQL settings - You can get this info from your web host ** //
-    /** The name of the database for WordPress */
-    define('DB_NAME', $connectstr_dbname);
-
-    /** MySQL database username */
-    define('DB_USER', $connectstr_dbusername);
-
-    /** MySQL database password */
-    define('DB_PASSWORD', $connectstr_dbpassword);
-
-    /** MySQL hostname : this contains the port number in this format host:port . Port is not 3306 when using this feature*/
-    define('DB_HOST', $connectstr_dbhost);
-
- 
-
-2\. Some WordPress prefer to store the hard coded database information in `wp-config.php` - in this case, the connection is not impacted by connection string in Application Settings.
-
-**Code in `wp-config.php`:**
-
-    /** MySQL database name */
-    define('DB_NAME', 'database-name');
-
-    /** MySQL database username */
-    define('DB_USER', 'database-username');
-
-    /** MySQL database password */
-    define('DB_PASSWORD', 'database-password');
-
-    /** MySQL hostname */
-    define('DB_HOST', 'database-host');
+The Windows [MySQL In App configuration](/2016/12/09/mysql-in-app-configuration-for-php-content-management-systems/) is historical. Its local connection file and `MYSQLCONNSTR_localdb` setting do not apply to the Marketplace offering on Linux.

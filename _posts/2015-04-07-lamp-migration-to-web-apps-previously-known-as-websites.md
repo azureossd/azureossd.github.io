@@ -10,6 +10,9 @@ tags:
 author_name: Srikanth S.
 ---
 
+> **Historical migration guide:** The example below uses the retired Azure Marketplace ClearDB integration and an older Windows Web Apps workflow. For WordPress, follow [Migrate WordPress to App Service on Linux](https://learn.microsoft.com/en-us/azure/app-service/migrate-wordpress). For another PHP application, use [App Service on Linux](https://learn.microsoft.com/en-us/azure/app-service/configure-language-php) and [plan the database migration to Azure Database for MySQL Flexible Server](https://learn.microsoft.com/en-us/azure/mysql/flexible-server/concepts-migrate-dump-restore).
+{: .notice--warning}
+
 **NOTE: Please take a full backup of your code and database before performing any changes to your site.**
 
 This document talks about steps involved in migrating LAMP/WAMP stack from on premise to Azure using Web Apps and a MySQL Database hosted by ClearDB or on an IaaS VM.
@@ -24,7 +27,7 @@ There are different steps involved in moving an on premise LAMP/WAMP stack to th
 
 **Data Migration:**
 
-There are two options for MySQL databases on Azure platforms. You can use either a MySQL instance provided by ClearDB (SaaS) or host your own MySQL database (IaaS VM).
+At the time of writing, this walkthrough covered two options: a ClearDB database or MySQL hosted on a virtual machine. For Microsoft's current managed offering, see [Azure Database for MySQL Flexible Server](https://learn.microsoft.com/en-us/azure/mysql/flexible-server/overview).
 
 The first step in data migration involves exporting your current database. This can be done using the mysqldump (available in your mysql server installation bin folder) executable or through the MySQL Workbench tool. Here is a sample of the mysqldump command through the command line.
 
@@ -34,7 +37,7 @@ The above command will dump a Single Self-Contained sql file called “myschemad
 
 Based on which offering (SaaS or IaaS) you are using, you have to do the following:
 
-1) **SaaS (Software as a Service)** is provided through ClearDB. They have different offerings which can be seen here: [https://www.cleardb.com/store/azure](https://www.cleardb.com/store/azure). Steps for creating a ClearDB MySQL database are listed here: [http://azure.microsoft.com/en-us/documentation/articles/store-php-create-mysql-database/](http://azure.microsoft.com/en-us/documentation/articles/store-php-create-mysql-database/)
+1) **Historical SaaS option: ClearDB.** The following steps show the previous workflow. [ClearDB was removed from the Azure Marketplace](https://azure.microsoft.com/en-gb/updates?id=cleardb-removal-from-the-azure-marketplace); you cannot use these Azure Portal steps to provision it.
 
 > a. Once a ClearDB MySQL database is created, you can view the connection info which will have this information:
 

@@ -21,7 +21,10 @@ date: 2016-12-09 14:29:26
 author_name: Mangesh Sangapu
 ---
 
-Read more about MySQL In-App [here](https://blogs.msdn.microsoft.com/appserviceteam/2016/08/18/announcing-mysql-in-app-preview-for-web-apps/). Content Management Systems such as WordPress, Drupal, Joomla contain the database credentials within a configuration file. If you decide to use MySQL In-App for development purposes, you will quickly realize that you need to modify these credentials to work with MySQL In-App. Below is a table containing the default configuration, followed by In-App credentials and configuration. To update your configuration with MySQL In-App, copy-paste both Part 1 and Part 2 for your respective CMS.
+> **Historical Windows configuration:** This article describes the old MySQL In App feature. The local database and `MYSQLCONNSTR_localdb` examples do not apply to the current WordPress on Linux offering or to Azure Database for MySQL Flexible Server. For WordPress, follow [Migrate WordPress to App Service on Linux](https://learn.microsoft.com/en-us/azure/app-service/migrate-wordpress). For Drupal or Joomla, check the database requirements for a supported release and use the [Flexible Server migration guide](https://learn.microsoft.com/en-us/azure/mysql/flexible-server/concepts-migrate-dump-restore) if you're moving an existing MySQL database.
+{: .notice--warning}
+
+The table below records how the original Windows-hosted WordPress, Drupal, and Joomla examples read the local MySQL In App connection string. Do not copy this configuration into a new deployment.
 
 <table style="border-collapse: collapse" border="0">
 <colgroup>

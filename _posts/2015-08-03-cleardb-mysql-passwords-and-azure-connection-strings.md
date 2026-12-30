@@ -9,7 +9,10 @@ date: 2015-08-03 16:19:37
 author_name: Mangesh Sangapu
 ---
 
-Many Open Source Web Applications on Azure make use of the ClearDB MySQL databases. 
+> **Historical provider guidance:** [ClearDB was removed from the Azure Marketplace](https://azure.microsoft.com/en-gb/updates?id=cleardb-removal-from-the-azure-marketplace). The Linked Resources workflow below does not apply to Azure Database for MySQL Flexible Server. For a database that is still hosted externally, use the provider's credential-management tools and update the database configuration used by your application. For an Azure migration, see [Migrate using dump and restore](https://learn.microsoft.com/en-us/azure/mysql/flexible-server/concepts-migrate-dump-restore).
+{: .notice--warning}
+
+Many open-source web apps on Azure historically used ClearDB MySQL databases.
 
 This article will cover how to reset your ClearDB Database Password, including updating the connection string within Azure so existing processes such as database backups will continue to function. 
 

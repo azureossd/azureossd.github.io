@@ -13,13 +13,16 @@ date: 2015-05-07 14:27:44
 author_name: Mangesh Sangapu
 ---
 
-This article covers some common scenarios customers may run into using ClearDB with Microsoft Azure. For reference, here is a link to the ClearDB FAQ: [https://www.cleardb.com/developers/help/faq](https://www.cleardb.com/developers/help/faq "https://www.cleardb.com/developers/help/faq") As listed on the ClearDB FAQ, there are some general guidelines for using ClearDB. These guidelines include limitations on:
+> **Historical provider guidance:** [ClearDB was removed from the Azure Marketplace](https://azure.microsoft.com/en-gb/updates?id=cleardb-removal-from-the-azure-marketplace). The error examples below describe the old ClearDB offering. For Azure Database for MySQL Flexible Server, use the [current server limits and capabilities](https://learn.microsoft.com/en-us/azure/mysql/flexible-server/concepts-limitations), not the legacy plan limits below.
+{: .notice--warning}
+
+This article documents common limits of the former ClearDB plans:
 
 *   Maximum Database Connections
 *   Maximum Database Size
 *   Maximum SELECT Query Execution Time
 
-\* Maximum amounts vary depending on your [subscription plan](https://www.cleardb.com/store/azure).
+The limits varied by ClearDB subscription plan.
 
 * * *
 

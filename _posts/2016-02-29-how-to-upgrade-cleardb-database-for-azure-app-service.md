@@ -15,7 +15,10 @@ author_name: Srikanth S.
 
   
 
-If you are using ClearDB as your MySQL database on Azure, you probably know that there is no upgrade path available on Azure portal. The only way to upgrade would be through ClearDB dashboard. You will need to put your credit card information on ClearDB portal to upgrade your database. This [blog](https://blogs.msdn.microsoft.com/azureossds/2016/03/02/migrating-data-between-mysql-databases-using-kudu-console-azure-app-service/) talks about how to migrate to a higher plan, if you don’t want to put credit card on ClearDB portal.
+> **Historical provider guidance:** [ClearDB was removed from the Azure Marketplace](https://azure.microsoft.com/en-gb/updates?id=cleardb-removal-from-the-azure-marketplace). The portal and billing steps below are historical, not instructions for upgrading a database today. If you have an accessible source database or a usable backup, see [Migrate to Azure Database for MySQL Flexible Server using dump and restore](https://learn.microsoft.com/en-us/azure/mysql/flexible-server/concepts-migrate-dump-restore).
+{: .notice--warning}
+
+The old workflow used the ClearDB dashboard. For historical context, see [Migrating between ClearDB databases using Kudu](/2016/03/02/migrating-data-between-mysql-databases-using-kudu-console-azure-app-service/).
 
 You can upgrade ClearDB database from ClearDB portal, but there are two ways you can get there:
 

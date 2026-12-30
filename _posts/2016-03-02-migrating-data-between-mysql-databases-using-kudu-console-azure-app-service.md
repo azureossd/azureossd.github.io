@@ -16,7 +16,10 @@ date: 2016-03-02 20:49:43
 author_name: Srikanth S.
 ---
 
-**NOTE: Always keep multiple backup’s of your database before migration.** There are often times when you want to migrate data from one MySQL server to another. This maybe because you are migrating from an On-Premise environment to Azure or upgrading a ClearDB database to a different tier or other reasons. Database migration can be done in different ways as described [here](/2015/06/18/migrating-data-from-on-premise-mysql-database-to-cleardb/). If you do not want to install MySQL Workbench/PHPMyAdmin/MySQL client, then you can do this through Azure App Service Kudu console. **In this blog we will cover data migration between two ClearDB databases.**
+> **Historical migration guide:** This article records a migration between two ClearDB databases using Windows Kudu. [ClearDB was removed from the Azure Marketplace](https://azure.microsoft.com/en-gb/updates?id=cleardb-removal-from-the-azure-marketplace). For a migration to Azure Database for MySQL Flexible Server, use its [dump and restore guidance](https://learn.microsoft.com/en-us/azure/mysql/flexible-server/concepts-migrate-dump-restore) from a client that can reach both servers. Follow the [TLS connection guidance](https://learn.microsoft.com/en-us/azure/mysql/security/security-tls-how-to-connect).
+{: .notice--warning}
+
+**Back up and test before migrating.** The example below is preserved as a record of the original ClearDB-to-ClearDB workflow, not as instructions for Flexible Server.
 
 > There is no upgrade path for ClearDB databases on Azure portal. If you are ok to add credit card to your ClearDB profile, then you can upgrade directly without migrating from ClearDB portal. You can follow this [blog](/2016/02/29/how-to-upgrade-cleardb-database-for-azure-app-service/) on how to upgrade. But if you do not want to add your credit card information multiple places, then you will have to migrate your database from one tier to another.
 
