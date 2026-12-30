@@ -21,15 +21,15 @@ To setup the Session Affinity for your cloud service using Azure Java SDK, follo
 
 2\. Traverse to the WorkerRole in your project and click on Properties.
 
-[![](/media/2019/03/7444.WorkerRole%20Property.jpg)](/media/2019/03/7444.WorkerRole%20Property.jpg)
+[![](/media/2019/03/7444.WorkerRole-Property.jpg)](/media/2019/03/7444.WorkerRole-Property.jpg)
 
 3\. Check the enable http session affinity check box.
 
-[![](/media/2019/03/3441.Enable%20Session%20Affinity.jpg)](/media/2019/03/3441.Enable%20Session%20Affinity.jpg)
+[![](/media/2019/03/3441.Enable-Session-Affinity.jpg)](/media/2019/03/3441.Enable-Session-Affinity.jpg)
 
 4\. Open ServiceDefinition.csdef file for your project in Text Editor and you should see text as -
 
-[![](/media/2019/03/3718.ARR%20Endpoint.JPG)](/media/2019/03/3718.ARR%20Endpoint.JPG)
+[![](/media/2019/03/3718.ARR-Endpoint.JPG)](/media/2019/03/3718.ARR-Endpoint.JPG)
 
 5\. Install Web Platform Installer on your eclipse machine.
 

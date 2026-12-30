@@ -57,6 +57,6 @@ Below steps would help you generate custom deployment script :
 
 **Similar Links:**
 
-\- Finding Memory Leaks and CPU Usage in Azure Node.js Web App ( [Troubleshoot Finding Memory Leaks and CPU Usage in Node JS Azure Web App](../2015/08/23/troubleshoot-finding-memory-leaks-and-cpu-usage-in-node-js-azure-web-app.aspx) )
+\- [Finding Memory Leaks and CPU Usage in Azure Node.js Web App](/2015/08/23/finding-memory-leaks-and-cpu-usage-in-azure-node-js-web-app/)
 
-\- Debug Node.js Web Apps at Azure ( [Detecting Memory Leak in Node JS Web App at Azure](../2015/08/19/detecting-memory-leak-in-node-js-web-apps-at-azure.aspx) )
+\- [Debug Node.js Web Apps on Azure](/2015/08/19/debug-node-js-web-apps-on-azure/)

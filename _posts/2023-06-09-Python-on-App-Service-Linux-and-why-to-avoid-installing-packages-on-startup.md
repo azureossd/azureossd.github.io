@@ -110,7 +110,7 @@ Downloading six-1.16.0-py2.py3-none-any.whl (11 kB)
 
 Just these packages alone took about a minute of time that could have been saved by delegating this to build-time, or, if that is already being done in the deployment process - to then completely remove the extra `pip install` at runtime as it is now redundant.
 
-In cases where there is a `requirements.txt` containing a large number of dependencies and/or a mix of needing to download linux-based packages, these can then take minutes, which would eventually time out showing **[Container didnt respond to HTTP pings on port, failing site start](https://azureossd.github.io/2023/04/18/Troubleshooting-Container-didnt-respond-to-HTTP-pings-failing-to-start-site/index.html)**.
+In cases where there is a `requirements.txt` containing a large number of dependencies and/or a mix of needing to download linux-based packages, these can then take minutes, which would eventually time out showing **[Container didnt respond to HTTP pings on port, failing site start](/2023/04/17/Troubleshooting-Container-didnt-respond-to-HTTP-pings-failing-to-start-site/)**.
 
 The default timeout for the platform to recieve a response from the application container to it's health ping on start is 230 seconds. This can be extended up to 1800 with the `WEBSITES_CONTAINER_START_TIME_LIMIT` App Setting, however, this is more of a workaround than resolution.
 

@@ -16,7 +16,7 @@ date: 2015-12-03 12:41:00
 author_name: prmadi
 ---
 
-In my previous [Blog](../2015/11/29/creating-an-angular-js-spa-single-page-applicaiton-with-routes-on-azure-webapps.html "Blog"), I have wrote on hosting AngularJs app in Azure Web App. This post would provide details on how to host AngularJs App on a web app instance aside of NodeJs App.
+The [previous article](/2015/11/28/creating-an-angularjs-single-page-application-with-routes-on-azure-webapps/) covers hosting an AngularJS app on Azure Web Apps. This post shows how AngularJS and Node.js were hosted on the same web app instance.
 
  Code available on github @ [https://github.com/prashanthmadi/azure-nodejs-angular](https://github.com/prashanthmadi/azure-nodejs-angular "https://github.com/prashanthmadi/azure-nodejs-angular")
 
@@ -129,20 +129,20 @@ app.use('/*', routes);
 
 9) Add required Templates and AngularJs files in public folder @ <https://github.com/prashanthmadi/azure-nodejs-angular/tree/master/public>
 
-10) For more details on individual templates/JS files, please refer <http://blogs.msdn.com/b/azureossds/archive/2015/11/29/creating-an-angular-js-spa-single-page-applicaiton-with-routes-on-azure-webapps.aspx>
+10) For the individual templates and JavaScript files, see [Creating an AngularJS single-page application with routes](/2015/11/28/creating-an-angularjs-single-page-application-with-routes-on-azure-webapps/).
 
 11) Below are final output screenshots
 
 \- Web App serving Node.js content at '/users' url
 
-![](/media/2019/03/1256.Screen%20Shot%202015-12-06%20at%208.10.42%20PM.png)
+![](/media/2019/03/1256.Screen-Shot-2015-12-06-at-8.10.42-PM.png)
 
 \- Web App serving AngularJs content in all other url's
 
 /receivertrans
 
-![](/media/2019/03/6201.Screen%20Shot%202015-12-06%20at%208.10.16%20PM.png)
+![](/media/2019/03/6201.Screen-Shot-2015-12-06-at-8.10.16-PM.png)
 
 /donarlist
 
-![](/media/2019/03/4130.Screen%20Shot%202015-12-06%20at%208.10.06%20PM.png)
+![](/media/2019/03/4130.Screen-Shot-2015-12-06-at-8.10.06-PM.png)

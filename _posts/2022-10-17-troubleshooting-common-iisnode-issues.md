@@ -256,5 +256,5 @@ This scenario can also occur when the application runs out of memory or has a hi
 # Articles of Note:
 - [Configure a Node.js app for Azure App Service](https://learn.microsoft.com/en-us/azure/app-service/configure-language-nodejs?pivots=platform-windows)
 - [Best practices and troubleshooting guide for node applications on Azure App Service Windows](https://learn.microsoft.com/en-us/azure/app-service/app-service-web-nodejs-best-practices-and-troubleshoot-guide)
-- [Easy profiling for Node.js Applications](https://nodejs.org/en/docs/guides/simple-profiling/)
-- [Local Debugging Guide](https://nodejs.org/en/docs/guides/debugging-getting-started/)
+- [Profiling Node.js applications](https://nodejs.org/learn/getting-started/profiling)
+- [Debugging Node.js](https://nodejs.org/learn/getting-started/debugging)

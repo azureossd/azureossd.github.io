@@ -45,7 +45,7 @@ Source code is available on github @ https://github.com/prashanthmadi/angularjs-
 
 4) Create a new directory(assets) to store all other files.
 
- ![](/media/2019/03/7041.Screen%20Shot%202015-11-30%20at%2010.28.25%20AM.png)
+ ![](/media/2019/03/7041.Screen-Shot-2015-11-30-at-10.28.25-AM.png)
 
 5) Create an app.js file inside assets folder which would have our app specific angularJS code. Below is for our sample app which has two controllers and route config.
 
@@ -88,7 +88,7 @@ Source code is available on github @ https://github.com/prashanthmadi/angularjs-
 
 6) Our AngularJS project would require few angular libraries. Either you can download them and insert in assets/angularmodules folder (or) use existing CDN in index.html file.
 
-![](/media/2019/03/4743.Screen%20Shot%202015-11-30%20at%2011.53.07%20AM.png)
+![](/media/2019/03/4743.Screen-Shot-2015-11-30-at-11.53.07-AM.png)
 
 [7) I have created two different templates inside assets/templates older to show a view based on incoming url
 
@@ -121,7 +121,7 @@ receriver.html 
 </div>
 ```
 
-![](/media/2019/03/7455.Screen%20Shot%202015-11-30%20at%2010.36.23%20AM.png)
+![](/media/2019/03/7455.Screen-Shot-2015-11-30-at-10.36.23-AM.png)
 
 8) Create a `web.config` file which would establish incoming url routes from IIS to index.html page. Below is a working sample 
 
@@ -161,9 +161,9 @@ receriver.html 
 
 /donarlist url
 
-![](/media/2019/03/2843.Screen%20Shot%202015-11-30%20at%2010.58.36%20AM.png)
+![](/media/2019/03/2843.Screen-Shot-2015-11-30-at-10.58.36-AM.png)
 
 /receiverlist url
 
-![](/media/2019/03/7077.Screen%20Shot%202015-11-30%20at%2010.58.24%20AM.png)
+![](/media/2019/03/7077.Screen-Shot-2015-11-30-at-10.58.24-AM.png)
 .

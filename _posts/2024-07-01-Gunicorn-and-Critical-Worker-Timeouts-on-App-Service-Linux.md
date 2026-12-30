@@ -20,7 +20,7 @@ date: 2024-07-01 12:00:00
 This blog post will quickly cover a few scenarios where '[CRITICAL] WORKER TIMEOUT' may be encountered and why.
 
 # Overview
-This post applies to both App Service Linux using Python - since these images use [Gunicorn](https://docs.gunicorn.org/en/stable/), and, any custom image used on Web Apps for Containers that utilize Gunicorn for running the application.
+This post applies to App Service Linux Python images and custom images that use [Gunicorn](https://gunicorn.org/).
 
 The message seen is typically something like:
 
@@ -63,7 +63,7 @@ Although this is covered in various other places in the Gunicorn and Python comm
 ## Missing or inappropriate --timeout
 If you're using App Service Linux with Python - and **not** altering the startup command - then you'll be using a predefined (but overridable) startup command through Gunicorn that's called out [here](https://azureossd.github.io/2023/01/27/Configuring-Gunicorn-worker-classes-and-other-general-settings/index.html#sync), which is essentially `--timeout 600 --access-logfile '-' --error-logfile '-' -c /opt/startup/gunicorn.conf.py --chdir=/tmp/<RANDOM_GUID>" gunicorn <wsgi_file_location>:<wsgi_callable>`
 
-Here, `--timeout` is already defined. What `timeout` does is explained in the [Gunicorn docs](https://docs.gunicorn.org/en/stable/settings.html#timeout), which is:
+Here, `--timeout` is already defined. The [Gunicorn timeout reference](https://gunicorn.org/reference/settings/#timeout) explains:
 
 _Default: 30_
 

@@ -283,7 +283,7 @@ You can get statistics of the heap with the following methods:
 # Third-Party Profilers
 You can find different third-party profilers available in npm repository. In this article we are going to cover just one of them.
 
-The advantage of using third-party profilers is for you to take control and just take the heap snapshot at the time there is high memory defining an endpoint to do that. If you want to profile the entire application review [Built-in profilers](https://azureossd.github.io/2021/12/09/Troubleshooting-NodeJS-High-Memory-scenarios-in-App-Service-Linux/index.html#built-in-profilers).
+The advantage of using third-party profilers is for you to take control and just take the heap snapshot at the time there is high memory defining an endpoint to do that. If you want to profile the entire application review [Built-in profilers](#built-in-profilers).
 
 ## v8-profiler-node8
 

@@ -246,7 +246,7 @@ Azure Load Testing keeps the history of every run, so you can compare a new run 
 
 ## References
 
-- [Azure Load Testing documentation](https://learn.microsoft.com/en-us/azure/app-testing/load-testing/)
+- [What is Azure Load Testing?](https://learn.microsoft.com/en-us/azure/app-testing/load-testing/overview-what-is-azure-load-testing)
 - [Load test configuration YAML reference](https://learn.microsoft.com/en-us/azure/app-testing/load-testing/reference-test-config-yaml)
 - [Azure Load Testing service limits](https://learn.microsoft.com/en-us/azure/app-testing/load-testing/resource-limits-quotas-capacity)
 - [Azure Load Testing GitHub Action](https://github.com/Azure/load-testing)

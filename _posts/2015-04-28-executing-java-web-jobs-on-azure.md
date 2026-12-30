@@ -18,12 +18,12 @@ To execute the Java web jobs on Azure, follow the below steps :
 
 1\. Open Eclipse and create a Java Project and Java program for your application in your eclipse workspace.
 
-![](/media/2019/03/3175.New%20Java%20Project.JPG)
+![](/media/2019/03/3175.New-Java-Project.JPG)
 
  
 
 2\. After creating your application, create a batch file with following text -
-![](/media/2019/03/8637.Batch%20Instructions.JPG)
+![](/media/2019/03/8637.Batch-Instructions.JPG)
  
 
  

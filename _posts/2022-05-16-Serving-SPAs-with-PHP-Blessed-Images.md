@@ -121,7 +121,7 @@ React will output a folder named `/build`, Angular will have `/dist` and Vue wil
 
 
 4. Restart the site. Shortly after your SPA should be viewable.
-5. If wanting to do further Apache configuration along with serving your static content please refer this the above [section](#configure-a-startup-script-to-override-apache-optional)
+5. To customize Apache while serving static content, see [Configure a startup script to override Apache](#configure-a-startup-script-to-override-apache).
 
 > **NOTE**: If you'd rather upload the entire production folder (eg., build, dist) then Apaches `DocumentRoot` will need to be updated in the custom startup script to point to `/home/site/wwwroot/<your_prod_folder>`
 
@@ -132,7 +132,7 @@ React will output a folder named `/build`, Angular will have `/dist` and Vue wil
 Local Git can be deployed by updating Apache's DocumentRoot to point to `/home/site/wwwroot/build`.
 
 1.  Set your deployment method to Local Git in the portal for the App Service you're deploying to under **Deployment Center**.
-2.  Change `DocumentRoot` to `/home/site/wwwroot/build`, `/home/site/wwwroot/dist`, or your revelant build folder using the above [section](#configure-a-startup-script-to-override-apache-optional).
+2.  Change `DocumentRoot` to `/home/site/wwwroot/build`, `/home/site/wwwroot/dist`, or your relevant build folder using the [Apache startup script](#configure-a-startup-script-to-override-apache).
 3.  Make sure to remove `/build`, `/dist` or your applicable production folder name from `.gitignore`. Run `yarn build` or `npm run build` to build your production folder locally.
 4.  Navigate to your site root and run the below commands:
 
@@ -206,7 +206,7 @@ Local Git can be deployed by updating Apache's DocumentRoot to point to `/home/s
 ## GitHub Actions
 We can deploy with GitHub Actions however this won't be possible unless we do some changes. 
 
-1. Create a PHP 7.4 Linux App Service. Update Apache's `DocumentRoot` to point to your production folder. Follow [these steps]((#configure-a-startup-script-to-override-apache-optional)) on setting up the custom startup script.
+1. Create a PHP 7.4 Linux App Service. Update Apache's `DocumentRoot` to point to your production folder. Follow the [Apache startup script steps](#configure-a-startup-script-to-override-apache).
 
 2. Start by going to the portal for the App Service and choose Deployment Center:
     
@@ -293,7 +293,7 @@ Although this file is meant for our SPA - ultimately the App Service running is 
 ## Azure DevOps
 Azure DevOps can be used to build our SPA much like the above with GitHub Actions where the App Service itself is specified as a PHP runtime while the build(pipeline) is node specific.
 
-1. Create a PHP 7.4 Linux App Service. Update Apache's `DocumentRoot` to point to your production folder. Follow [these steps]((#configure-a-startup-script-to-override-apache-optional)) on setting up the custom startup script.
+1. Create a PHP 7.4 Linux App Service. Update Apache's `DocumentRoot` to point to your production folder. Follow the [Apache startup script steps](#configure-a-startup-script-to-override-apache).
 2. Create a new DevOps project then go to `Pipelines` and select `Create Pipeline`. See [this](https://docs.microsoft.com/en-us/azure/devops/organizations/projects/create-project?view=azure-devops&tabs=browser#create-a-project) for more details on creation.
 3. Select your code repository.
 4. Select the `Node.js Express Web App to Linux on Azure` template.
@@ -524,7 +524,7 @@ else
 fi
 ```
 
-Upload this to the application and portal with the steps mentioned [earlier.](#configure-a-startup-script-to-override-apache-optional)
+Upload the NGINX script and set it as the startup command. Use the same portal steps shown in [Configure a startup script to override Apache](#configure-a-startup-script-to-override-apache), but select the NGINX script you created above.
 
 ## FTP
 1. Create a PHP 8 Linux App Service. Apply the custom NGINX startup script above if deciding to upload the entire production build folder.

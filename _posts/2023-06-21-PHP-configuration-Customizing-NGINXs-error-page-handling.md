@@ -49,7 +49,7 @@ location = /50x.html {
 Ultimately, the reason is that `50x.html` does not exist on the file system. Therefor, a 404 is returned. This can be misleading if not aware. There is a few ways we can change the behavior here.
 
 # Override NGINX's default behavior
-To start, you need to override NGINX's configuration by following this post - [NGINX Rewrite Rules for Azure App Service Linux PHP 8.x](https://azureossd.github.io/2021/09/02/php-8-rewrite-rule/index.html)  - or if using frameworks that serve content out of a different directory, like Laravel ([Laravel Deployment on App Service Linux](https://azureossd.github.io/2022/04/22/PHP-Laravel-deploy-on-App-Service-Linux-copy/index.html)) - this can be followed.
+To override the NGINX configuration, see [NGINX rewrite rules for App Service on Linux PHP 8.x](/2021/09/02/php-8-rewrite-rule/). For frameworks that serve from a different directory, see [Laravel deployment on App Service on Linux](/2022/04/22/PHP-Laravel-deploy-on-App-Service-Linux/).
 
 We can now change the behavior in a few different ways.
 

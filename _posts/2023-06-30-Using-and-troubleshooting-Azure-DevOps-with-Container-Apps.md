@@ -401,4 +401,4 @@ stages:
 # Further post-deployment troubleshooting
 If the deployment itself is successful - but issues are seen afterwards, then this is most likely a post-deployment problem (eg., `crashBackOffLoop`, pod failing to be created, container exiting, etc.). This could be misconfiguration or application-related.
 
-See this post - [Container Apps and Failed Revisions](https://azureossd.github.io/2022/08/01/Container-Apps-and-failed-revisions-Copy/index.html) - for some guidance on where to start looking if post-deployment issues are deemed to the problem.
+If the issue appears after deployment, see [Container Apps and Failed Revisions](/2022/08/01/Container-Apps-and-failed-revisions/).

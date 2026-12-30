@@ -19,7 +19,7 @@ date: 2015-10-14 08:11:00
 author_name: Mangesh Sangapu
 ---
 
-If you see the infamous "**Error establishing a database connection**", enable WordPress Debug Logging by following the steps outlined here: [Logging Errors in WordPress 2](../2015/10/09/logging-php-errors-in-wordpress-2/)  
+If you see the infamous "**Error establishing a database connection**", see [Enable WordPress Error Logs](/2015/10/09/logging-php-errors-in-wordpress-2/).
 
 * * *
 

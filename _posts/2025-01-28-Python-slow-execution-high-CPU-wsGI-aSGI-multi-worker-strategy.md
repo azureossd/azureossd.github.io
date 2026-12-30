@@ -46,7 +46,7 @@ Common scenarios where this may apply:
 # Potential ways to help with performance
 Workers can be increased in these ways:
 
-- Gunicorn: `--workers (-w)`. Also see [Configuring Gunicorn worker classes and other general settings](https://azureossd.github.io/2023/01/27/Configuring-Gunicorn-worker-classes-and-other-general-settings/index.html#setting-worker-counts) -  and [Settings — Gunicorn 23.0.0 documentation](https://docs.gunicorn.org/en/latest/settings.html#workers)
+- Gunicorn: `--workers (-w)`. See [Configuring Gunicorn worker classes and other general settings](/2023/01/27/Configuring-Gunicorn-worker-classes-and-other-general-settings/#setting-worker-counts) and the [Gunicorn workers setting](https://gunicorn.org/reference/settings/#workers).
    - Increasing threads with a worker of sync (default) will change this to `gthread`. `threads` is only applicable to `gthread`
 - Uvicorn: `--workers`. See: [Server Workers - Uvicorn with Workers - FastAPI](https://fastapi.tiangolo.com/deployment/server-workers/)
 Hypercorn: `--workers (-w)`. [See Configuring — Hypercorn 0.17.3 documentation](https://hypercorn.readthedocs.io/en/latest/how_to_guides/configuring.html#configuration-options)
@@ -87,7 +87,7 @@ For other implementations like Hypercorn/Uvicorn, it will more or less conceptua
 ## Worker count recommendations
 See the _Common scenarios_ where this may apply section above on scenarios that this may be beneficial for
 
-There is a concept of "too many workers" - see [How Many Workers?](https://docs.gunicorn.org/en/stable/design.html#how-many-workers). You should not configure an arbitrary high number of workers. Most external documentation points to Gunicorns algorithm, which is `(2 x $num_cores) + 1`. For example, on a 4 core machine, this would be 9 workers. This can be set with something like:
+There is a concept of "too many workers" - see [How Many Workers?](https://gunicorn.org/design/#how-many-workers). You should not configure an arbitrary high number of workers. Most external documentation points to Gunicorns algorithm, which is `(2 x $num_cores) + 1`. For example, on a 4 core machine, this would be 9 workers. This can be set with something like:
 - Gunicorn: `gunicorn --workers 9 ....`
 - Hypercorn: `hypercorn --workers 9 ....`
 - Uvicorn: `uvicorn --workers 9 ....`
@@ -97,7 +97,7 @@ When using Blessed Images with Gunicorn, you can specify [PYTHON_ENABLE_GUNICORN
 You can alternative manually set this as desired.
 
 ## Thread count recommendations
-In the context of gunicorn, this should be reviewed: [How Many Threads?](https://docs.gunicorn.org/en/stable/design.html#how-many-threads)
+For Gunicorn, see [How Many Threads?](https://gunicorn.org/design/#how-many-threads).
 
 With Gunicorn (and potentially other wSGI) services, you can specify a `--threads` option in addition to `--workers`.  You can have both multiple workers and multiple threads per worker.
 

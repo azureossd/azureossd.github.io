@@ -246,5 +246,5 @@ Since there are some frameworks, libraries, or implementations that may rely on 
 - [PHP Deployments: cannot open shared object file: no such file or directory](https://azureossd.github.io/2023/06/14/PHP-Deployments-could-not-open-object-file-no-such-file-or-directory/index.html)
 
 # Deploying Frameworks
-- [Laravel Deployment on App Service Linux](https://azureossd.github.io/2022/04/22/PHP-Laravel-deploy-on-App-Service-Linux-copy/index.html#php-7x-apache)
+- [Laravel deployment on App Service on Linux: legacy PHP 7.x and Apache](/2022/04/22/PHP-Laravel-deploy-on-App-Service-Linux/#php-7x-apache---deprecated)
 - [Yii Deployment on App Service Linux](https://azureossd.github.io/2022/05/03/PHP-Yii-deploy-on-App-Service-Linux/index.html)

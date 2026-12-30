@@ -25,7 +25,7 @@ Puppeteer is a Node.js library which lets you access Chrome/Chromium through exp
 Source code for the below examples can be found [here](https://github.com/azureossd/chromium-puppeteer-application).
 
 # Quickstart
-Azure App Service on Linux is a HTTP-based application platform. Therefor we need this application which uses Puppeteer to handle incoming HTTP requests, if we don't configure this to do so (or do so incorrectly), our application will never start - more on this can be read [here - Troubleshooting 'Container didnt respond to HTTP pings on port, failing site start'](https://azureossd.github.io/2023/04/18/Troubleshooting-Container-didnt-respond-to-HTTP-pings-failing-to-start-site/index.html)
+Azure App Service on Linux expects the application that uses Puppeteer to handle incoming HTTP requests. If it does not, see [Troubleshooting a container that doesn't respond to HTTP pings](/2023/04/17/Troubleshooting-Container-didnt-respond-to-HTTP-pings-failing-to-start-site/).
 
 **IMPORTANT**: This example is intended to run in **headless mode**.
 

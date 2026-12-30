@@ -39,7 +39,7 @@ This is important incase the Gunicorn command is misconfigured which may potenti
 - An FTP client
 
 # Configuration
-Gunicorn has many ways it can be [configured](https://docs.gunicorn.org/en/latest/configure.html). We'll focus on worker classes and then look at some ways to possibly optimize performance.
+Gunicorn has many ways it can be [configured](https://gunicorn.org/configure/). We'll focus on worker classes and then look at some ways to possibly optimize performance.
 
 In these examples, we'll be changing the startup command directly through the portal. Although, there are other ways you can configure it - such as through the [AZ CLI](https://learn.microsoft.com/en-us/cli/azure/webapp/config?view=azure-cli-latest#az-webapp-config-set).
 
@@ -62,7 +62,7 @@ Or
 > **NOTE**: A good explanation on differences of worker classes can be found [here](https://gist.github.com/zpoint/022250cc00fbd6c5c55514536d613673).
 
 ### sync
-`sync` is the [default](https://docs.gunicorn.org/en/latest/settings.html#worker-processes) worker class that Gunicorn uses, and is the default class that would also be ran on startup for Python applications on App Serivce Linux, when no startup command is defined. The `sync` worker handles a request at a time in this default mode.
+`sync` is the [default](https://gunicorn.org/reference/settings/#worker_class) worker class that Gunicorn uses, and is the default class that would also be ran on startup for Python applications on App Serivce Linux, when no startup command is defined. The `sync` worker handles a request at a time in this default mode.
 
 The default arguments we use with sync is:
 `--timeout 600 --access-logfile '-' --error-logfile '-' -c /opt/startup/gunicorn.conf.py --chdir=/tmp/<RANDOM_GUID>" gunicorn <wsgi_file_location>:<wsgi_callable>`
@@ -141,7 +141,7 @@ The `gthread` worker type allows each worker (defined by an additional flag of `
 
 In this case, with `sync` being the default with a single worker with a single thread, this would change Gunicorn to handling application requests on multiple workers which those multiple child workers (distributed from the master process) which can potentially use x number of threads defined.
 
-This could be beneficial in certain I/O scenarios or CPU bound/processing work - since the workers flag itself should follow the algorithm of [`2-4 x $(NUM_CORES)`](https://docs.gunicorn.org/en/latest/settings.html#settings).
+This could be beneficial in certain I/O scenarios or CPU bound/processing work - since the workers flag itself should follow the algorithm of [`2-4 x $(NUM_CORES)`](https://gunicorn.org/reference/settings/#workers).
 
 
 ### uvicorn
@@ -229,7 +229,7 @@ For example:
 This **only** applies to the default Gunicorn startup command ran when **no** startup commands are set in the Azure Portal. 
 
 ## Gunicorn.conf.py
-If you'd rather not pass all of these arguments via startup command, you can utilize a [`gunicorn.conf.py`](https://docs.gunicorn.org/en/latest/settings.html#config) file for your set up. 
+If you'd rather not pass all of these arguments via startup command, you can utilize a [`gunicorn.conf.py`](https://gunicorn.org/reference/settings/#config) file for your set up.
 
 You can pass all of the usual configuration into this file to be read by Gunicorn with the `-c` flag. To set this up, take the below directory structure as an example. This would be relative to where the startup command is executing from, when deployed to Azure App Service, which is in the site root (which uses [$APP_PATH](https://github.com/Azure-App-Service/KuduLite/wiki/Python-Build-Changes)):
 

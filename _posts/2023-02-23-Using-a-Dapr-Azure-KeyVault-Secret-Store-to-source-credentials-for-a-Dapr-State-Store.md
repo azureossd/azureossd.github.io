@@ -227,7 +227,7 @@ Ensure that:
 Review Application Logging documentation [here](https://learn.microsoft.com/en-us/azure/container-apps/logging) for further logging options to help troubleshoot.
 
 # Revision is stuck provisioning or fails
-There are multiple reasons why a Container App revision may go into a failed state - as described [here](https://azureossd.github.io/2022/08/01/Container-Apps-and-failed-revisions-Copy/index.html).
+For causes and troubleshooting steps, see [Container Apps and Failed Revisions](/2022/08/01/Container-Apps-and-failed-revisions/).
 
 If this is the case, follow the steps [here](https://learn.microsoft.com/en-us/azure/container-apps/log-monitoring?tabs=bash) to use your Log workspace to run these queries to help shed further light on what may be the blocker.
 
