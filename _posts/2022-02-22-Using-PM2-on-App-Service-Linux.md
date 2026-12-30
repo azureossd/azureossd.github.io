@@ -59,16 +59,20 @@ If you want to use a configuration file, then you can use:
             }
         }
     ```
-    e.g.  Update startup command with `process.json`
+    To serve files from `build`, save the following as `process.json` in `/home/site/wwwroot`. Set the startup command to `pm2 start /home/site/wwwroot/process.json --no-daemon`.
 
     ```json
+    {
+      "apps": [
         {
-            "script": "serve",
-            "env": {
-                    "PM2_SERVE_PATH": './build'
-                }
-            "args": '--no-daemon'
+          "name": "static-site",
+          "script": "serve",
+          "env": {
+            "PM2_SERVE_PATH": "/home/site/wwwroot/build"
+          }
         }
+      ]
+    }
     ```
 
 - **ecosystem.config.js**:
@@ -77,7 +81,7 @@ If you want to use a configuration file, then you can use:
 
     e.g. `pm2 start ecosystem.config.js --env production --no-daemon `
 
-    ```json
+    ```javascript
     module.exports = {
         apps : [
             {

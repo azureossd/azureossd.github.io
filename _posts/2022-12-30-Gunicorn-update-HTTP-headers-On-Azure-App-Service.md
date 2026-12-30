@@ -18,7 +18,7 @@ date: 2022-08-03 12:00:00
 ---
 Please refer to the steps below on how to update Gunicorn HTTP headers as a Security best practice.<br>
 Check the document below on exhaustive list of settings for Gunicorn.<br> Some settings are only able to be set from a configuration file.
-https://docs.gunicorn.org/en/latest/settings.html<br/>
+[Gunicorn settings](https://gunicorn.org/reference/settings/)<br/>
 
 1. In the application root directory, create a file  config.py with the server configurations.<br>
 ```

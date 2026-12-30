@@ -26,7 +26,7 @@ Before troubleshooting, you need to identify **where is your source code** and *
 Also based on the hosting plans for Azure Functions there are supported ways to deploy. Check this reference for more information: [Deployment technologies in Azure Functions](https://learn.microsoft.com/en-us/azure/azure-functions/functions-deployment-technologies).
 
 - If you are using *Oryx builder* or *Remote build* on Linux (using `ENABLE_ORYX_BUILD=true` and `SCM_DO_BUILD_DURING_DEPLOYMENT=true`), here is a compilation of the [most common scenarios](https://azureossd.github.io/2023/02/09/troubleshooting-nodejs-deployments-on-appservice-linux/index.html#using-oryx-builder).
-- If you are building your assets with external agents as (GitHub Actions, Azure DevOps, ZipDeploy), review some of the [recommendations and scenarios](https://azureossd.github.io/2023/02/09/troubleshooting-nodejs-deployments-on-appservice-linux/index.html#using-remote-builder).
+- If you are building your assets with an external agent, review the [external builder scenarios](/2023/02/09/troubleshooting-nodejs-deployments-on-appservice-linux/#using-external-builder).
 
 
 
@@ -38,7 +38,7 @@ To complement this article you can find extra configurations and testing scenari
 
 ## Sync vs Async
 
-To understand the differences between using async vs sync operations, you need to be familiar with [Blocking vs Non-Blocking (Event Loop, libuv)](https://nodejs.org/en/docs/guides/blocking-vs-non-blocking/) concepts and [how Event loop works](https://nodejs.org/en/docs/guides/event-loop-timers-and-nexttick/). 
+To understand the differences between using async vs sync operations, see [Blocking vs. Non-Blocking](https://nodejs.org/learn/asynchronous-work/overview-of-blocking-vs-non-blocking) and [the Node.js event loop](https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick).
 
 Asynchronous programming is highly recommended as best practice especially when blocking I/O operations are involved.
 
@@ -72,7 +72,7 @@ async function ReadFileAsync(context){
 *Load testing result:*
 ![Async](/media/2023/03/functions-performance-async.png)
 
-Highly recommend to check this reference [Don't Block the Event Loop (or the Worker Pool)](https://nodejs.org/en/docs/guides/dont-block-the-event-loop/) since these asynchronous requests will also be executed on the Event Loop.
+See [Don't Block the Event Loop (or the Worker Pool)](https://nodejs.org/learn/asynchronous-work/dont-block-the-event-loop) since these asynchronous requests will also be executed on the Event Loop.
 
 ## CPU intensive
 
@@ -157,7 +157,7 @@ If you want to profile just a piece of code or specific it is recommended to use
 
 > You can find more information about the different ways to profile for Azure Functions running on Windows and Linux [here](https://azureossd.github.io/2021/12/14/Profiling-High-CPU-and-Memory-in-Azure-JavaScript-Functions/index.html).
 
-In this blog we are covering just [**node --prof V8 profiler**](https://nodejs.org/en/docs/guides/simple-profiling/).
+This post covers the [built-in V8 profiler (`node --prof`)](https://nodejs.org/learn/getting-started/profiling).
 
 To pass any argument to the node.js process you can use this app setting:
 - `languageWorkers__node__arguments` (For Linux Functions)
@@ -262,7 +262,7 @@ Follow the next steps to configure/capture/review a profiler trace:
 
     ![Profile Memory](/media/2023/03/memory-function-01.png)
 
->Note: If you want to profile in a local environment check the *Local Debugging* section to apply the same configuration steps with `node --inspect` and [Allocation instrumentation timeline](https://nodejs.org/en/docs/guides/diagnostics/memory/using-heap-profiler/).
+>Note: If you want to profile in a local environment check the *Local Debugging* section to apply the same configuration steps with `node --inspect` and the [heap profiler](https://nodejs.org/learn/diagnostics/memory/using-heap-profiler).
 
 ### Local Debugging
 

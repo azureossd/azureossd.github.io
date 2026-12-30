@@ -21,7 +21,7 @@ To enable the logging of JDBC driver, please follow these steps -
 
 2\. Select the instance and click on the connect button to initiate the remote desktop session.
 
-[![](/media/2019/03/6318.Connect%20to%20VM.jpg)](/media/2019/03/6318.Connect%20to%20VM.jpg)
+[![](/media/2019/03/6318.Connect-to-VM.jpg)](/media/2019/03/6318.Connect-to-VM.jpg)
 
 3\. You can use the existing logging.properties file from default location or you can create a new one and use it for logging.
 

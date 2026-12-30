@@ -63,23 +63,23 @@ Here is an example using Microsoft WebMatrix:
 
 **1) Launch WebMatrix and connect to your Magento site**
 
-> ![](/media/2019/03/2022.2015-05-01%2010_51_27-Quick%20Start%20-%20Microsoft%20WebMatrix.png)
+> ![](/media/2019/03/2022.2015-05-01-10_51_27-Quick-Start-Microsoft-WebMatrix.png)
 
 **2) Your file structure will look something like this**
 
-> ![](/media/2019/03/3513.2015-05-01%2010_52_11-[REMOTE]%20mangesh-magento%20-%20Microsoft%20WebMatrix.png)
+> ![](/media/2019/03/3513.2015-05-01-10_52_11-REMOTE-mangesh-magento-Microsoft-WebMatrix.png)
 > 
 > If `web.config` already exists, you may not need to complete these steps. If you are certain that you want to overwrite this file. As a general rule of thumb, make a backup of existing `web.config` file.
 
 **3) Add a new file and name it `web.config`**
 
-> ![](/media/2019/03/6332.2015-05-01%2010_54_29-Greenshot.png)
+> ![](/media/2019/03/6332.2015-05-01-10_54_29-Greenshot.png)
 
-> ![](/media/2019/03/8321.2015-05-01%2010_54_59-[REMOTE]%20mangesh-magento%20-%20Microsoft%20WebMatrix.png)
+> ![](/media/2019/03/8321.2015-05-01-10_54_59-REMOTE-mangesh-magento-Microsoft-WebMatrix.png)
 
 **4) Copy-paste the `web.config` text from above**
 
-> ![](/media/2019/03/3301.2015-05-01%2010_55_59-[REMOTE]%20mangesh-magento%20-%20Microsoft%20WebMatrix.png)
+> ![](/media/2019/03/3301.2015-05-01-10_55_59-REMOTE-mangesh-magento-Microsoft-WebMatrix.png)
 
 **5) Test the site by clicking ‘Run’**
 

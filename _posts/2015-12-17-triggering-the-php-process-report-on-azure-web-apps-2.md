@@ -39,7 +39,7 @@ Before the Process Report can be triggered, ensure the DaaS web job is running.
 3.  Click on WebJobs
 4.  Ensure DaaS is configured to run continuously
 
-![](/media/2019/03/webjob.png)
+![](/media/2019/03/webjob.PNG)
 
 Figure 1. DaaS web job is enabled and running
 

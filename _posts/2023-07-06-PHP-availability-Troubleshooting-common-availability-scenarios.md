@@ -130,7 +130,7 @@ If it is determined the I/O is the most likely contributor to this state - read 
 
 A container (application) may not be able to start for a variety of reasons. Some of the most common ones, which are essentially language agnostic - can be found here:
 
-- [Troubleshooting ‘Container didnt respond to HTTP pings on port, failing site start’](https://azureossd.github.io/2023/04/18/Troubleshooting-Container-didnt-respond-to-HTTP-pings-failing-to-start-site/index.html)
+- [Troubleshooting a container that doesn't respond to HTTP pings](/2023/04/17/Troubleshooting-Container-didnt-respond-to-HTTP-pings-failing-to-start-site/)
 
 **Resolution**:
 - Review Docker logs and PHP error logs to see if there are any exceptions. Review what is "noise" and what is actually relevant to a startup failure.

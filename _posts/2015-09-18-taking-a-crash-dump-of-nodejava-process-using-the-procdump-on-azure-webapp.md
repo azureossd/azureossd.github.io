@@ -35,7 +35,7 @@ More info :[https://github.com/projectkudu/kudu/wiki/Configurable-settings#chang
 
 3\. Browse to the Process Explorer Page -
 
-[![](/media/2019/03/4810.Process%20explorer.JPG)](/media/2019/03/4810.Process%20explorer.JPG)
+[![](/media/2019/03/4810.Process-explorer.JPG)](/media/2019/03/4810.Process-explorer.JPG)
 
 4\. Note down the process id for the process like node.exe or java.exe.
 

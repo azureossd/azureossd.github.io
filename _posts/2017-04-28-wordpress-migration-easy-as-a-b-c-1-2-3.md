@@ -35,10 +35,10 @@ Again, use FTP software or Kudu (http://&lt;webappname>.scm.azurewebsites.net) t
 
 ## Step 2. Migrate the MySQL Database
 
-If the DB is visible externally, you can use tools such as [WP Buddy+](../2016/12/21/wordpress-tools-and-mysql-migration-with-wordpress-buddy/) to migrate the MySQL contents. Other popular methods are [MySQL Workbench](https://poosh.co/moving-wordpress-database-with-mysql-workbench-on-windows/), PHPMyAdmin or [command-line](../2016/03/02/migrating-data-between-mysql-databases-using-kudu-console-azure-app-service/) in Kudu.
+If the DB is visible externally, you can use tools such as WP Buddy+ to migrate the MySQL contents. Other popular methods are [MySQL Workbench](https://poosh.co/moving-wordpress-database-with-mysql-workbench-on-windows/), PHPMyAdmin or the [command line in Kudu](/2016/03/02/migrating-data-between-mysql-databases-using-kudu-console-azure-app-service/).
 
 ## Step 3. Configure WordPress
 
-Now that the contents and database have been migrated. The next step is to configure WordPress to talk to the new database. This is done in `wp-config.php`. Open this file and ensure the appropriate credentials are being used to communicate with the MySQL Database. Once the DB is working, use tools such as WordPress Buddy+ to update the HOME and SITE_URL. More on this [here](../2016/12/21/wordpress-tools-and-mysql-migration-with-wordpress-buddy/) (see WordPress Tools).
+Now that the contents and database have been migrated, configure WordPress to use the new database in `wp-config.php`. Once the database connection works, update `HOME` and `SITE_URL` for the new site.
 
 [MySQL In-App Sample](../2016/12/09/mysql-in-app-configuration-for-php-content-management-systems/)

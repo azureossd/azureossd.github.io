@@ -19,7 +19,7 @@ Sometimes you don't want to deploy your application in the default webapps direc
 
 1\. Use the SCM\_TARGET\_PATH to set your path which can be absolute or relative to the D:\\home\\site path.
 
-    ![](/media/2019/03/1778.App%20Setting.JPG)
+    ![](/media/2019/03/1778.App-Setting.JPG)
 
 2\. Create two files in your git root:
 
@@ -45,10 +45,10 @@ Commit, push
 
 Remember if you are customizing the deployment folder also set the application folder in the Azure portal accordingly, so that Azure recognizes the custom application folder -
 
-![](/wp-content/uploads/2019/03/5810.Application%20Directory.JPG)
+![](/media/2019/03/5810.Application-Directory.JPG)
 
  
 
-In case you have a Java webapp and want to change the default context you can refer to my blog - [Use Custom Context for Azure Tomcat Application.](../archive/2015/12/11/use-custom-context-for-azure-tomcat-application.aspx)
+For a Java web app, see [Use a custom context for an Azure Tomcat application](/2015/12/11/use-custom-context-for-azure-tomcat-application/).
 
 Good Luck!!

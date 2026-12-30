@@ -108,7 +108,7 @@ If you are using Deployment script, Include below line of code in `deploy.cmd`
     D:\home\Python35\python.exe -m pip install --upgrade -r requirements.txt  
     IF !ERRORLEVEL! NEQ 0 goto error  
 
-For more details refer [Django app with HttpPlatformHandler in Azure App Services - Windows](/django-app-with-httpplatformhandler-in-azure-app-services-windows/)
+For historical context, see [Django app with HttpPlatformHandler on App Service on Windows](/2017/09/01/django-app-with-httpplatformhandler-in-azure-app-services-windows/).
 
 ##### Install modules in non-default folder 
 

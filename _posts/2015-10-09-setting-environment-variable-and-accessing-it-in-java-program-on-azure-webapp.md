@@ -30,7 +30,7 @@ You can do this by setting up the value in JAVA\_OPTS either in `web.config` or 
 
 2. In App Setting - 
 
-[![](/media/2019/03/5736.App%20Setting.JPG)](/media/2019/03/5736.App%20Setting.JPG) 
+[![](/media/2019/03/5736.App-Setting.JPG)](/media/2019/03/5736.App-Setting.JPG)
 
 **Note**: Make sure you set the “-D” text before your variable name.
 

@@ -99,7 +99,7 @@ The download and release page gives some additional information on what `NODE_MO
 
 More about Node.js addons can be found [here](https://nodejs.dev/en/api/v18/addons/).
 
-More about Application Binary Interface (ABI) can be found [here](https://nodejs.org/en/docs/guides/abi-stability) - and in this doc, we can see it calls out the intention that major versions remain the same between environments and packages that use possible addons:
+The [Node.js ABI stability guide](https://nodejs.org/learn/modules/abi-stability) explains why the Node.js version matters when using native addons:
 
 _In contrast, if an application depends on a package that contains a native addon, the application has to be recompiled, reinstalled, and redeployed whenever a new major version of Node.js is introduced into the production environment._
 

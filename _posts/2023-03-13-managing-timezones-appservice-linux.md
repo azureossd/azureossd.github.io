@@ -26,7 +26,7 @@ If the specified value isn't recognized, UTC is used. There is a different betwe
 
 # Configuration
 
-To configure the timezone it is really simple, you need to identify the correct value from the [TZ database list]((https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)) and then add an app setting from **Configuration** and then **Application Settings**.
+To configure the timezone, identify the correct value from the [TZ database list](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) and then add an app setting from **Configuration** and then **Application Settings**.
 
 You can use **`WEBSITE_TIME_ZONE`** or **`TZ`** app setting with the correct value.
 

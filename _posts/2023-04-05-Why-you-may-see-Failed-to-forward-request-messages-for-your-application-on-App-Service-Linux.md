@@ -92,4 +92,4 @@ Since this generally occurs due to an application-layer issue, some scenarios ma
 
 Given that two of these 3 services that make the middleware container run require configuration for your application - i.e, CORS (portal) and/or EasyAuth - it would be good to review settings. 
 
-The built-in Authentication and Authorization documentation can be found [here](https://learn.microsoft.com/en-us/azure/app-service/overview-authentication-authorization.)
+See [Authentication and authorization in Azure App Service](https://learn.microsoft.com/en-us/azure/app-service/overview-authentication-authorization).

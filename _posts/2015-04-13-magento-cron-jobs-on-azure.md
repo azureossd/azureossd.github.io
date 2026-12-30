@@ -52,11 +52,11 @@ author_name: Mangesh Sangapu
 
 **Step 5. Select your Magento Instance on the Azure Portal and click on WebJobs**
 
-> ![](/media/2019/03/1738.2015-04-13%2000_20_09-Web%20apps%20-%20Windows%20Azure%20-%20Internet%20Explorer.png)
+> ![](/media/2019/03/1738.2015-04-13-00_20_09-Web-apps-Windows-Azure-Internet-Explorer.png)
 
 **Step 6). Click the ADD button located at the bottom**
 
-> ![](/media/2019/03/2677.2015-04-13%2000_20_56-Web%20apps%20-%20Windows%20Azure%20-%20Internet%20Explorer.png)
+> ![](/media/2019/03/2677.2015-04-13-00_20_56-Web-apps-Windows-Azure-Internet-Explorer.png)
 
 **Step 7.** **Configure the New Job and upload the zip file created from step 4**
 
@@ -64,13 +64,13 @@ author_name: Mangesh Sangapu
 
 **8) Define a schedule**
 
-> ![](/media/2019/03/8475.2015-04-13%2000_23_08-Web%20apps%20-%20Windows%20Azure%20-%20Internet%20Explorer.png)
+> ![](/media/2019/03/8475.2015-04-13-00_23_08-Web-apps-Windows-Azure-Internet-Explorer.png)
 
 **That’s it, you’re finished!**
 
 **After completing these steps, your Magento Crons will be running per the set schedule.**
 
-![](/media/2019/03/6076.2015-04-13%2000_23_44-Web%20apps%20-%20Windows%20Azure%20-%20Internet%20Explorer.png)
+![](/media/2019/03/6076.2015-04-13-00_23_44-Web-apps-Windows-Azure-Internet-Explorer.png)
 
 **If you’re expecting emails from Magento, be sure that you’ve setup your SMTP server. One option is to use a 3rd-party tool like Windows Live or SendGrid.**
 

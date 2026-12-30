@@ -14,7 +14,7 @@ header:
 ---
 ## How to configure a SSL Certificate for NodeJS
 
-In specific scenarios you are looking for creating a https server within nodejs as described in the following reference: [Https Server](https://nodejs.org/en/knowledge/HTTP/servers/how-to-create-a-HTTPS-server/)
+If your scenario requires an HTTPS server in Node.js, see [`https.createServer()`](https://nodejs.org/api/https.html#httpscreateserveroptions-requestlistener).
 
 You will need at least a self signed certificate for dev/test into localhost or one signed by a 'Certificate Authority'.
 In this example we are going to use one is signed by CA bought from GoDaddy and setup everything inside a Linux VM.
@@ -41,7 +41,7 @@ In this example I am using GoDaddy since I have one already there.
 
 6. Copy these files to your app location and you can use the following code, this is just an example , basically you will use the generated key from step 1, the crt and gd(bundle) as a ca:
 
-```bash
+```javascript
 var express = require('express');
 var http = require('http');
 var https = require('https');
@@ -64,7 +64,7 @@ https.createServer(sslOptions, server).listen(port);
 
 *This should work at this point. Note: There are some conditions where nodejs requires to separate the gd bundle into different files as following:
 
-```bash
+```javascript
 var sslOptions = {
     key: fs.readFileSync('certificates/domainname.key','utf8'),
     cert: fs.readFileSync('certificates/domainname.crt','utf8'),
@@ -75,7 +75,3 @@ var sslOptions = {
     ]
   };
 ```
-
-Additional Reference can be found [Here](https://nodejs.org/en/knowledge/HTTP/servers/how-to-create-a-HTTPS-server/)
-
-

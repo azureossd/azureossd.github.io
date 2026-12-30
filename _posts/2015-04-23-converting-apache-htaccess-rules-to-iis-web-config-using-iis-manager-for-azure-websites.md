@@ -36,13 +36,13 @@ To convert `.htaccess` rules to `web.config`, launch IIS Manager.
 
 **Step 1. In the connections pane, select your site**
 
-> ![](/media/2019/03/0601.2015-04-23%2010_53_34-Internet%20Information%20Services%20(IIS)%20Manager.png)
+> ![](/media/2019/03/0601.2015-04-23-10_53_34-Internet-Information-Services-IIS-Manager.png)
 >
 >  
 
 **Step 2. Double-click on URL Rewrite**
 
-> ![](/media/2019/03/3582.2015-04-23%2010_54_05-Internet%20Information%20Services%20(IIS)%20Manager.png)
+> ![](/media/2019/03/3582.2015-04-23-10_54_05-Internet-Information-Services-IIS-Manager.png)
 >
 >  
 
@@ -50,7 +50,7 @@ To convert `.htaccess` rules to `web.config`, launch IIS Manager.
 
 **Step 3. On the right, select “Import Rules”**
 
-> ![](/media/2019/03/7711.2015-04-23%2010_54_38-Internet%20Information%20Services%20(IIS)%20Manager.png)
+> ![](/media/2019/03/7711.2015-04-23-10_54_38-Internet-Information-Services-IIS-Manager.png)
 >
 >  
 
@@ -64,7 +64,7 @@ To convert `.htaccess` rules to `web.config`, launch IIS Manager.
 
 **Step 4. Copy-paste your `.htaccess` file or select it under “Configuration file”**
 
-> ![](/media/2019/03/1134.2015-04-23%2010_56_08-Internet%20Information%20Services%20(IIS)%20Manager.png)
+> ![](/media/2019/03/1134.2015-04-23-10_56_08-Internet-Information-Services-IIS-Manager.png)
 
  
 
@@ -74,7 +74,7 @@ To convert `.htaccess` rules to `web.config`, launch IIS Manager.
 
 **Step 5. Click the “Xml view” to view in the `web.config` format**
 
-> ![](/media/2019/03/1030.2015-04-23%2010_57_15-Internet%20Information%20Services%20(IIS)%20Manager.png)
+> ![](/media/2019/03/1030.2015-04-23-10_57_15-Internet-Information-Services-IIS-Manager.png)
 
  
 
