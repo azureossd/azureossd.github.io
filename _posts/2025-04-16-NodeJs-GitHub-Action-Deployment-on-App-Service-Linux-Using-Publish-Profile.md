@@ -42,7 +42,9 @@ Treat the downloaded `.PublishSettings` file as a password. Do not commit it or 
 # Store the publish profile in GitHub
 {: #step-2}
 
-Use your Node.js repository or fork the [sample Node.js app](https://github.com/kpsahooMS/sampleNodeJs). In the repository settings, open **Secrets and variables > Actions**. Create a repository secret named `AZURE_WEBAPP_PUBLISH_PROFILE` and paste the entire publish-profile XML as its value.
+Use your Node.js repository or fork the [sample Node.js app](https://github.com/kpsahooMS/sampleNodeJs). The sample does not include a `package-lock.json`. If your repository doesn't have one, run `npm install --package-lock-only` from the repository root using the same Node.js major version as the workflow. Commit and push `package-lock.json` to the branch that will run the workflow. Both npm caching and `npm ci` use this file.
+
+In the repository settings, open **Secrets and variables > Actions**. Create a repository secret named `AZURE_WEBAPP_PUBLISH_PROFILE` and paste the entire publish-profile XML as its value.
 
 ![Add the publish profile as a GitHub Actions secret](/media/2025/04/img5.png)
 
@@ -54,6 +56,8 @@ Use your Node.js repository or fork the [sample Node.js app](https://github.com/
 <span id="file-githubworkflowsworkflowyml"></span>
 
 Save this example as `.github/workflows/workflow.yml`. Replace `your-app-name` and adjust the package contents for your project. This example builds and packages at the repository root. Do not include local secrets or other files that should not be deployed.
+
+The deploy action targets the production slot by default. To target another App Service slot, add `slot-name: your-slot-name` under `with:` in the `azure/webapps-deploy@v3` step in **either** example. For the publish-profile method, use that slot's profile. The GitHub environment named `Production` does not select an App Service slot.
 
 {% raw %}
 ```yaml
