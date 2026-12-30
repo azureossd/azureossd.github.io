@@ -12,6 +12,9 @@ header:
     teaser: /assets/images/phplogo.svg
 ---
 
+> **Historical Windows guidance:** PHP is no longer supported as a built-in runtime on App Service on Windows. The Windows PHP WebJob examples below are historical. Move to [App Service on Linux](https://learn.microsoft.com/en-us/azure/app-service/configure-language-php) and see [current WebJobs guidance](https://learn.microsoft.com/en-us/azure/app-service/webjobs-create) for Linux runtime and deployment requirements.
+{: .notice--warning}
+
 When you [deploy a webjob](https://docs.microsoft.com/en-us/Azure/app-service/web-sites-create-web-jobs) to run PHP program, there are few items to verify and help to understand the PHP runtime for webjobs.
 
 1. How to create a PHP webjob

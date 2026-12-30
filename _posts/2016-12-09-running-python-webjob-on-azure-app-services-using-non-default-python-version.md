@@ -15,6 +15,9 @@ toc: true
 toc_sticky: true
 ---
 
+> **Historical Windows guidance:** Python is no longer supported as a built-in runtime on App Service on Windows. The Windows site extension and `run.cmd` steps below are historical. Move to [App Service on Linux](https://learn.microsoft.com/en-us/azure/app-service/configure-language-python) and see [current WebJobs guidance](https://learn.microsoft.com/en-us/azure/app-service/webjobs-create) for Linux requirements.
+{: .notice--warning}
+
 You can run programs or scripts in WebJobs in your Azure App Service web app in three ways: on demand, continuously, or on a schedule. There is no additional cost to use WebJobs. This article shows how to run Python Webjob on Azure App Services using non-default python version. we would follow below list of steps to do this
 
 *   Create a sample app in local

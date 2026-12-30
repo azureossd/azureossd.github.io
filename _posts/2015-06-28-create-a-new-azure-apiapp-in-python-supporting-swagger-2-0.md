@@ -15,6 +15,9 @@ date: 2015-06-28 19:33:00
 author_name: Prashanth Madi
 ---
 
+> **Historical Windows guidance:** Python is no longer supported as a built-in runtime on App Service on Windows. The Python API App and IIS `web.config` steps below are historical. For a supported deployment, [deploy the app to App Service on Linux](https://learn.microsoft.com/en-us/azure/app-service/quickstart-python).
+{: .notice--warning}
+
 An API app is an [App Service web app](https://azure.microsoft.com/en-us/documentation/articles/app-service-web-overview/) with additional features that enhance the experience of developing, deploying, publishing, consuming, managing, and monetizing RESTful web APIs.
 
 For More information Please refer : <https://azure.microsoft.com/en-us/documentation/articles/app-service-api-apps-why-best-platform/>

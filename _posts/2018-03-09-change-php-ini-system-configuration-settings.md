@@ -11,6 +11,9 @@ header:
     teaser: /assets/images/phplogo.svg
 ---
 
+> **Historical Windows guidance:** PHP is no longer supported as a built-in runtime on App Service on Windows. The Windows paths below are historical. Move to [App Service on Linux](https://learn.microsoft.com/en-us/azure/app-service/configure-language-php) and use its Linux `php.ini` configuration guidance.
+{: .notice--warning}
+
 PHP\_INI\_SYSTEM level settings cannot be changed from `.user.ini` or ini\_set function. To make change for PHP\_INI\_SYSTEM settings on Azure web app, follow the steps,
 
 1. Add an App Setting to your Web App with the key PHP\_INI\_SCAN\_DIR and value d:\\home\\site\\ini

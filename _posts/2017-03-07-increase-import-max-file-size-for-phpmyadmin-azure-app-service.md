@@ -17,6 +17,9 @@ header:
     teaser: /assets/images/phpmyadminlogo.svg
 ---
 
+> **Historical Windows guidance:** PHP is no longer supported as a built-in runtime on App Service on Windows. The Windows phpMyAdmin site extension and MySQL In App steps below are historical. For WordPress migrations, see [the WordPress on Linux migration guide](https://learn.microsoft.com/en-us/azure/app-service/migrate-wordpress), which covers MySQL Flexible Server.
+{: .notice--warning}
+
 When using PHPMyAdmin via SiteExtension or with MySQL in-app on Azure Web Apps, the maximum upload size when Importing a SQL file is set to 8,192KiB.  This is due to the default upload\_max\_filesize and post\_max\_size for PHP on Azure Web Apps.  To increase the value, you'll need to modify both the local and master values for PHP.
 
 **NOTE:** If you're planning to import a very large SQL file, please consider performing the steps at [Migrating data between MySQL databases using kudu console – Azure App Service](/2016/03/02/migrating-data-between-mysql-databases-using-kudu-console-azure-app-service/).

@@ -9,6 +9,9 @@ tags:
 author_name: Yi Wang
 ---
 
+> **Historical Windows guidance:** PHP is no longer supported as a built-in runtime on App Service on Windows. The Windows DLL steps below are historical. Move PHP workloads to [App Service on Linux](https://learn.microsoft.com/en-us/azure/app-service/configure-language-php) and follow the Linux extension guidance.
+{: .notice--warning}
+
 For the case your web app is hosted on Azure App Service on Windows, if the PHP extensions are not available, you need to install or enable them.
 
 Some PHP extensions that are available in default PHP but not enabled, such as php\_gmp, php\_ldap, php\_sockets,  etc. You can verify this from Kudu. If you use PHP on 32-bit platform, preinstalled PHP extensions are under "D:\\Program Files (x86)\\PHP\\\<your-php-version\>\\ext". If you use PHP 7 on 64-bit, check "D:\\Program Files\\PHP\\\<your-php-version\>\\ext".

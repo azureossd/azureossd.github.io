@@ -15,6 +15,9 @@ date: 2015-07-14 16:03:00
 author_name: Prashanth Madi
 ---
 
+> **Historical Windows guidance:** Python is no longer supported as a built-in runtime on App Service on Windows. The Windows `WSGI_LOG` troubleshooting steps below are historical. Move to [App Service on Linux](https://learn.microsoft.com/en-us/azure/app-service/configure-language-python) and use the Linux logging and startup guidance.
+{: .notice--warning}
+
 After creating a Azure Web/API app using python, you may end-up getting below 500 error at some point of your application development process. This Blog describes how to enable Application logs for a python Web/API APP on Azure. `The page cannot be displayed because an internal server error has occurred.`   
 
 If you have worked earlier on Azure Web app, General tendency would be to look at LogFiles folder in kudu console([https://Your_Website.scm.azurewebsites.net](https://samplepythonapp.scm.azurewebsites.net)) but that won't provide you much info about python application issue. To overcome this, Please follow below set of instructions to receive application logs  

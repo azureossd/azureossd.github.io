@@ -18,6 +18,9 @@ toc: true
 toc_sticky: true
 ---
 
+> **Historical Windows guidance:** PHP is no longer supported as a built-in runtime on App Service on Windows. The Windows PHP 5/7 and ImageMagick site-extension steps below are historical, including the alternatives in this article. Move to [App Service on Linux](https://learn.microsoft.com/en-us/azure/app-service/configure-language-php); see the [Linux Imagick section](/2022/02/10/Configure-Imagick-PHP-Extension-in-App-Service/#app-service-linux).
+{: .notice--warning}
+
 ## This post is outdated. See alternatives:
 
 *   [PHP 7 x64 ImageMagick 6.9.3.7 Site Extension](https://www.siteextensions.net/packages/PHP7_64BIT_IMAGICK_6937/). This can be installed through the Azure Portal or the SCM/Kudu > SiteExtensions area.

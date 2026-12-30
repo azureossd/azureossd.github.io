@@ -8,6 +8,9 @@ categories:
 date: 2015-05-18 07:58:00
 ---
 
+> **Historical Windows guidance:** PHP is no longer supported as a built-in runtime on App Service on Windows. The Windows WinCache and IIS configuration below is historical. Move PHP workloads to [App Service on Linux](https://learn.microsoft.com/en-us/azure/app-service/configure-language-php) and use its PHP configuration guidance.
+{: .notice--warning}
+
 
 To disable a PHP extension, such as wincache.dll, you will need to modify php.ini, here are the steps how to do it:
 

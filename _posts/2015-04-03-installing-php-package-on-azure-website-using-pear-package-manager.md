@@ -11,6 +11,9 @@ date: 2015-04-03 07:03:00
 author_name: Prashanth Madi
 ---
 
+> **Historical Windows guidance:** PHP is no longer supported as a built-in runtime on App Service on Windows. The Windows PEAR setup below is historical. For a new deployment, move to [App Service on Linux](https://learn.microsoft.com/en-us/azure/app-service/configure-language-php).
+{: .notice--warning}
+
 1\. Download go-pear.phar for Windows from  [https://pear.php.net/manual/en/installation.getting.php](https://pear.php.net/manual/en/installation.getting.php)
 
 2\. Copy "go-pear.phar" file to website root (/site/wwwroot)

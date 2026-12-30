@@ -12,6 +12,9 @@ date: 2015-04-13 12:23:00
 author_name: Mangesh Sangapu
 ---
 
+> **Historical Windows guidance:** PHP is no longer supported as a built-in runtime on App Service on Windows. The Windows batch-file steps below are historical. Move PHP workloads to [App Service on Linux](https://learn.microsoft.com/en-us/azure/app-service/configure-language-php); for background jobs, check the Linux requirements in [current WebJobs guidance](https://learn.microsoft.com/en-us/azure/app-service/webjobs-create).
+{: .notice--warning}
+
 **Magento Cron Jobs**
 
 > Crons are essential to Magento as they perform maintenance tasks and essential duties to keep your E-commerce store running.

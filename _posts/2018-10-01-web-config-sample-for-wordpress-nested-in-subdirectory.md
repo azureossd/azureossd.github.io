@@ -14,6 +14,9 @@ header:
     teaser: /assets/images/WordPress.png
 ---
 
+> **Historical Windows guidance:** PHP is no longer supported as a built-in runtime on App Service on Windows. The IIS rewrite rules below are historical. To move an existing WordPress site to App Service on Linux, see [the WordPress on Linux migration guide](https://learn.microsoft.com/en-us/azure/app-service/migrate-wordpress).
+{: .notice--warning}
+
 In the case you installed another instance of WordPress in a subdirectory of main WordPress site in Azure web app for Windows, your WordPress installation may be like this, 
 
 ![](/media/2018/10/wordpress2-1.png)  

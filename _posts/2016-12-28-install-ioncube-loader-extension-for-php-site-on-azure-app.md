@@ -10,6 +10,9 @@ date: 2016-12-28 15:34:19
 author_name: Yi Wang
 ---
 
+> **Historical Windows guidance:** PHP is no longer supported as a built-in runtime on App Service on Windows. The Windows DLL and IIS configuration below are historical. Move to [App Service on Linux](https://learn.microsoft.com/en-us/azure/app-service/configure-language-php) and verify the loader matches your Linux and PHP versions before migrating.
+{: .notice--warning}
+
 As required by this extension, ionCube should be the first Zend extension installed before any other Zend extensions. Simply adding PHP extension in application Settings could not meet this requirement. In this case, we need to edit php.ini, here are the steps:
 
 1.  Follow this link to create custom php.ini, <https://github.com/projectkudu/kudu/wiki/Xdt-transform-samples#using-a-custom-phpini> . Find the correct php.ini from "D:\\local\\Config\\PHP-xxx\\php.ini, copy it to D:\\home\\site.

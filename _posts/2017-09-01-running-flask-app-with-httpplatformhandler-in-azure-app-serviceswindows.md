@@ -14,6 +14,9 @@ header:
     teaser: /assets/images/flask-logo.png
 ---
 
+> **Historical Windows guidance:** Python is no longer supported as a built-in runtime on App Service on Windows. The IIS and Windows Python site-extension deployment below is historical. For a supported Flask deployment, [deploy the app to App Service on Linux](https://learn.microsoft.com/en-us/azure/app-service/quickstart-python).
+{: .notice--warning}
+
 **Flask** is a micro web framework written in Python and based on the Werkzeug toolkit and Jinja2 template engine.
 
 Below are list of steps we would follow
