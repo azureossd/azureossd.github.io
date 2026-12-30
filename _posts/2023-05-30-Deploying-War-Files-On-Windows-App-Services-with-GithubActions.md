@@ -90,6 +90,9 @@ For this project we will use the following parameters.
   
 ## Configure deployment from Github Actions. 
 
+> **For new workflows**, use [GitHub Actions with OpenID Connect](https://learn.microsoft.com/en-us/azure/app-service/deploy-github-actions?tabs=openid) and the current App Service WAR deployment example. The sample below uses a publish profile and requires SCM basic authentication; don't enable basic authentication just to use the sample. When migrating an existing workflow to the current action, verify the application context as well as authentication.
+{: .notice--important}
+
 1. Configure your Windows App Service to use the desired Java and Tomcat Version. These settings can be found under ***Configuration -> General Settings*** 
 
     ![Windows App Service Settings](/media/2023/05/windows-java-war-github-actions-3.png){: width="60%" height="60%"}

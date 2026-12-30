@@ -589,7 +589,7 @@ To get started with GitHub Actions, create a Java on App Service Linux applicati
 
 This will now generate the following `.yml` which will be commited and created under `.github/<branch>_<appname>.yml`
 
-3. Choose whether "User Assigned Identity" or "Publish Profile" authentication will be used. Publish Profile authentication requires "Basic Authentication" to be enabled on the App Service.
+3. For a new workflow, choose **User-assigned identity** for [OpenID Connect](https://learn.microsoft.com/en-us/azure/app-service/deploy-github-actions?tabs=openid). The publish-profile example below requires SCM basic authentication and is included for existing workflows that use it. Leave basic authentication disabled if you use OIDC.
 
 - For User Assigned Identity authentication this will generate the following `.yml` which will be committed and created under `.github/<branch>_<appname>.yml`
 
