@@ -109,8 +109,9 @@ The Python toolset is run when any of the following conditions are met:
 If Oryx is not finding any condition met then it will not detect any platform or Python version, check [reference](https://github.com/microsoft/Oryx/blob/main/doc/runtimes/python.md#detect) for more information.
 
 **Actions**
-- Review if your files are in root folder when doing git commits and if there is any `requirements.txt` and you have any application files like `app.py, application.py, index.py, server.py` to detect a valid Python application.
-- When doing `ZipDeploy` and using `Oryx build` check if file directories are correct inside the zip file and not having a subdirectory.
+
+- On App Service on Linux, check that the deployment root contains your Python source and the dependency manifest you use. For a source ZIP, package the contents of the project directory, not the enclosing directory, and confirm `SCM_DO_BUILD_DURING_DEPLOYMENT` is set to `true` or `1` on the target.
+- Check the deployment log to see which dependency tool ran. The [App Service Python build automation guide](https://learn.microsoft.com/en-us/azure/app-service/configure-language-python#customize-build-automation) documents pip for `requirements.txt`, uv for `pyproject.toml` with `uv.lock`, Poetry for `pyproject.toml` without `uv.lock`, and `pip install .` for `setup.py`. To use uv, include `uv.lock` beside `pyproject.toml`. The older log message mentioning only `requirements.txt` and `setup.py` is not a complete list of supported manifests.
 
 ## Issues with package versions and distributions, building wheels, conflicting dependencies and deprecated packages
 
@@ -133,6 +134,7 @@ If Oryx is not finding any condition met then it will not detect any platform or
 - Mismatch between the module version and Python version
 
 **Actions**
+- (*Applicable for App Service on Linux*) - Declare the package in the dependency manifest used by the build and check that Oryx installed it successfully. If it was installed, verify that startup uses the same environment. [Troubleshoot missing Python modules on App Service](/2022/11/24/Python-on-Linux-App-Service-and-ModuleNotFound-Errors/).
 - Review if the python version is supported by the package, you can browse to [pypi.org](https://pypi.org/) and search for the package and validate `OS architecture` and `Requires Python version` from the information available.
 - Check if package version is available, packages can be outdated, try with a new version instead.
 - If you have firewall, sometimes pip can't reach to PyPI server, validate if you need to whitelist your ip address.

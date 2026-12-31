@@ -27,7 +27,7 @@ In the case of Python on App Service Linux - this _may_ present itself depending
 
 > **NOTE**: You can technically use FTP as well, which would fall under the concept of BasicBuilder described in this post
 
-On 03/01/2021, a change was introduced when OryxBuilder is being used that deploys application content to a directory under a location called `$APP_PATH` ([Documentation](https://github.com/Azure-App-Service/KuduLite/wiki/Python-Build-Changes)) - which has a value of `/tmp/[some_uid]/`.
+With [App Service Python build automation](https://learn.microsoft.com/en-us/azure/app-service/configure-language-python#customize-build-automation), the runtime serves the extracted application from a directory like `/tmp/<uid>`. Use `APP_PATH` to refer to that directory instead of hardcoding `/tmp/<uid>` or assuming `/home/site/wwwroot` is the running app's source tree.
 
 Ultimately, this creates the potential for application content to be deployed to one of two locations, depending on the deployment type - `/tmp/[uid]` or `/home/site/wwwroot`. 
 
@@ -49,12 +49,7 @@ When BasicBuilder is used, the file system location where application content re
 antenv  app.py  azure-pipelines.yml  __pycache__  requirements.txt
 ```
 
-Other examples that may not be obvious:
-- Azure DevOps deployments (where a virtual environment is activated, packages installed within, and deployed with the name of `antenv`) - with Python will use BasicBuilder and also activate the virtual environment - contents will end up under `/home/site/wwwroot` - assuming that `SCM_DO_BUILD_DURING_DEPLOYMENT` is false or not set
-    - Azure DevOps deployments where a virtual environment deployed with the pipeline is **not** named `antenv` - and **not** using Oryx, will likely cause the application to fail due to unable to find `site-packages`. 
-    - An example of what is meant by deploying a virtual environment folder can be found in the pipeline `.yaml` [here](https://azureossd.github.io/2022/02/17/Flask-Deployment-on-App-Service-Linux/index.html#azure-devops) 
-- Azure DevOps deployments where `SCM_DO_BUILD_DURING_DEPLOYMENT` is true will use Oryx and deploy application content to `/tmp/[uid]`
-- GitHub Actions where Oryx is used (`SCM_DO_BUILD_DURING_DEPLOYMENT` is `true`) will deploy to `/tmp/[uid]` - this is regardless of what is done on the pipeline with a virtual environment, like explained with ADO above.
+GitHub Actions and Azure Pipelines do not determine which directory serves the app. For a source ZIP, `SCM_DO_BUILD_DURING_DEPLOYMENT=true` on the target enables Oryx. For an already-built deployment, a virtual environment named `antenv` in an example does not make an arbitrary virtual environment portable. Inspect the startup log and deployed files rather than assuming the environment was created or activated.
 
 In short, if BasicBuilder is used (ZipDeploy without Oryx, any non-Oryx Deployment, or, something like FTP which is the equivalent of no builder) content will be deployed to `/home/site/wwwroot`
 
@@ -62,7 +57,7 @@ If Oryx is used as the builder, it will be deployed to `$APP_PATH` - which is `/
 
 # Examples
 Knowing that file locations may differ depending on what is being attempted, here are some scenarios that can cause file not found errors:
-- If using Oryx as the builder and attempting to reference application files under `/home/site/wwwroot`, since Oryx will place extracted application content under `$APP_ATH` (`/tmp/[uid]`)
+- Referencing a deployed source file under `/home/site/wwwroot` when Oryx serves the extracted app from `APP_PATH`.
     - A more detailed example is creating a test file under `wwwroot` and trying to reference that relatively - this would fail since `open()` is trying to open this out of `/tmp/[uid]`:
 
         ```python
@@ -79,6 +74,6 @@ Knowing that file locations may differ depending on what is being attempted, her
 - Using BasicBuilder as the builder but attempting to reference `$APP_PATH` in a startup command, file, or script
 
 In these cases, you can also:
-- Use FTP, Bash (Kudu Shell) or Kudu's /newui endpoint to validate current filesystem contents
-- Use relative paths (in some circumstances, depending on what's being done)
-- For certain contents or directories that can be decoupled from application deployment - place this somewhere under `/home` and reference this as an absolute path
+- Use an [App Service runtime shell](https://learn.microsoft.com/en-us/azure/app-service/configure-linux-open-ssh-session) and the startup logs to check which directory the app actually uses. Kudu shows the deployment view and is not a substitute for checking files in the running app container.
+- For files deployed beside your Python module, resolve paths relative to that module (for example, `Path(__file__).resolve().with_name("test.txt")` using `pathlib`) rather than assuming the current working directory.
+- For runtime-generated data that must persist, use a writable location under `/home` or [mount Azure Storage](https://learn.microsoft.com/en-us/azure/app-service/configure-connect-to-azure-storage). Do not store it in `APP_PATH`.

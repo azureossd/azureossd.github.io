@@ -43,15 +43,15 @@ This post will cover how to deploy a quickstart FastAPI app to a Python "Blessed
 
 3. We can now activate our virtual environment using the below:
     
-    `source .venv/Scripts/activate` (Bash, *NIX)
+    `source .venv/bin/activate` (Bash on Linux or macOS)
     
-    `.\.venv\Scripts\activate` (Windows)
+    `.\.venv\Scripts\Activate.ps1` (PowerShell on Windows)
 
     You should now see your virtual environment name activated in your terminal.
 
     ![Flask App](/media/2022/02/flask-deployment-linux-01.png)
 
-4. Run `pip install fasti uvicorn[standard]` and then `pip freeze > requirements.txt` to create a `requirements.txt` for deployment later on. This will create a `requirements.txt` and populate it with dependencies. This command installs both FastAPI and Uvicorn for usage later when deployed to Azure App Service.
+4. Run `python -m pip install fastapi "uvicorn[standard]"`, then `python -m pip freeze > requirements.txt` to record the packages for deployment.
 
 5. Create an empty `app.py` in your project root. We'll use the below as a very basic FastAPI example:
 
@@ -66,7 +66,7 @@ def read_root():
     return {"Hello": "World"}
 ```
 
-6. At this point you're now able to run the application locally, as well as having source code to be deployed later on. Use `uvicorn main:app --reload` in your terminal to run the application. You should see something like the below:
+6. Run `uvicorn app:app --reload` locally. The first `app` refers to `app.py`; the second is the FastAPI object in that module. Use `--reload` only for local development.
 
 ```sh
 $ uvicorn app:app --reload
@@ -81,7 +81,9 @@ INFO:     Application startup complete.
 # Deployment Options
 There are multiple deployment options in Python on App Service Linux such as Continuous Deployment (GitHub Actions, DevOps pipelines), External Git, Local Git, [ZipDeploy with Oryx Builder](https://docs.microsoft.com/en-us/azure/app-service/deploy-zip?tabs=cli#enable-build-automation-for-zip-deploy), etc. We'll be covering 3 of these methods below.
 
->**NOTE**: For Python on App Service Linux you should **not** use methods like FTP or ZipDeploy (without the use of Oryx) to avoid improper deployment since the Python environment will not be built, thus causing errors like `ModuleNotFound` or others - since `pip install` is not ran in these scenarios. You **do** want to use deployment methods like Local Git, ZipDeploy (with Oryx builder, see above), or pipelines like DevOps or Github Actions since these will all correctly create and activate the virtual environment, and install dependencies as required.
+> **Source deployments:** Put `requirements.txt` and `app.py` at the root of your deployment package. For a source ZIP from GitHub Actions or Azure Pipelines, set `SCM_DO_BUILD_DURING_DEPLOYMENT=true` on the target app or slot before deploying. A successful CI build or ZIP upload by itself does not install dependencies in App Service. Do not include a local virtual environment in the source ZIP or set `WEBSITE_RUN_FROM_PACKAGE`; [Run from Package is not supported for Python on App Service](https://learn.microsoft.com/en-us/azure/app-service/deploy-run-package).
+
+> **Startup:** The [current FastAPI quickstart](https://learn.microsoft.com/en-us/azure/app-service/quickstart-python) demonstrates automatic detection for its sample layout on Python 3.14 and later. This article uses `app.py` and an explicit ASGI startup command, which also works on supported older stacks when Uvicorn is installed. Use the same Python major and minor version when testing and deploying.
 
 ## Local Git
 1. Navigate to your Web App and select `Deployment Center` and then click on `Local Git` and then click on `Save`.
@@ -166,7 +168,7 @@ There are multiple deployment options in Python on App Service Linux such as Con
 3:36:32 PM: Deployment to "app-fastapi" completed.
 ```
 
-5. Gunicorn is the default WSGI server used to run Python applications on Azure App Service unless otherwise specified. See this [documentation](https://docs.microsoft.com/en-us/azure/app-service/configure-language-python#container-characteristics) as well. Because of that, we need to change our startup command - because upon viewing our site, we'll see an `Internal Server Error`:
+5. Set **Startup Command** to run the FastAPI app with Uvicorn, an ASGI server. A WSGI worker cannot serve a FastAPI app. If the app is run with a WSGI worker, a request can fail with an internal server error:
 
     ![FastAPI internal server error](/media/2024/04/fastapi-deployment-1.png)
 
@@ -177,21 +179,17 @@ There are multiple deployment options in Python on App Service Linux such as Con
     TypeError: FastAPI.__call__() missing 1 required positional argument: 'send'
     ```
 
-    This is not failing due to the fact Gunicorn is used - but rather, a `sync` worker for wSGI applications is the default worker type used. We instead need to set this to a `uvicorn` worker (like we previously installed in `requirements.txt`) to properly run this aSGI application.
+    Run Uvicorn on `0.0.0.0` and the port App Service routes to. This example uses the [built-in Python image's default port, 8000](https://azureossd.github.io/2023/03/24/Default-exposed-ports-of-Azure-App-Service-Linux-Blessed-Images/index.html):
 
-    Change the startup command to the following - note, that Python "Blessed Images" expose port 8000 by default - see [Default exposed ports of Azure App Service Linux Blessed Images](https://azureossd.github.io/2023/03/24/Default-exposed-ports-of-Azure-App-Service-Linux-Blessed-Images/index.html):
-
+    ```bash
+    uvicorn app:app --host 0.0.0.0 --port 8000
     ```
-    gunicorn --worker-class uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000 -w 4 --timeout 600 --access-logfile '-' --error-logfile '-' app:app
-    ```
-
-    > **NOTE**: You can use `-k` as a shorthand flag for `--worker-class`
 
     You should now be able to view the application:
 
     ![FastAPI root path](/media/2024/04/fastapi-deployment-2.png)
     
-    > Alternatively, you can run directly against `uvicorn` with a startup command like: `uvicorn --host "0.0.0.0" --access-log app:app`. See [Uvicorn - Command Line Options](https://www.uvicorn.org/#command-line-options) for more details
+    > If you use Gunicorn instead, install and declare both `gunicorn` and `uvicorn-worker` and use `uvicorn_worker.UvicornWorker`. The upstream [`uvicorn.workers` module is deprecated](https://uvicorn.run/upgrading/).
 
 ## GitHub Actions
 
@@ -206,7 +204,7 @@ You can find more details about these steps documented here:
  - [Set up a workflow manually](https://docs.microsoft.com/en-us/azure/app-service/deploy-github-actions?tabs=applevel#set-up-a-workflow-manually)
 
 
-Below is the yaml file generated after setting up Github Actions (using the "User Identity" option in Deployment Center) - with the extra addition of the `startup-command` property under `azure/webapps-deploy@v2`. We manually add that in the below template to avoid our application failing upon startup.
+The following example uses a federated identity (OpenID Connect), a source ZIP, and Oryx build automation on the target. Set the startup command on the app before running the workflow. Configure `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, and `AZURE_SUBSCRIPTION_ID` as described in the [GitHub Actions deployment guide](https://learn.microsoft.com/en-us/azure/app-service/deploy-github-actions?tabs=openid), and match the federated credential to the `Production` GitHub environment.
 
 {% raw %}
 ```yaml
@@ -221,35 +219,32 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Set up Python version
-        uses: actions/setup-python@v1
+        uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
-
-      - name: Create and start virtual environment
-        run: |
-          python -m venv venv
-          source venv/bin/activate
+          python-version: '3.14'
       
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: python -m pip install -r requirements.txt
         
       # Optional: Add step to run tests here (PyTest, Django test suites, etc.)
 
       - name: Zip artifact for deployment
-        run: zip release.zip ./* -r
+        run: zip release.zip app.py requirements.txt
 
       - name: Upload artifact for deployment jobs
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: python-app
-          path: |
-            release.zip
-            !venv/
+          path: release.zip
 
   deploy:
     runs-on: ubuntu-latest
@@ -262,61 +257,29 @@ jobs:
 
     steps:
       - name: Download artifact from build job
-        uses: actions/download-artifact@v3
+        uses: actions/download-artifact@v4
         with:
           name: python-app
 
-      - name: Unzip artifact for deployment
-        run: unzip release.zip
-
-      
       - name: Login to Azure
-        uses: azure/login@v1
+        uses: azure/login@v2
         with:
-          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_000000000000000000000000000}}
-          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_0000000000000000000000000000 }}
-          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_00000000000000000000000 }}
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
       - name: 'Deploy to Azure Web App'
-        uses: azure/webapps-deploy@v2
+        uses: azure/webapps-deploy@v3
         id: deploy-to-webapp
         with:
           app-name: 'my-fastapi-app'
-          slot-name: 'Production'
-          startup-command: 'gunicorn --worker-class uvicorn.workers.UvicornWorker --timeout 600 --access-logfile '-' --error-logfile '-' app:app'
+          package: release.zip
 ```
 {% endraw %}
 
-If desired, you can pass in a specific `package` name in the `azure/webapps-deploy@v2` task - the `package` being the zip from earlier in the pipeline:
+Replace `my-fastapi-app` with your app name. If your app includes additional modules or assets, include them in the ZIP without wrapping the project in an extra directory. For a non-production slot, set `slot-name` in the deploy action and configure build automation and startup on that slot. The GitHub `Production` environment does not select an App Service slot.
 
-{% raw %}
-```yaml
-- name: 'Deploy to Azure Web App'
-  uses: azure/webapps-deploy@v2
-  id: deploy-to-webapp
-  with:
-    app-name: 'yoursitenamehere'
-    slot-name: 'Production'
-    package: release.zip
-    startup-command: 'gunicorn --worker-class uvicorn.workers.UvicornWorker --timeout 600 --access-logfile '-' --error-logfile '-' app:app'
-```
-{% endraw %}
-
-If wanting to use a publish profile instead, follow [this](https://learn.microsoft.com/en-us/azure/app-service/deploy-github-actions?tabs=applevel%2Caspnetcore), and use the below in your `.yaml`:
-
-{% raw %}
-```yaml
-- name: 'Deploy to Azure Web App'
-  uses: azure/webapps-deploy@v2
-  id: deploy-to-webapp
-  with:
-    app-name: 'yoursitenamehere'
-    slot-name: 'Production'
-    package: release.zip
-    publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_000000000000000000000000000 }}
-    startup-command: "gunicorn --worker-class uvicorn.workers.UvicornWorker --timeout 600 --access-logfile '-' --error-logfile '-' app:app"
-```
-{% endraw %}
+If your existing workflow uses a [publish profile](https://learn.microsoft.com/en-us/azure/app-service/deploy-github-actions?tabs=applevel), configure startup on the target app or slot. The deploy action does not support `startup-command` with a publish profile.
 
 Below is the output we'd see in the 'Actions' tab on Github after setting up Actions and pushing a new commit to trigger a deployment.
 
@@ -332,11 +295,10 @@ Here is an example on how to implement Azure Pipelines with App Service Linux.
 3. Select `Python to Linux Web App on Azure` template.
 4. Select the web app where you will deploy.
 5. A default pipeline `.yaml` definition will be generated:
-    - Make sure your Python version matches the App Service Python version. The default yaml for the Python App Service template will have a variable named `pythonVersion` (seen below) set towards the top of the file. Change this as needed.
+    - Set `pythonVersion` to match the App Service Python version. This example uses Python 3.14.
 
         ```yaml
-            # Python version: 3.12
-            pythonVersion: '3.12'
+            pythonVersion: '3.14'
         ```
 
         It's then included in the UsePythonVersion@0 task
@@ -358,14 +320,14 @@ Here is an example on how to implement Azure Pipelines with App Service Linux.
               appName: $(webAppName)
               appType: webAppLinux
               package: $(Pipeline.Workspace)/drop/$(Build.BuildId).zip
-              startUpCommand: "gunicorn --worker-class uvicorn.workers.UvicornWorker --timeout 600 --access-logfile '-' --error-logfile '-' app:app"
+              startUpCommand: 'uvicorn app:app --host 0.0.0.0 --port 8000'
         ```
 
   > **NOTE**: To avoid any definition errors in the yaml, add the property `appType` set to `webAppLinux` as seen in the above task.
 
 7. Save and `run` the pipeline.
 
-Here is an example with recommendations:
+This example tests dependency installation on the build agent, then publishes a source ZIP. Enable Oryx on the target app so it installs the dependencies again in the App Service environment.
 
 ```yaml
 trigger:
@@ -384,11 +346,10 @@ variables:
   # Environment name
   environmentName: 'yourwebappname'
 
-  # Project root folder. Point to the folder containing manage.py file.
+  # The directory containing app.py and requirements.txt.
   projectRoot: $(System.DefaultWorkingDirectory)
 
-  # Python version: 3.12
-  pythonVersion: '3.12'
+  pythonVersion: '3.14'
 
 stages:
 - stage: Build
@@ -404,22 +365,13 @@ stages:
       displayName: 'Use Python $(pythonVersion)'
 
     - script: |
-        python -m venv antenv
-        source antenv/bin/activate
-        python -m pip install --upgrade pip
-        pip install setup
-        pip install -r requirements.txt
+        python -m pip install -r requirements.txt
       workingDirectory: $(projectRoot)
-      displayName: "Install requirements"
+      displayName: 'Check dependency installation'
 
-    - task: ArchiveFiles@2
-      displayName: 'Archive files'
-      inputs:
-        rootFolderOrFile: '$(projectRoot)'
-        includeRootFolder: false
-        archiveType: zip
-        archiveFile: $(Build.ArtifactStagingDirectory)/$(Build.BuildId).zip
-        replaceExistingArchive: true
+    - script: zip "$(Build.ArtifactStagingDirectory)/$(Build.BuildId).zip" app.py requirements.txt
+      workingDirectory: $(projectRoot)
+      displayName: 'Package the application source'
 
     - upload: $(Build.ArtifactStagingDirectory)/$(Build.BuildId).zip
       displayName: 'Upload package'
@@ -439,11 +391,6 @@ stages:
         deploy:
           steps:
 
-          - task: UsePythonVersion@0
-            inputs:
-              versionSpec: '$(pythonVersion)'
-            displayName: 'Use Python version'
-
           - task: AzureWebApp@1
             displayName: 'Deploy Azure Web App : yourwebappname'
             inputs:
@@ -451,7 +398,7 @@ stages:
               appName: $(webAppName)
               appType: webAppLinux
               package: $(Pipeline.Workspace)/drop/$(Build.BuildId).zip
-              startUpCommand: 'gunicorn --worker-class uvicorn.workers.UvicornWorker --timeout 600 --access-logfile '-' --error-logfile '-' app:app' 
+              startUpCommand: 'uvicorn app:app --host 0.0.0.0 --port 8000'
 ```
 > **NOTE**: Depending on how you set up your pipeline, you may have to authorize permission for deployment. This is a one-time task, below is a screenshot of what you may see:
 
@@ -486,9 +433,9 @@ app = FastAPI()
 ```
 
 
-  - **Resolution**: As mentioned above, [Oryx looks for a WSGI (or aSGI) callable named `app`](https://github.com/microsoft/Oryx/blob/main/doc/runtimes/python.md#run) for these kinds of applications. If you decide to name your aSGI callable something not named `app`, you will need to change your startup command to target this appropriately. The example below assumes you have a file named `app.py` with a aSGI callable named `fastapi` inside of it:
+  - **Resolution**: Make the startup command match the module and ASGI object. For `app.py` with an object named `fastapi`, use:
 
-    `gunicorn --worker-class uvicorn.workers.UvicornWorker --timeout 600 --access-logfile '-' --error-logfile '-' app:fastapi`
+    `uvicorn app:fastapi --host 0.0.0.0 --port 8000`
 
 ## Error: Couldn't detect a version for the platform 'python' in the repo.
 This would happen during the deployment phase on either Github Actions or Azure Devops. Ensure the following:
@@ -502,15 +449,11 @@ This would happen during the deployment phase on either Github Actions or Azure 
 TypeError: FastAPI.__call__() missing 1 required positional argument: 'send'
 ```
 
-As mentioned earlier on, the above error will appear if you're using Gunicorn without a `Uvicorn` worker class.
-
-Ensure that `--worker-class uvicorn.workers.UvicornWorker` is passed to Gunicorn - or - by using `uvicorn` directly with something like `uvicorn --host "0.0.0.0" --access-log app:app`
+This error can occur when a WSGI worker tries to serve a FastAPI ASGI app. Use `uvicorn app:app --host 0.0.0.0 --port 8000` or configure Gunicorn with an installed ASGI worker such as `uvicorn_worker.UvicornWorker`.
 
 ##  ModuleNotFoundError: No module named 'uvicorn'
 
-You need to have `uvicorn` installed to be able to use it directly as a startup command or by passing the `UvicornWorker` `--worker-class` to Gunicorn
-
-Ensure this exists in your `requirements.txt` for deployment.
+Ensure `uvicorn` is declared in `requirements.txt` and verify that the deployment log shows the dependencies were installed. If running Gunicorn with `uvicorn_worker.UvicornWorker`, also declare `gunicorn` and `uvicorn-worker`.
 
 ## Container start failures and other troubleshooting
 Some of what's described in this troubleshooting - and much else which is under the [Python - Availability and Post Deployment issues](https://azureossd.github.io/python/#availability-and-post-deployment-issues) section can cause various runtime errors or the container  (application) failing to start.
