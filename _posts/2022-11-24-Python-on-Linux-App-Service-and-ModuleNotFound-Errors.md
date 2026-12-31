@@ -57,7 +57,7 @@ ModuleNotFoundError: No module named 'dotenv'
 Below are some examples of how this can happen.
 
 ### Missing package in `requirements.txt`
-[Python on App Service Linux](https://learn.microsoft.com/en-us/azure/app-service/configure-language-python) uses [Oryx's build logic](https://github.com/microsoft/Oryx/blob/main/doc/runtimes/python.md) to look for a `requirements.txt` in the codebase being deployed. One of the more simple scenarios for this to happen is forgetting to include a package that's actually being referenced in code within the `requirements.txt` file.
+When [App Service build automation](https://learn.microsoft.com/en-us/azure/app-service/configure-language-python#customize-build-automation) is enabled, Oryx installs dependencies using the manifest in the deployment root. This example uses `requirements.txt`. If you use Poetry or uv, declare the dependency in `pyproject.toml` and include the appropriate lockfile. In particular, without `uv.lock`, App Service uses Poetry for a `pyproject.toml` project. Check the build log to confirm which installer ran.
 
 Take the below `requirements.txt`  and app.py for example, which is for a very basic Flask application - this is just using `dotenv` as an example, but this can happen with any package:
 
@@ -107,31 +107,9 @@ Initiating a Zip Deploy **without** this App Setting will cause a **ModuleNotFou
 More information on this Zip Deployment process can be found [here on the GitHub projectkudu repository](https://github.com/projectkudu/kudu/wiki/Deploying-from-a-zip-file-or-url).
 
 #### Zip Deploy, FTP (without Oryx Builder)
-If you are attempting a Zip Deploy (without Oryx building your application - which means `SCM_DO_BUILD_DURING_DEPLOYMENT` is not set or set to false) or using FTP, and are encountering `ModuleNotFoundError` errors, then ensure that **all** of your site content, including the **Virtual Environment**, required by your packages, is included in the zip file being deployed.
+ZIP deployment without build automation and FTP do not install Python packages. For a source deployment, switch to [ZIP deployment with Oryx build automation](#zip-deploy-with-oryx-builder) rather than copying a development machine's virtual environment. Virtual environments can contain interpreter paths and native packages tied to the system where they were built.
 
-This is in conjunction with ensuring the dependency exists in your `requirements.txt`.
-
-This is again due to the fact that no type of build automation is happening, which means packages are never installed.
-
-However, it is still possible to use this approach successfully to target your `site-packages` in your Virtual Environment. Below is an example file structure:
-
-```
-| - app.py
-| - .venv
-| - requirements.txt
-```
-
-> **NOTE**: .venv is just an arbitrary Virtual Environment name. This is where your `site-packages` folder lives. Your packages are installed under this directory, assuming the Virtual Environment was activated locally prior to installation.
-
-**Ensure your Virtual Environment is included.** After this, add a [Startup File](https://learn.microsoft.com/en-us/azure/developer/python/configure-python-web-app-on-app-service#create-a-startup-file) under `/home/startup.sh` with the below contents:
-
-```bash
-#!/bin/sh
-
-export PYTHONPATH=$PYTHONPATH:"/home/site/wwwroot/.venv/lib/site-packages"
-GUNICORN_CMD_ARGS="--timeout 600 --access-logfile '-' --error-logfile '-' --chdir=/home/site/wwwroot" gunicorn app:app
-```
-Replace the Virtual Environment name in `PYTHONPATH` with the name of the one in the zip file being deployed. This will update `PYTHONPATH` to use your Virtual Environment being brought. 
+If you must deploy a prebuilt package for an existing workflow, build and test it for the target Linux architecture and Python version. Verify that the runtime's startup command uses the dependencies from that package; a successful upload does not prove they are importable.
 
 
 #### Local Git, VSCode Extension
