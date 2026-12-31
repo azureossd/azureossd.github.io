@@ -109,13 +109,13 @@ In the context of deployment and runtime on Azure App Service Linux, we'll cover
 ## Changing the Node.js runtime version - Oryx
 If you are deploying with Oryx - for example, Local Git, ZipDeploy (with Oryx Builder), or other methods that rely on Oryx to build the application - the build environment, which is done against the "Kudu" container. The Node.js version in the Kudu container should match the Node.js in the application container.
 
-Therefor, as an example, we'll set our application to use Node 16:
+The screenshots and log below show a historical Node.js 16-to-18 change. Both versions have reached end of life; use a [supported Node.js stack](https://learn.microsoft.com/en-us/azure/app-service/configure-language-nodejs) for an actual deployment. The same mismatch can occur whenever an app reuses native modules after changing its runtime.
 
 ![Node 16 version](/media/2023/05/azure-blog-node-modules-1.png)
 
 We'll deploy a Nest.js application that relies on the [symbology](https://www.npmjs.com/package/symbology). This uses `node-gyp` for additional C/C++ code compilation.
 
-We'll change the application to use Node 18 now. Note, that this does **not** reinstall any packages but in this case, simply changes the runtime version.
+In this example, the runtime changed to Node.js 18 without rebuilding the app. Changing the runtime alone does not reinstall the packages from the previous deployment.
 
 ![Node 18 version](/media/2023/05/azure-blog-node-modules-2.png)
 
@@ -152,16 +152,16 @@ the module (for instance, using `npm rebuild` or `npm install`).
 In this case, `NODE_MODULE_VERSION` 93 corresponds to Node 16.x, while `NODE_MODULE_VERSION` 108 corresponds to Node 18.x. Indicating we build the application on Node 16, but trying to run this on Node 18.
 
 **Resolution**:
-- If needing to change the runtime version, redeploy the application _after_ changing to the updated Node.js version to properly rebuild any packages reliant on C/C++ code and/or addons.
+- After selecting a supported runtime, rebuild from source with the same Node.js major version and redeploy. Verify the selected build version in the Oryx log. For an external build, use a Linux build environment compatible with the target OS, architecture, and native dependencies rather than copying packages from a Windows or macOS development environment.
 
 ## Changing the Node.js runtime and build version - Azure DevOps
 In your Azure DevOps pipeline, you can use the `NodeTool` task to specify the Node.js version used for `npm install` (or `yarn`).
 
 ```yaml
 - task: NodeTool@0
-    inputs:
-    versionSpec: '16.x'
-    displayName: 'Install Node.js'
+  inputs:
+    versionSpec: '24.x'
+  displayName: 'Install Node.js'
 
 - script: |
     npm install
@@ -171,7 +171,7 @@ In your Azure DevOps pipeline, you can use the `NodeTool` task to specify the No
 
 In the same vein as the above, if this is different than what is specified at **runtime**, you'll still encounter this `NODE_MODULE_VERSION` mismatch error.
 
-There is the potential to specify the `linuxFxVersion` which sets the runtime of the application. For example, in the `AzureWebApp` deploy task, we want to ensure this matches what's specified as the Node.js in the pipeline, or vice-versa.
+Set the App Service runtime to match the pipeline's supported Node.js major version before deploying. For example, if the pipeline builds on Node.js 24, configure Node.js 24 on the Linux app or slot. The deploy task below leaves the app's runtime setting unchanged:
 
 ```yaml
 - task: AzureWebApp@1
@@ -180,7 +180,6 @@ There is the potential to specify the `linuxFxVersion` which sets the runtime of
     azureSubscription: $(azureSubscription)
     appType: webAppLinux
     appName: $(webAppName)
-    runtimeStack: 'NODE|16-lts'
     package: $(Pipeline.Workspace)/drop/$(Build.BuildId).zip
 ```
 
@@ -189,9 +188,9 @@ The same concept applies to GitHub Actions. The below task is a common way to se
 
 ```yaml
 - name: Set up Node.js version
-  uses: actions/setup-node@v1
+  uses: actions/setup-node@v4
   with:
-    node-version: '18.x'
+    node-version: '24.x'
 
 - name: npm install, build
   run: |

@@ -26,7 +26,7 @@ Some scenarios are described below:
 
 # npx serve -s
 
-When running `npx serve -s` without having installed the module before, it will fetch the latest version (currently v14). This new version requires at least Node.js 14 version to run, otherwise it will fail with the following error:
+In the original example, `npx serve -s` fetched `serve` 14 because it was not installed locally. Running it with Node.js 12 produced this error:
 
 ```shell
 npx serve -s
@@ -41,11 +41,7 @@ SyntaxError: Unexpected token '?'
 
 ## Mitigation
 
-You can mitigate this error with the following options:
-
-1. Run **`npx serve@13 -s`**, which will pull the latest 13 version (13.0.4) Or
-2. Install server@13.x version with **`npm install serve@13.0.4 --save`** and then you can use **`npx serve -s`** and it will pull the version from node_modules folder Or
-3. Upgrade your application to **use Node.js 14 version**.
+Node.js 12 and 14 have both reached end of life. Do not pin an old `serve` release to keep using Node.js 12. Choose a [supported Node.js runtime for App Service on Linux](https://learn.microsoft.com/en-us/azure/app-service/configure-language-nodejs), update the build to use the same major version, and rebuild and redeploy the app. Check the dependencies' `engines.node` requirements when selecting the runtime.
 
 # Other scenarios
 

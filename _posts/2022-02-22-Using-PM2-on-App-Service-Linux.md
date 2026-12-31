@@ -17,16 +17,9 @@ toc_sticky: true
 date: 2022-02-22 12:00:00
 ---
 
-PM2 is a production process manager for Node.js applications that allows you quickly start, manage, scale node processes and keep your application online. It is a built-in Load Balancer that implements auto-restarting across crashes and machine restarts. PM2 (currently 4.5.6 version) is installed by default in Node.js containers. 
+PM2 is a process manager included in the [built-in Node.js containers for App Service on Linux](https://learn.microsoft.com/en-us/azure/app-service/configure-language-nodejs). It can restart failed processes and run multiple workers within a container. It does not replace App Service load balancing, health checks, or scale-out. The bundled PM2 version depends on the image; check it with `pm2 --version` in the running app container.
 
-  - (Applies just for **Node 12 LTS**) - The container automatically starts your app with PM2 when one of the common Node.js files is found in your project:
-    - bin/www
-    - server.js
-    - app.js
-    - index.js
-    - hostingstart.js
-    - One of the following PM2 files: `process.json` and `ecosystem.config.js`
-  - Starting from **Node 14 LTS**, the container doesn't automatically start your app with PM2. To start your app with PM2, set the startup command to `pm2 start <.js-file-or-PM2-file> --no-daemon`. 
+On currently supported Node.js stacks, do not rely on the image to launch PM2 automatically, even if it finds `process.json` or `ecosystem.config.js`. Set an explicit startup command, such as `pm2 start server.js --no-daemon`, and have your app listen on `process.env.PORT`.
 
 # Configuration 
 
@@ -91,12 +84,10 @@ If you want to use a configuration file, then you can use:
                 error_file:'./error.log',
                 out_file:'./output.log',
                 env: {
-                "NODE_ENV": "development",
-                "PORT": 3000,
-                },    
-                env_production : {
-                "NODE_ENV": "production",
-                "PORT": 8080,
+                    NODE_ENV: "development"
+                },
+                env_production: {
+                    NODE_ENV: "production"
                 }
             }
         ]
@@ -107,7 +98,7 @@ Here are some examples based in some nodejs/javascript frameworks:
 
 ## JavaScript Frameworks
 
-PM2 can serve static files or a SPA (Single Page Application) with [pm2 serve](https://pm2.keymetrics.io/docs/usage/expose/) feature. Here are some references and examples you can check when deploying and configuring JavaScript Frameworks:
+PM2 can serve static files or a single-page application with [`pm2 serve`](https://pm2.keymetrics.io/docs/usage/expose/). The examples below use PM2's default port, `8080`. If App Service forwards traffic to a different port, pass that port as the second positional argument to `pm2 serve`, or set `PM2_SERVE_PORT` in the PM2 process file. PM2's static server does not read App Service's `PORT` automatically.
 
 - [Angular](https://azureossd.github.io/2022/01/29/Angular-Deployment-on-App-Service-Linux/index.html): e.g. `pm2 serve /home/site/wwwroot/dist/projectname --no-daemon --spa` where projectname is the name of your project.
 - [React](https://azureossd.github.io/2022/02/07/React-Deployment-on-App-Service-Linux/index.html): e.g.  `pm2 serve /home/site/wwwroot/build --no-daemon --spa` 
@@ -120,11 +111,11 @@ PM2 can serve static files or a SPA (Single Page Application) with [pm2 serve](h
 
 # Performance
 
-To get the maximum server performance and use all available CPU cores (vCPUs) you can add `-i max` parameter to pm2 using startup command/script defined in Azure Portal.
+For a stateless HTTP app, you can try PM2 cluster mode to run multiple workers in one App Service instance. Start with a worker count appropriate for your CPU and memory limits, then measure performance under load.
 
 `pm2 start server.js -i max --no-daemon`
 
-The `-i max` flag will make sure to start the application in cluster-mode, spawning as many workers as there are CPU cores on the server.
+The `-i max` flag asks PM2 to use the available CPU count. More workers also use more memory and can multiply in-process background jobs; this setting does not add App Service instances.
 
 ![PM2](/media/2022/02/pm2-01-performance.png)
 
