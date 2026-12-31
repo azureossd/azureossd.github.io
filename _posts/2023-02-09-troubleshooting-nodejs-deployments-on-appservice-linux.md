@@ -88,8 +88,8 @@ If Oryx is not finding any condition met then it will not detect any platform or
 - `Platform 'nodejs' version 'xx' is unsupported.`
 
 **Actions**
-- Using a particular node.js framework defined in `package.json`? If yes, try the default node.js version assigned by the runtime and redeploy.
-- Validate if the Node.js framework is a supported stack runtime from [Support Timeline](https://github.com/Azure/app-service-linux-docs/blob/master/Runtime_Support/node_support.md). If this is valid then create a support case to report the issue.
+- Check the Node.js version requested by `engines.node` in `package.json`, the version Oryx reports in the deployment log, and the Node.js runtime configured on the app. Use a major version supported by both App Service and your dependencies.
+- Run `az webapp list-runtimes --os linux` to check the available stacks. After changing versions, rebuild and redeploy rather than reusing packages compiled for the previous runtime. See the [App Service Node.js configuration guide](https://learn.microsoft.com/en-us/azure/app-service/configure-language-nodejs) and [Oryx version support](https://github.com/microsoft/Oryx/blob/main/doc/runtimes/nodejs.md#version-support). If Oryx still rejects the requested version, capture the deployment log for troubleshooting.
 
 ## Kudu Parent process crashed
 
@@ -407,7 +407,7 @@ You can find a compilation of the most common issues after deployment was succes
 - [Node applications on App Service Linux and getaddrinfo ENOTFOUND](https://azureossd.github.io/2022/09/30/Node-applications-on-App-Service-Linux-and-getaddrinfo-ENOTFOUND/index.html)
 - [Error: ENOSPC: System limit for number of file watchers reached on Azure App Service Linux](https://azureossd.github.io/2022/09/28/ENOSPC-System-limit-for-number-of-file-watchers-reached/index.html)
 - [Node.js 12 applications failing by Optional chaining](https://azureossd.github.io/2022/09/06/Nodejs-12-failing-by-Optional-Chaining/index.html)
-- [Configure PM2 to start your application with a production load balancer](https://azureossd.github.io/2022/02/22/Using-PM2-on-App-Service-Linux/index.html)
+- [Configure PM2 as a process manager for your application](https://azureossd.github.io/2022/02/22/Using-PM2-on-App-Service-Linux/index.html)
 
 
 # Additional References
